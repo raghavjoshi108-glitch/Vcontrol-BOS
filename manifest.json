@@ -1,13 +1,13 @@
 {
-  "name": "V-CONTROL BOS v6.2-r3",
+  "name": "V-CONTROL BOS v6.3 Pro Display",
   "short_name": "V-CONTROL BOS",
-  "description": "Proprietorship True Mirror cockpit with Mobile & Android Desktop views, Tally Excel/CSV/JSON import, and offline-first sync.",
+  "description": "Private-wealth Pro Display Boardroom OS for B2B Proprietorships with Tally Excel/CSV/JSON import and offline-first sync.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F6F1E7",
-  "theme_color": "#B45309",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
   "categories": [
     "finance",
     "business",

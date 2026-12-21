@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'vcontrol-bos-v6.2-2026-12-r3';
+const CACHE_VERSION = 'vcontrol-bos-v6.3-2026-12-pro';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,7 @@ const STATIC_ASSETS = [
   './icon/maskable-512.png',
   './icon/og-card.png'
 ];
-const CDN_HOSTS = ['cdn.tailwindcss.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+const CDN_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
