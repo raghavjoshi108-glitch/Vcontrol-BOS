@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>V-CONTROL BOS v6.2 — Proprietorship True Mirror</title>
+  <meta name="description" content="Mobile-first Proprietorship Boardroom OS for B2B distributors. True Net Worth mirror, Tally Excel/CSV/JSON import, 2-Seat & 6-Seat cockpit, and What-If simulator." />
+  <meta name="theme-color" content="#B45309" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <!-- WhatsApp & Social Rich Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="V-CONTROL BOS v6.2 — Proprietorship True Mirror" />
+  <meta property="og:description" content="Audit-adjusted True Net Worth, Tally Excel/CSV/JSON import, 6-Seat governance, CC/OD alerts, and offline-first compounding cockpit." />
+  <meta property="og:image" content="./icons/og-card.png" />
+  <meta property="og:url" content="./index.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="V-CONTROL BOS v6.2 — Proprietorship True Mirror" />
+  <meta name="twitter:description" content="Audit-adjusted True Net Worth, Tally Excel/CSV/JSON import, and 6-Seat B2B governance." />
+  <meta name="twitter:image" content="./icons/og-card.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            parchment: '#F6F1E7',
+            espresso: '#2D1D14',
+            amberRule: '#B45309',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { max-width: 100vw; overflow-x: hidden; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tap-min { min-height: 44px; min-width: 44px; }
+    .safe-bottom { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+    .info-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 9999px;
+      font-size: 11px; font-weight: 700; line-height: 1;
+      border: 1px solid rgba(180,83,9,0.45); color: #B45309;
+      background: rgba(180,83,9,0.08); cursor: pointer; flex-shrink: 0;
+    }
+    .dark .info-btn { color: #FBBF24; border-color: rgba(251,191,36,0.45); background: rgba(251,191,36,0.12); }
+    .step-btn {
+      min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 0.75rem; font-weight: 700; font-size: 1rem;
+      border: 1px solid rgba(45,29,20,0.2); background: rgba(45,29,20,0.04);
+    }
+    .dark .step-btn { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); }
+  </style>
+</head>
+<body class="bg-[#F6F1E7] text-[#2D1D14] dark:bg-[#140E0A] dark:text-[#F5EFE6] font-sans antialiased transition-colors">
+
+  <!-- Toast Banner -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden rounded-full bg-[#2D1D14] text-[#F6F1E7] dark:bg-amber-600 dark:text-white px-4 py-2 text-xs font-semibold shadow-lg"></div>
+
+  <!-- PIN Lock Modal -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#221711] p-6 shadow-2xl border border-[#2D1D14]/15 dark:border-white/10">
+      <h2 class="font-serif text-xl font-bold mb-1">Director PIN Lock</h2>
+      <p class="text-sm opacity-75 mb-4">Enter your 4-digit device PIN to unlock V-CONTROL BOS v6.2.</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+        class="w-full rounded-xl border border-[#2D1D14]/25 dark:border-white/20 bg-transparent px-4 py-3 text-center text-2xl tracking-[0.5em] tabular-nums mb-3" />
+      <p id="pinError" class="text-xs text-red-600 dark:text-red-400 mb-3 hidden">Incorrect PIN. Try again.</p>
+      <button id="pinSubmitBtn" class="tap-min w-full rounded-xl bg-[#B45309] text-white text-sm font-bold">Unlock Cockpit</button>
+    </div>
+  </div>
+
+  <!-- Info Terminology Modal -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4" onclick="if(event.target===this)closeInfo()">
+    <div class="w-full max-w-lg rounded-t-3xl sm:rounded-2xl bg-white dark:bg-[#221711] p-6 shadow-2xl border border-[#2D1D14]/15 dark:border-white/10 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#B45309]/15 text-[#B45309] dark:text-amber-300 mb-1">Plain-English Guide</span>
+          <h3 id="infoTitle" class="font-serif text-xl font-bold"></h3>
+        </div>
+        <button onclick="closeInfo()" class="tap-min rounded-full bg-[#2D1D14]/10 dark:bg-white/10 text-sm font-bold px-3">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wide opacity-60 mb-0.5">What It Means</div>
+          <p id="infoMeaning" class="leading-relaxed"></p>
+        </div>
+        <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+          <div class="text-xs font-bold uppercase tracking-wide text-[#B45309] dark:text-amber-300 mb-0.5">Formula & Benchmark</div>
+          <p id="infoFormula" class="font-mono text-xs leading-relaxed"></p>
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wide opacity-60 mb-0.5">Why It Matters (Proprietorship B2B)</div>
+          <p id="infoWhy" class="leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universal Import Preview Modal -->
+  <div id="importModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/65 p-0 sm:p-4" onclick="if(event.target===this)closeImportModal()">
+    <div class="w-full max-w-lg rounded-t-3xl sm:rounded-2xl bg-white dark:bg-[#221711] p-5 shadow-2xl border border-[#2D1D14]/15 dark:border-white/10 max-h-[88vh] overflow-y-auto space-y-3">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 mb-1">Universal File Importer</span>
+          <h3 id="importModalTitle" class="font-serif text-lg font-bold">Verify Extracted Numbers</h3>
+          <p id="importModalDesc" class="text-xs opacity-75 mt-0.5"></p>
+        </div>
+        <button onclick="closeImportModal()" class="tap-min rounded-full bg-[#2D1D14]/10 dark:bg-white/10 text-sm font-bold px-3">✕</button>
+      </div>
+      <div id="importPreviewList" class="space-y-2 text-xs"></div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeImportModal()" class="tap-min flex-1 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-bold">Cancel</button>
+        <button onclick="applyImportedData()" class="tap-min flex-1 rounded-xl bg-[#B45309] text-white text-xs font-bold">Apply to Cockpit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[#F6F1E7]/95 dark:bg-[#140E0A]/95 backdrop-blur border-b border-[#2D1D14]/12 dark:border-white/10">
+    <div class="max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <h1 class="font-serif text-base sm:text-lg font-bold truncate">V-CONTROL BOS</h1>
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#B45309] text-white shrink-0">v6.2</span>
+        </div>
+        <p id="headerSubtitle" class="text-[11px] opacity-70 truncate">Proprietorship · 6-Seat True Mirror</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="seatModeBtn" onclick="toggleSeatMode()" class="tap-min px-2.5 rounded-xl text-[11px] font-bold bg-[#2D1D14] text-[#F6F1E7] dark:bg-amber-600 dark:text-white">6-Seat</button>
+        <button onclick="loadSampleData()" class="tap-min px-2.5 rounded-xl text-[11px] font-semibold border border-[#2D1D14]/20 dark:border-white/20 hover:bg-[#B45309]/10">Sample</button>
+        <button onclick="toggleDark()" class="tap-min px-2.5 rounded-xl text-sm border border-[#2D1D14]/20 dark:border-white/20" aria-label="Toggle Night Mode">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-3xl mx-auto px-3.5 pt-4 safe-bottom space-y-4">
+
+    <!-- TAB 1: COCKPIT -->
+    <section id="tab-cockpit" class="space-y-4">
+      <!-- Board Verdict Banner -->
+      <div id="verdictBanner" class="rounded-2xl p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="verdictBadge" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full"></span>
+            <button class="info-btn" onclick="openInfo('verdict')">i</button>
+          </div>
+          <p id="verdictReason" class="text-xs sm:text-sm mt-1.5 opacity-90"></p>
+        </div>
+        <div class="text-left sm:text-right shrink-0">
+          <div class="text-[11px] uppercase opacity-70">Req. CAGR</div>
+          <div id="reqCagrText" class="text-base font-bold tabular-nums"></div>
+        </div>
+      </div>
+
+      <!-- Hardened Alerts Strip -->
+      <div id="alertsBox" class="space-y-2"></div>
+
+      <!-- Hero True Mirror Card -->
+      <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 sm:p-5 border border-[#2D1D14]/12 dark:border-white/10 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <h2 class="font-serif text-base sm:text-lg font-bold">True Mirror — Proprietorship Equity</h2>
+            <button class="info-btn" onclick="openInfo('trueNetWorth')">i</button>
+          </div>
+          <span id="paceBadge" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+            <div class="text-[11px] opacity-70">Active Working Cap</div>
+            <div id="kpiActiveWC" class="text-base sm:text-lg font-bold tabular-nums mt-0.5"></div>
+          </div>
+          <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+            <div class="text-[11px] opacity-70">Total Liabilities</div>
+            <div id="kpiDebt" class="text-base sm:text-lg font-bold tabular-nums mt-0.5 text-red-700 dark:text-red-400"></div>
+          </div>
+          <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+            <div class="text-[11px] opacity-70">Audit-Adj. Net Worth</div>
+            <div id="kpiAuditNW" class="text-base sm:text-lg font-bold tabular-nums mt-0.5 text-[#B45309] dark:text-amber-300"></div>
+          </div>
+          <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+            <div id="kpiProjLabel" class="text-[11px] opacity-70">Proj. Yr 5 Equity</div>
+            <div id="kpiProjNW" class="text-base sm:text-lg font-bold tabular-nums mt-0.5"></div>
+          </div>
+        </div>
+
+        <!-- Capital Account Split & Drawings Opportunity Cost -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-[#2D1D14]/12 dark:border-white/10 p-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold flex items-center gap-1">Capital Account Split <button class="info-btn" onclick="openInfo('capitalAccount')">i</button></span>
+              <span id="capClosing" class="text-xs font-bold tabular-nums text-[#B45309] dark:text-amber-300"></span>
+            </div>
+            <p id="capFormulaLine" class="text-[11px] opacity-75 mt-1 tabular-nums"></p>
+          </div>
+          <div class="rounded-xl border border-[#2D1D14]/12 dark:border-white/10 p-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold flex items-center gap-1">Drawings 5Y Cost <button class="info-btn" onclick="openInfo('drawingsCost')">i</button></span>
+              <span id="drawingsCostVal" class="text-xs font-bold tabular-nums text-red-700 dark:text-red-400"></span>
+            </div>
+            <p id="drawingsNote" class="text-[11px] opacity-75 mt-1 tabular-nums"></p>
+          </div>
+        </div>
+
+        <!-- Ring-Fenced Personal Vault Summary -->
+        <div id="personalVaultCard" class="rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-[#B45309]/25 p-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold flex items-center gap-1">Ring-Fenced Personal / Family Summary <button class="info-btn" onclick="openInfo('ringFence')">i</button></span>
+            <span id="personalNetSummary" class="text-xs font-bold tabular-nums"></span>
+          </div>
+          <p id="personalExposureNote" class="text-[11px] opacity-80 mt-1"></p>
+        </div>
+      </div>
+
+      <!-- Trajectory Chart -->
+      <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 sm:p-5 border border-[#2D1D14]/12 dark:border-white/10 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1.5">
+            <h3 class="font-serif text-base font-bold">Compounding Trajectory</h3>
+            <button class="info-btn" onclick="openInfo('trajectory')">i</button>
+          </div>
+          <span id="gapLabel" class="text-xs font-semibold tabular-nums opacity-80"></span>
+        </div>
+        <div class="relative h-56 w-full">
+          <canvas id="trajectoryChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Scorecard Strip (2-Seat or 6-Seat) -->
+      <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1.5">
+            <h3 id="scorecardHeading" class="font-serif text-base font-bold">6-Seat & Pillar Scorecard</h3>
+            <button class="info-btn" onclick="openInfo('scorecard')">i</button>
+          </div>
+          <span id="seatBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F6F1E7] dark:bg-[#140E0A]"></span>
+        </div>
+        <div id="scorecardGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      </div>
+
+      <!-- Morning Huddle & CFO Leverage -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10">
+          <div class="flex items-center gap-1.5 mb-2">
+            <h3 class="font-serif text-sm font-bold">CEO Morning Huddle Run-Rates</h3>
+            <button class="info-btn" onclick="openInfo('huddle')">i</button>
+          </div>
+          <div class="space-y-1.5 text-xs tabular-nums">
+            <div class="flex justify-between"><span class="opacity-70">Break-Even Monthly Sales</span><span id="huddleBreakEven" class="font-bold"></span></div>
+            <div class="flex justify-between"><span class="opacity-70">Required Daily Billing</span><span id="huddleDailyBill" class="font-bold"></span></div>
+            <div class="flex justify-between"><span class="opacity-70">Required Daily Collection</span><span id="huddleDailyColl" class="font-bold"></span></div>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10">
+          <div class="flex items-center gap-1.5 mb-2">
+            <h3 class="font-serif text-sm font-bold">CFO & Operations Checks</h3>
+            <button class="info-btn" onclick="openInfo('roce')">i</button>
+          </div>
+          <div class="space-y-1.5 text-xs tabular-nums">
+            <div class="flex justify-between"><span class="opacity-70">3-Clock Cash Cycle</span><span id="cfoCycle" class="font-bold"></span></div>
+            <div class="flex justify-between"><span class="opacity-70">Effective ROCE vs. Debt Cost</span><span id="cfoRoceVsDebt" class="font-bold"></span></div>
+            <div class="flex justify-between seat6-only"><span class="opacity-70">COO OTIF Fulfillment</span><span id="cooOtif" class="font-bold"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- #1 Highest-Leverage Fix -->
+      <div class="rounded-2xl bg-[#2D1D14] text-[#F6F1E7] dark:bg-[#2B1D14] p-4 sm:p-5 shadow-md">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">#1 Highest-Leverage Fix This Month</span>
+          <span id="topLeverGain" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 tabular-nums"></span>
+        </div>
+        <h3 id="topLeverTitle" class="font-serif text-lg font-bold mb-2"></h3>
+        <ol id="topLeverSteps" class="list-decimal list-inside text-xs sm:text-sm space-y-1 text-[#F6F1E7]/90 mb-3"></ol>
+        <div id="leverRankList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] opacity-85"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MY NUMBERS -->
+    <section id="tab-numbers" class="hidden space-y-3">
+      <!-- Universal File Importer Card -->
+      <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-white dark:from-[#2A1C13] dark:to-[#221711] p-4 border border-[#B45309]/30 shadow-sm space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h2 class="font-serif text-base font-bold">Universal File Importer</h2>
+              <button class="info-btn" onclick="openInfo('importer')">i</button>
+            </div>
+            <p class="text-xs opacity-75">Upload TallyPrime Excel (.xlsx/.xls), CSV (.csv), or BOS Backup (.json) privately on your device.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <label class="tap-min px-3.5 rounded-xl bg-[#B45309] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm">
+            <span>📂 Import Excel / CSV / JSON</span>
+            <input id="universalFileInput" type="file" accept=".xlsx,.xls,.csv,.json" class="hidden" onchange="handleUniversalImport(event)" />
+          </label>
+          <button onclick="downloadSampleTallyCsv()" class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-semibold">⬇ Sample Tally CSV</button>
+        </div>
+      </div>
+
+      <!-- Goal & Mode Setup -->
+      <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-serif text-base font-bold">Goal & Proprietorship Setup</h2>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer tap-min">
+            <input id="ringFenceToggle" type="checkbox" class="rounded accent-[#B45309] w-4 h-4" onchange="saveAndRender()" />
+            Ring-Fence Personal Vault
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Target Capital (₹) <button class="info-btn" onclick="openInfo('targetCap')">i</button></label>
+            <div class="flex items-center gap-1">
+              <button type="button" class="step-btn" onclick="stepInput('targetCapital', -500000)">−</button>
+              <input id="targetCapital" type="number" step="500000" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-2.5 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+              <button type="button" class="step-btn" onclick="stepInput('targetCapital', 500000)">+</button>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Horizon (Years) <button class="info-btn" onclick="openInfo('horizon')">i</button></label>
+            <div class="flex items-center gap-1">
+              <button type="button" class="step-btn" onclick="stepInput('horizonYears', -1)">−</button>
+              <input id="horizonYears" type="number" min="1" max="15" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-2.5 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+              <button type="button" class="step-btn" onclick="stepInput('horizonYears', 1)">+</button>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Effective Tax Rate (%) <button class="info-btn" onclick="openInfo('taxRate')">i</button></label>
+            <div class="flex items-center gap-1">
+              <button type="button" class="step-btn" onclick="stepInput('taxRate', -5)">−</button>
+              <input id="taxRate" type="number" min="0" max="50" step="1" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-2.5 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+              <button type="button" class="step-btn" onclick="stepInput('taxRate', 5)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer 1: Proprietorship Capital & Personal Vault -->
+      <details open class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10">
+        <summary class="font-serif text-base font-bold cursor-pointer flex items-center justify-between">
+          <span>Proprietorship Capital, Drawings & Personal Vault</span>
+          <span class="text-xs font-sans font-bold text-[#B45309]">OWNER</span>
+        </summary>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Opening Capital (₹) <button class="info-btn" onclick="openInfo('capitalAccount')">i</button></label>
+            <input id="openingCapital" type="number" step="100000" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Monthly Owner Drawings (₹) <button class="info-btn" onclick="openInfo('drawingsCost')">i</button></label>
+            <input id="monthlyDrawings" type="number" step="5000" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Personal / Family Assets (₹) <button class="info-btn" onclick="openInfo('ringFence')">i</button></label>
+            <input id="personalAssets" type="number" step="100000" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Personal Liabilities / Home Loan (₹) <button class="info-btn" onclick="openInfo('ringFence')">i</button></label>
+            <input id="personalDebt" type="number" step="100000" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+        </div>
+      </details>
+
+      <!-- Drawer 2: CFO Balance Sheet & Cash Cycle -->
+      <details open class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10">
+        <summary class="font-serif text-base font-bold cursor-pointer flex items-center justify-between">
+          <span>CFO — Balance Sheet, CC/OD & Cash Cycle</span>
+          <span class="text-xs font-sans font-bold text-[#B45309]">CFO</span>
+        </summary>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Business Working Capital (₹) <button class="info-btn" onclick="openInfo('trueNetWorth')">i</button></label>
+            <input id="businessCapital" type="number" step="100000" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Fixed Assets Value (₹) <button class="info-btn" onclick="openInfo('trueNetWorth')">i</button></label>
+            <input id="fixedAssets" type="number" step="100000" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Loans & CC/OD Utilized (₹) <button class="info-btn" onclick="openInfo('ccodAlert')">i</button></label>
+            <input id="totalDebt" type="number" step="100000" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Bank CC/OD Drawing Power (₹) <button class="info-btn" onclick="openInfo('ccodAlert')">i</button></label>
+            <input id="drawingPower" type="number" step="100000" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Avg. Debt Interest Rate (%) <button class="info-btn" onclick="openInfo('roce')">i</button></label>
+            <input id="debtInterest" type="number" step="0.5" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Stuck Leakage (>30d / Dead) (₹) <button class="info-btn" onclick="openInfo('leakage')">i</button></label>
+            <input id="leakageAmount" type="number" step="50000" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Net Margin (%) <button class="info-btn" onclick="openInfo('margin')">i</button></label>
+            <input id="netMargin" type="number" step="0.5" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Reinvestment Rate (%) <button class="info-btn" onclick="openInfo('reinvest')">i</button></label>
+            <input id="reinvestRate" type="number" step="5" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">3-Clock: Inv + Rec − Pay Days <button class="info-btn" onclick="openInfo('cycle')">i</button></label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <input id="invDays" type="number" placeholder="Inv" title="Inventory Days" class="rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-2 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+              <input id="recDays" type="number" placeholder="Rec" title="Receivable Days" class="rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-2 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+              <input id="payDays" type="number" placeholder="Pay" title="Payable Days" class="rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-2 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Monthly Fixed Burn + EMI (₹) <button class="info-btn" onclick="openInfo('huddle')">i</button></label>
+            <input id="monthlyBurn" type="number" step="25000" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+        </div>
+      </details>
+
+      <!-- Drawer 3: 6-Seat Governance (Hidden in 2-Seat Mode) -->
+      <details class="seat6-only rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10">
+        <summary class="font-serif text-base font-bold cursor-pointer flex items-center justify-between">
+          <span>COO · CA · Director · HR Continuity</span>
+          <span class="text-xs font-sans font-bold text-[#B45309]">6-SEAT</span>
+        </summary>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">CA Statutory & Tax Reserves (₹) <button class="info-btn" onclick="openInfo('caVault')">i</button></label>
+            <input id="taxReserve" type="number" step="25000" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">COO OTIF Fulfillment (%) <button class="info-btn" onclick="openInfo('otif')">i</button></label>
+            <input id="otifRate" type="number" min="0" max="100" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Supply Reliability <button class="info-btn" onclick="openInfo('supply')">i</button></label>
+            <select id="supplyStatus" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-white dark:bg-[#221711] px-3 py-2 text-sm" onchange="saveAndRender()">
+              <option value="Ready to Scale">Ready to Scale</option>
+              <option value="Occasional Stockouts">Occasional Stockouts</option>
+              <option value="Capped / Irregular">Capped / Irregular</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Top-5 Dealer Share (%) <button class="info-btn" onclick="openInfo('dealerRisk')">i</button></label>
+            <input id="top5DealerShare" type="number" min="0" max="100" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">Payroll % of Gross Profit <button class="info-btn" onclick="openInfo('hrRisk')">i</button></label>
+            <input id="payrollRatio" type="number" min="0" max="100" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-sm tabular-nums" onchange="saveAndRender()" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold flex items-center gap-1 mb-1">SPOF Continuity Status <button class="info-btn" onclick="openInfo('spof')">i</button></label>
+            <select id="spofStatus" class="w-full rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-white dark:bg-[#221711] px-3 py-2 text-sm" onchange="saveAndRender()">
+              <option value="Covered">Covered (#2 Backup Ready)</option>
+              <option value="Partial">Partial (Tally/Dealer Gap)</option>
+              <option value="Single-Point">Single-Point-of-Failure</option>
+            </select>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- TAB 3: WHAT-IF SIMULATOR -->
+    <section id="tab-sim" class="hidden space-y-4">
+      <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 sm:p-5 border border-[#2D1D14]/12 dark:border-white/10 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-serif text-base font-bold">What-If Growth & Debt Simulator</h2>
+            <p class="text-xs opacity-70">Test changes safely before committing stock, credit, or prepayments.</p>
+          </div>
+          <button onclick="resetSim()" class="text-xs font-bold text-[#B45309] tap-min px-2">Reset</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <div class="flex justify-between mb-1"><span>Net Margin Delta (%)</span><span id="simMarginVal" class="font-bold tabular-nums"></span></div>
+            <input id="simMargin" type="range" min="-3" max="6" step="0.5" value="0" class="w-full accent-[#B45309]" oninput="render()" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span>Cash Cycle Shift (Days)</span><span id="simCycleVal" class="font-bold tabular-nums"></span></div>
+            <input id="simCycle" type="range" min="-30" max="20" step="2" value="0" class="w-full accent-[#B45309]" oninput="render()" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span>Leakage Recovery (%)</span><span id="simLeakVal" class="font-bold tabular-nums"></span></div>
+            <input id="simLeak" type="range" min="0" max="100" step="5" value="0" class="w-full accent-[#B45309]" oninput="render()" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span>Reinvestment Delta (%)</span><span id="simReinvVal" class="font-bold tabular-nums"></span></div>
+            <input id="simReinv" type="range" min="-20" max="30" step="5" value="0" class="w-full accent-[#B45309]" oninput="render()" />
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span>Extra Debt Prepayment (₹ Lakh)</span><span id="simDebtVal" class="font-bold tabular-nums"></span></div>
+            <input id="simDebtPay" type="range" min="0" max="25" step="1" value="0" class="w-full accent-[#B45309]" oninput="render()" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+          <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+            <div class="text-[11px] opacity-70">Current Yr N</div>
+            <div id="simCurrYrN" class="text-sm sm:text-base font-bold tabular-nums"></div>
+          </div>
+          <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+            <div class="text-[11px] opacity-70">Simulated Yr N</div>
+            <div id="simNewYrN" class="text-sm sm:text-base font-bold tabular-nums text-[#B45309] dark:text-amber-300"></div>
+          </div>
+          <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+            <div class="text-[11px] opacity-70">Net Equity Gain</div>
+            <div id="simDelta" class="text-sm sm:text-base font-bold tabular-nums"></div>
+          </div>
+          <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+            <div class="text-[11px] opacity-70">Time Shaved</div>
+            <div id="simMonths" class="text-sm sm:text-base font-bold tabular-nums"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BOARD PACK & SETTINGS -->
+    <section id="tab-log" class="hidden space-y-4">
+      <!-- Snapshots & Share -->
+      <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-serif text-base font-bold">Monthly Snapshots & Share</h2>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="saveSnapshot()" class="tap-min px-3 rounded-xl bg-[#B45309] text-white text-xs font-bold">+ Save Month</button>
+            <button onclick="copyBoardSummary()" class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-semibold">Copy</button>
+            <button onclick="shareWhatsApp()" class="tap-min px-3 rounded-xl bg-emerald-700 text-white text-xs font-bold">WhatsApp</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left tabular-nums">
+            <thead>
+              <tr class="border-b border-[#2D1D14]/15 dark:border-white/15 opacity-70">
+                <th class="py-2 pr-2">Date</th>
+                <th class="py-2 pr-2">Audit NW</th>
+                <th class="py-2 pr-2">Debt</th>
+                <th class="py-2">Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Multi-Device Cloud Sync (Supabase) -->
+      <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-base font-bold">Multi-Device Sync (Supabase)</h3>
+          <span id="syncStatusLabel" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F6F1E7] dark:bg-[#140E0A]">Local only</span>
+        </div>
+        <p class="text-xs opacity-75">Paste your Supabase Project URL and Anon Key once to sync across your phone, tablet, and laptop. Your 4-digit PIN stays strictly on this device.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="sbUrlInput" type="url" placeholder="https://project-id.supabase.co" class="rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-xs" />
+          <input id="sbKeyInput" type="password" placeholder="Supabase Anon Public Key" class="rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-xs" />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="saveCloudConfig()" class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-bold">Save Cloud Keys</button>
+          <button onclick="manualSyncNow()" class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-semibold">Sync Now</button>
+        </div>
+        <div id="loggedOutControls" class="flex flex-col sm:flex-row gap-2 pt-1">
+          <input id="authEmail" type="email" placeholder="Enter your email for magic login link" class="flex-1 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 bg-transparent px-3 py-2 text-xs" />
+          <button onclick="sendMagicLink()" class="tap-min px-3.5 rounded-xl bg-[#B45309] text-white text-xs font-bold">Send Login Link</button>
+        </div>
+        <div id="loggedInControls" class="hidden flex items-center justify-between gap-2 text-xs pt-1">
+          <span id="authUserEmail" class="truncate font-semibold"></span>
+          <button onclick="signOutCloud()" class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 font-semibold">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Backup, Privacy PIN & Audio -->
+      <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-base font-bold">Backup, Privacy PIN & Audio</h3>
+          <span class="text-[11px] font-bold opacity-60">V-CONTROL BOS v6.2</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportJson()" class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-semibold">Export JSON</button>
+          <label class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-semibold inline-flex items-center cursor-pointer">
+            Import JSON <input type="file" accept=".json" class="hidden" onchange="handleUniversalImport(event)" />
+          </label>
+          <button onclick="setupPin()" class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-semibold">Set / Clear PIN</button>
+          <button id="audioMuteBtn" onclick="toggleAudio()" class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-semibold">🔊 Sound: On</button>
+          <button onclick="playChime('success')" class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-semibold">Test Chime</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-[11px] opacity-60 pt-2">
+      V-CONTROL BOS · v6.2 · Proprietorship True Mirror (Offline-First PWA)
+    </footer>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#F6F1E7]/95 dark:bg-[#140E0A]/95 backdrop-blur border-t border-[#2D1D14]/12 dark:border-white/10">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 px-2 py-1.5">
+      <button data-tab="cockpit" onclick="switchTab('cockpit')" class="nav-btn tap-min flex flex-col items-center justify-center rounded-xl text-xs font-bold text-[#B45309]">Cockpit</button>
+      <button data-tab="numbers" onclick="switchTab('numbers')" class="nav-btn tap-min flex flex-col items-center justify-center rounded-xl text-xs font-semibold opacity-70">My Numbers</button>
+      <button data-tab="sim" onclick="switchTab('sim')" class="nav-btn tap-min flex flex-col items-center justify-center rounded-xl text-xs font-semibold opacity-70">What-If</button>
+      <button data-tab="log" onclick="switchTab('log')" class="nav-btn tap-min flex flex-col items-center justify-center rounded-xl text-xs font-semibold opacity-70">Board Pack</button>
+    </div>
+  </nav>
+
+  <script>
+    const APP_VERSION = 'v6.2';
+    const STORAGE_KEY = 'vcontrol_bos_v62_state';
+    const CLOUD_CFG_KEY = 'vcontrol_bos_v62_cloud_cfg';
+    const QUEUE_KEY = 'vcontrol_bos_v62_pending_push';
+
+    const INFO_MAP = {
+      verdict: { title: 'Board Verdict', meaning: 'Your single monthly command across finance, operations, and governance.', formula: 'POLICY BREACH if insolvent/SPOF/CC-OD negative; DEFEND if ROCE < Debt Cost; OPTIMIZE if Margin < 10% or OTIF < 92%; else ATTACK.', why: 'Stops proprietors from pushing sales when bank cushion or single-person risk is stretched.' },
+      trueNetWorth: { title: 'Audit-Adjusted True Net Worth', meaning: 'Business capital + fixed assets minus loans, statutory reserves, and a 50% conservative haircut on stuck leakage.', formula: '(Business Cap + Fixed Assets) − Debt − Tax Reserve − 0.5 × Leakage', why: 'Prevents mistaking bank CC/OD drawing power or overdue dealer bills for real equity.' },
+      capitalAccount: { title: 'Proprietorship Capital Account', meaning: 'Reconciles opening proprietorship capital, retained profit, and annual owner drawings.', formula: 'Opening Capital + Retained Profit − Annual Drawings = Closing Capital', why: 'In a sole proprietorship, personal withdrawals directly shrink compounding equity.' },
+      drawingsCost: { title: 'Drawings 5Y Opportunity Cost', meaning: 'Estimated 5-year compounded wealth foregone by withdrawing cash for household use.', formula: 'Annual Drawings × [((1 + r)^5 − 1) / r]', why: 'Makes monthly draw discipline visible alongside your 5-year wealth target.' },
+      ringFence: { title: 'Ring-Fenced Personal Vault', meaning: 'Tracks personal/family assets separately from business ROCE while reminding you of unlimited liability.', formula: 'Personal Net = Personal Assets − Personal Liabilities', why: 'Keeps business return math honest while surfacing total household debt exposure.' },
+      ccodAlert: { title: 'CC/OD Cushion Alert', meaning: 'Checks available bank drawing power after debt utilized and 50% of overdue leakage.', formula: 'Cushion = Drawing Power − (Debt + 0.5 × Leakage)', why: 'Prevents sudden bank drawing-power cuts and EMI stress.' },
+      spof: { title: 'SPOF Continuity', meaning: 'Checks if banking, UPI, Tally access, and top dealers can run if the founder is away.', formula: 'Covered | Partial | Single-Point-of-Failure', why: 'Proprietorships stall fast during health or travel gaps without a trained backup.' },
+      importer: { title: 'Universal File Importer', meaning: 'Reads TallyPrime Excel (.xlsx/.xls), CSV (.csv), or BOS JSON (.json) files directly in your browser.', formula: 'Matches Capital, Stock, Debtors, CC/OD, Fixed Assets, and Taxes automatically.', why: 'Saves monthly typing time and keeps your financial files 100% private on your device.' },
+      trajectory: { title: 'Compounding Trajectory', meaning: 'Compares your required target path against your tax-adjusted current pace and simulated pace.', formula: 'Target(t) = Start × (Target/Start)^(t/N)', why: 'Shows early whether margin or cash cycle is falling behind schedule.' },
+      scorecard: { title: '2-Seat / 6-Seat Scorecard', meaning: 'Traffic-light health check across your active leadership seats.', formula: 'Solid (Green) vs. Cracked (Amber/Red)', why: 'Pinpoints which pillar is blocking compounding this month.' },
+      huddle: { title: 'Morning Huddle Run-Rates', meaning: 'Converts fixed monthly burn and EMIs into daily billing and collection targets.', formula: 'Daily Target = (Monthly Burn × 12) / 300 working days', why: 'Turns abstract 5-year targets into concrete morning execution for your team.' },
+      roce: { title: 'ROCE vs. Debt Cost', meaning: 'Compares annual return on active working capital against your bank borrowing rate.', formula: 'ROCE = Net Margin × (365 / Cycle) × (Active WC / Cap)', why: 'If bank interest exceeds ROCE, pay down OD before expanding credit.' },
+      targetCap: { title: 'Target Capital', meaning: 'Your multi-year net worth goal.', formula: 'Default ₹2.00 Cr', why: 'Anchors your required annual compounding rate (CAGR).' },
+      horizon: { title: 'Horizon (Years)', meaning: 'Years allowed to reach your target capital.', formula: 'Default 5 years', why: 'Sets the required speed of capital rotation.' },
+      taxRate: { title: 'Effective Tax Rate', meaning: 'Income/advance tax percentage deducted from compounding profit.', formula: 'After-Tax Retention = Reinvest % × (1 − Tax %)', why: 'Prevents overstating 5-year equity by ignoring advance tax.' },
+      leakage: { title: 'Working Capital Leakage', meaning: 'Cash stuck in >30-day overdue receivables, dead stock, or stuck vendor advances.', formula: 'Active WC = Business Working Capital − Leakage', why: 'Uncollected credit starves fast-moving inventory.' },
+      margin: { title: 'Net Margin (%)', meaning: 'Net profit per rupee of sales after COGS, freight, schemes, and overheads.', formula: 'Net Profit / Billing', why: 'Primary profit multiplier in your ROCE.' },
+      reinvest: { title: 'Reinvestment Rate (%)', meaning: 'Share of net profit kept inside the business after personal drawings.', formula: 'Retained Profit / Net Profit', why: 'Drives internal compounding without fresh debt.' },
+      cycle: { title: '3-Clock Cash Cycle', meaning: 'Total days cash is tied up from paying suppliers to collecting from dealers.', formula: 'Inventory Days + Receivable Days − Payable Days', why: 'Shorter cycles multiply annual stock rotations.' },
+      caVault: { title: 'CA Statutory Reserve', meaning: 'GST, TDS, PF, and advance-tax dues set aside.', formula: 'Deducted from free equity', why: 'Stops statutory bills from wiping out working capital.' },
+      otif: { title: 'COO OTIF (%)', meaning: 'On-Time In-Full order fulfillment rate.', formula: 'Benchmark ≥ 92%', why: 'Protects dealer loyalty and repeat orders.' },
+      supply: { title: 'Supply Reliability', meaning: 'Manufacturer/vendor stock availability.', formula: 'Ready | Occasional | Capped', why: 'Warns before scaling sales into a supply bottleneck.' },
+      dealerRisk: { title: 'Top-5 Dealer Share', meaning: 'Percentage of billing concentrated in your top 5 dealers.', formula: 'Benchmark ≤ 50%', why: 'Protects against sudden default or churn shocks.' },
+      hrRisk: { title: 'Payroll % of Gross Profit', meaning: 'Total salaries relative to gross profit.', formula: 'Benchmark ≤ 35%', why: 'Prevents fixed salary bloat from eroding margin.' }
+    };
+
+    const DEFAULT_STATE = {
+      dark: false,
+      seatMode: '6',
+      soundMuted: false,
+      pin: '',
+      ringFenceToggle: true,
+      targetCapital: 20000000,
+      horizonYears: 5,
+      taxRate: 25,
+      openingCapital: 2500000,
+      monthlyDrawings: 60000,
+      personalAssets: 4500000,
+      personalDebt: 1200000,
+      businessCapital: 3500000,
+      fixedAssets: 800000,
+      totalDebt: 1400000,
+      drawingPower: 1800000,
+      debtInterest: 10.5,
+      leakageAmount: 550000,
+      netMargin: 11,
+      reinvestRate: 75,
+      invDays: 28,
+      recDays: 42,
+      payDays: 18,
+      monthlyBurn: 220000,
+      taxReserve: 180000,
+      otifRate: 93,
+      supplyStatus: 'Ready to Scale',
+      top5DealerShare: 44,
+      payrollRatio: 28,
+      spofStatus: 'Partial',
+      clientUpdatedAt: '',
+      logs: []
+    };
+
+    let state = loadState();
+    let chartInstance = null;
+    let pendingImportPatch = null;
+    let sbClient = null;
+    let pushTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw) } : { ...DEFAULT_STATE };
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function persistState(triggerCloud = true) {
+      state.clientUpdatedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (triggerCloud) scheduleCloudPush();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // Subtle Web Audio Cues
+    function playChime(type = 'tap') {
+      if (state.soundMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const now = ctx.currentTime;
+        if (type === 'success') {
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.12);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.25);
+        } else {
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.1);
+        }
+      } catch {}
+    }
+
+    function toggleAudio() {
+      state.soundMuted = !state.soundMuted;
+      persistState(false);
+      updateAudioBtn();
+      if (!state.soundMuted) playChime('success');
+    }
+
+    function updateAudioBtn() {
+      const btn = document.getElementById('audioMuteBtn');
+      if (btn) btn.textContent = state.soundMuted ? '🔇 Sound: Muted' : '🔊 Sound: On';
+    }
+
+    function fmtINR(val) {
+      const n = Number.isFinite(val) ? val : 0;
+      const sign = n < 0 ? '-' : '';
+      const abs = Math.abs(n);
+      if (abs >= 10000000) return `${sign}₹${(abs / 10000000).toFixed(2)} Cr`;
+      if (abs >= 100000) return `${sign}₹${(abs / 100000).toFixed(2)} L`;
+      return `${sign}₹${Math.round(abs).toLocaleString('en-IN')}`;
+    }
+
+    function stepInput(id, delta) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const cur = parseFloat(el.value) || 0;
+      const minAttr = el.getAttribute('min');
+      const maxAttr = el.getAttribute('max');
+      let next = cur + delta;
+      if (minAttr !== null) next = Math.max(parseFloat(minAttr), next);
+      if (maxAttr !== null) next = Math.min(parseFloat(maxAttr), next);
+      el.value = next;
+      playChime('tap');
+      saveAndRender();
+    }
+
+    function syncInputsFromState() {
+      const ids = [
+        'targetCapital','horizonYears','taxRate','openingCapital','monthlyDrawings',
+        'personalAssets','personalDebt','businessCapital','fixedAssets','totalDebt',
+        'drawingPower','debtInterest','leakageAmount','netMargin','reinvestRate',
+        'invDays','recDays','payDays','monthlyBurn','taxReserve','otifRate',
+        'supplyStatus','top5DealerShare','payrollRatio','spofStatus'
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = state[id];
+      });
+      document.getElementById('ringFenceToggle').checked = !!state.ringFenceToggle;
+      document.documentElement.classList.toggle('dark', !!state.dark);
+      updateSeatUI();
+      updateAudioBtn();
+    }
+
+    function readInputsToState() {
+      const numIds = [
+        'targetCapital','horizonYears','taxRate','openingCapital','monthlyDrawings',
+        'personalAssets','personalDebt','businessCapital','fixedAssets','totalDebt',
+        'drawingPower','debtInterest','leakageAmount','netMargin','reinvestRate',
+        'invDays','recDays','payDays','monthlyBurn','taxReserve','otifRate',
+        'top5DealerShare','payrollRatio'
+      ];
+      numIds.forEach(id => {
+        const v = parseFloat(document.getElementById(id).value);
+        state[id] = Number.isFinite(v) ? v : 0;
+      });
+      state.horizonYears = Math.max(1, Math.min(15, state.horizonYears || 5));
+      state.supplyStatus = document.getElementById('supplyStatus').value;
+      state.spofStatus = document.getElementById('spofStatus').value;
+      state.ringFenceToggle = document.getElementById('ringFenceToggle').checked;
+    }
+
+    function toggleSeatMode() {
+      state.seatMode = state.seatMode === '6' ? '2' : '6';
+      playChime('tap');
+      persistState();
+      updateSeatUI();
+      render();
+    }
+
+    function updateSeatUI() {
+      const isSix = state.seatMode !== '2';
+      document.getElementById('seatModeBtn').textContent = isSix ? '6-Seat' : '2-Seat';
+      document.getElementById('headerSubtitle').textContent = isSix
+        ? 'Proprietorship · 6-Seat True Mirror'
+        : 'Proprietorship · Simple 2-Seat (CEO + CFO)';
+      document.getElementById('scorecardHeading').textContent = isSix
+        ? '6-Seat & Pillar Scorecard'
+        : '2-Seat Daily Scorecard (CEO + CFO)';
+      document.getElementById('seatBadge').textContent = isSix ? 'FULL GOVERNANCE' : 'DAILY MODE';
+      document.querySelectorAll('.seat6-only').forEach(el => {
+        el.classList.toggle('hidden', !isSix);
+      });
+    }
+
+    function computeMetrics(override = {}) {
+      const s = { ...state, ...override };
+      const cap = Math.max(0, s.businessCapital || 0);
+      const fixed = Math.max(0, s.fixedAssets || 0);
+      const debt = Math.max(0, s.totalDebt || 0);
+      const taxRes = Math.max(0, s.taxReserve || 0);
+      const leakage = Math.max(0, Math.min(s.leakageAmount || 0, cap + fixed));
+
+      const activeWC = Math.max(0, cap - leakage);
+      const auditNW = (cap + fixed) - debt - taxRes - (0.5 * leakage);
+      const isInsolvent = auditNW <= 0;
+
+      const rawCycle = (s.invDays || 0) + (s.recDays || 0) - (s.payDays || 0);
+      const cycleDays = Math.max(7, rawCycle);
+      const rotations = 365 / cycleDays;
+
+      const denomCap = Math.max(1, cap);
+      const roce = (s.netMargin / 100) * rotations * (activeWC / denomCap);
+      const taxFactor = 1 - Math.min(0.5, Math.max(0, (s.taxRate || 0) / 100));
+      const retention = Math.max(0, Math.min(1, (s.reinvestRate || 0) / 100)) * taxFactor;
+
+      const compRate = s.reinvestRate <= 0
+        ? 0
+        : Math.max(-0.35, Math.min(1.5, roce * retention));
+
+      const horizon = Math.max(1, s.horizonYears || 5);
+      const target = Math.max(1, s.targetCapital || 1);
+      const reqCagr = isInsolvent ? null : Math.pow(target / auditNW, 1 / horizon) - 1;
+
+      const annualDrawings = Math.max(0, s.monthlyDrawings || 0) * 12;
+      const projYrN = isInsolvent
+        ? auditNW - (annualDrawings * horizon)
+        : auditNW * Math.pow(1 + compRate, horizon);
+
+      const retainedEst = Math.max(0, auditNW * (s.netMargin / 100) * ((s.reinvestRate || 0) / 100));
+      const closingCap = (s.openingCapital || 0) + retainedEst - annualDrawings;
+
+      const rDraw = s.netMargin > 0 ? Math.max(0.06, Math.min(0.35, compRate)) : 0.06;
+      const drawings5YCost = annualDrawings * ((Math.pow(1 + rDraw, 5) - 1) / rDraw);
+
+      const ccCushion = (s.drawingPower || 0) - (debt + 0.5 * leakage);
+      const personalNet = (s.personalAssets || 0) - (s.personalDebt || 0);
+      const totalExposureDebt = debt + (s.ringFenceToggle ? 0 : Math.max(0, s.personalDebt || 0));
+
+      let verdict = 'ATTACK (SCALE)';
+      let verdictReason = 'ROCE beats debt cost, OTIF is healthy, and continuity guards are clear.';
+      if (isInsolvent) {
+        verdict = 'POLICY BREACH';
+        verdictReason = 'Audit-adjusted net worth is zero or negative—halt drawings and restructure debt immediately.';
+      } else if ((s.seatMode !== '2' && s.spofStatus === 'Single-Point') || ccCushion < 0) {
+        verdict = 'POLICY BREACH';
+        verdictReason = ccCushion < 0
+          ? 'CC/OD drawing power cushion is negative—stabilize DP before scaling.'
+          : 'Single-Point-of-Failure detected in banking, Tally, or dealer continuity.';
+      } else if (roce * 100 < s.debtInterest || (denomCap > 0 && leakage / denomCap >= 0.25)) {
+        verdict = 'DEFEND (CASH & DEBT)';
+        verdictReason = 'Borrowing cost or overdue leakage is dragging equity—prioritize collections & OD paydown.';
+      } else if (s.netMargin < 10 || (s.seatMode !== '2' && s.otifRate < 92)) {
+        verdict = 'OPTIMIZE (MARGIN/OTIF)';
+        verdictReason = 'Solvency is intact, but margin or fulfillment needs tuning before aggressive expansion.';
+      }
+
+      return {
+        cap, leakage, activeWC, auditNW, isInsolvent, rawCycle, cycleDays,
+        rotations, roce, compRate, reqCagr, projYrN, closingCap, drawings5YCost,
+        ccCushion, personalNet, totalExposureDebt, verdict, verdictReason
+      };
+    }
+
+    function yearsToTarget(startNW, rate, target) {
+      if (startNW <= 0 || rate <= 0.0001 || target <= startNW) return null;
+      return Math.log(target / startNW) / Math.log(1 + rate);
+    }
+
+    function render() {
+      const m = computeMetrics();
+      const s = state;
+      const isSix = s.seatMode !== '2';
+
+      // Verdict Banner
+      const banner = document.getElementById('verdictBanner');
+      const badge = document.getElementById('verdictBadge');
+      banner.className = 'rounded-2xl p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 ' + (
+        m.verdict.startsWith('POLICY') ? 'bg-red-50 dark:bg-red-950/40 border-red-300 dark:border-red-800' :
+        m.verdict.startsWith('DEFEND') ? 'bg-amber-50 dark:bg-amber-950/35 border-amber-300 dark:border-amber-700' :
+        'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800'
+      );
+      badge.className = 'text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full ' + (
+        m.verdict.startsWith('POLICY') ? 'bg-red-700 text-white' :
+        m.verdict.startsWith('DEFEND') ? 'bg-amber-700 text-white' :
+        'bg-emerald-700 text-white'
+      );
+      badge.textContent = m.verdict;
+      document.getElementById('verdictReason').textContent = m.verdictReason;
+      document.getElementById('reqCagrText').textContent = m.reqCagr === null ? 'INSOLVENT' : `${(m.reqCagr * 100).toFixed(1)}%`;
+
+      // Hardened Alerts
+      const alerts = [];
+      if (m.ccCushion < 200000) {
+        alerts.push(`<div class="rounded-xl bg-red-100/90 dark:bg-red-950/50 border border-red-300 dark:border-red-800 px-3.5 py-2.5 text-xs font-semibold flex items-center justify-between gap-2"><span>CC/OD Cushion Alert: DP buffer is ${fmtINR(m.ccCushion)} after debt & 50% leakage.</span><button class="info-btn" onclick="openInfo('ccodAlert')">i</button></div>`);
+      }
+      if (s.recDays > 180) {
+        alerts.push(`<div class="rounded-xl bg-red-100/90 dark:bg-red-950/50 border border-red-300 dark:border-red-800 px-3.5 py-2.5 text-xs font-semibold">Severe Credit Lock: Receivable days (${s.recDays}d) exceed 180 days—freeze credit to overdue accounts.</div>`);
+      }
+      if (s.netMargin < 0) {
+        alerts.push(`<div class="rounded-xl bg-red-100/90 dark:bg-red-950/50 border border-red-300 dark:border-red-800 px-3.5 py-2.5 text-xs font-semibold">Negative Margin (${s.netMargin}%): Personal drawings are compounding a cash deficit.</div>`);
+      }
+      if (isSix && s.spofStatus !== 'Covered') {
+        alerts.push(`<div class="rounded-xl bg-amber-100/90 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 px-3.5 py-2.5 text-xs font-semibold flex items-center justify-between gap-2"><span>SPOF Continuity: ${s.spofStatus} — verify bank/UPI/Tally backup & dealer handover.</span><button class="info-btn" onclick="openInfo('spof')">i</button></div>`);
+      }
+      if (isSix && s.supplyStatus === 'Capped / Irregular') {
+        alerts.push(`<div class="rounded-xl bg-amber-100/90 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 px-3.5 py-2.5 text-xs font-semibold">Supply Warning: Capped / Irregular supply — fix vendor capacity before scaling sales.</div>`);
+      }
+      document.getElementById('alertsBox').innerHTML = alerts.join('');
+
+      // KPIs
+      document.getElementById('kpiActiveWC').textContent = fmtINR(m.activeWC);
+      document.getElementById('kpiDebt').textContent = fmtINR(s.totalDebt);
+      document.getElementById('kpiAuditNW').textContent = fmtINR(m.auditNW);
+      document.getElementById('kpiProjLabel').textContent = `Proj. Yr ${s.horizonYears} Equity`;
+      document.getElementById('kpiProjNW').textContent = fmtINR(m.projYrN);
+      const onTrack = !m.isInsolvent && m.projYrN >= s.targetCapital;
+      const paceBadge = document.getElementById('paceBadge');
+      paceBadge.textContent = m.isInsolvent ? 'INSOLVENT' : (onTrack ? 'ON TRACK' : 'BEHIND TARGET');
+      paceBadge.className = `text-xs font-bold px-2.5 py-1 rounded-full ${m.isInsolvent ? 'bg-red-100 text-red-800' : (onTrack ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800')}`;
+
+      // Capital Account & Drawings
+      document.getElementById('capClosing').textContent = fmtINR(m.closingCap);
+      document.getElementById('capFormulaLine').textContent = `Open ${fmtINR(s.openingCapital)} − Draws ${fmtINR(s.monthlyDrawings * 12)}/yr`;
+      document.getElementById('drawingsCostVal').textContent = fmtINR(m.drawings5YCost);
+      document.getElementById('drawingsNote').textContent = `At ${fmtINR(s.monthlyDrawings)}/mo personal draw`;
+
+      // Personal Vault
+      const pvCard = document.getElementById('personalVaultCard');
+      pvCard.classList.toggle('hidden', !s.ringFenceToggle);
+      document.getElementById('personalNetSummary').textContent = `Net ${fmtINR(m.personalNet)}`;
+      document.getElementById('personalExposureNote').textContent = `Ring-fenced from ROCE. Proprietorship unlimited-liability note: combined debt exposure is ${fmtINR(m.totalExposureDebt)}.`;
+
+      // Morning Huddle & CFO Checks
+      const annualBurn = s.monthlyBurn * 12;
+      document.getElementById('huddleBreakEven').textContent = fmtINR(s.monthlyBurn);
+      document.getElementById('huddleDailyBill').textContent = fmtINR(annualBurn / 300);
+      document.getElementById('huddleDailyColl').textContent = fmtINR(annualBurn / 300);
+      document.getElementById('cfoCycle').textContent = `${m.cycleDays}d (${m.rotations.toFixed(1)}x/yr)`;
+      document.getElementById('cfoRoceVsDebt').textContent = `${(m.roce * 100).toFixed(1)}% vs ${s.debtInterest}%`;
+      document.getElementById('cooOtif').textContent = `${s.otifRate}%`;
+      document.getElementById('gapLabel').textContent = `Gap: ${fmtINR(s.targetCapital - m.projYrN)}`;
+
+      // Scorecard (2-Seat vs 6-Seat)
+      const allSeats = [
+        { seat: 'CEO', label: 'Margin', ok: s.netMargin >= 10, core: true },
+        { seat: 'CFO', label: 'Cycle', ok: m.cycleDays <= 45, core: true },
+        { seat: 'CFO', label: 'Leakage', ok: (s.leakageAmount / Math.max(1, s.businessCapital)) < 0.15, core: true },
+        { seat: 'COO', label: 'OTIF', ok: s.otifRate >= 92, core: false },
+        { seat: 'HR', label: 'Payroll', ok: s.payrollRatio <= 35, core: false },
+        { seat: 'SPOF', label: 'Backup', ok: s.spofStatus === 'Covered', core: false }
+      ];
+      const shownSeats = isSix ? allSeats : allSeats.filter(x => x.core);
+      document.getElementById('scorecardGrid').innerHTML = shownSeats.map(x => `
+        <div class="rounded-xl border ${x.ok ? 'border-emerald-300 bg-emerald-50/60 dark:bg-emerald-950/25' : 'border-amber-300 bg-amber-50/60 dark:bg-amber-950/25'} p-2.5 flex items-center justify-between">
+          <div><div class="text-[10px] font-bold opacity-60">${x.seat}</div><div class="text-xs font-bold">${x.label}</div></div>
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${x.ok ? 'bg-emerald-700 text-white' : 'bg-amber-700 text-white'}">${x.ok ? 'SOLID' : 'CRACKED'}</span>
+        </div>
+      `).join('');
+
+      // 5-Lever Sensitivity Ranker
+      const levers = [
+        { name: 'Lift Net Margin +1.5%', gain: computeMetrics({ netMargin: s.netMargin + 1.5 }).projYrN - m.projYrN, steps: ['Trim low-margin dealer schemes', 'Re-price slow-moving SKUs', 'Audit freight & delivery leaks'] },
+        { name: 'Cut Cash Cycle -10 Days', gain: computeMetrics({ recDays: Math.max(0, s.recDays - 10) }).projYrN - m.projYrN, steps: ['Enforce 7-day invoice reminders', 'Offer 1% cash discount on >30d dues', 'Link dispatch release to collection'] },
+        { name: 'Recover 50% Stuck Leakage', gain: computeMetrics({ leakageAmount: s.leakageAmount * 0.5 }).projYrN - m.projYrN, steps: ['Freeze credit on >60d overdue dealers', 'Clear dead stock via combo offers', 'Settle stuck vendor advances'] },
+        { name: 'Lift Reinvestment +15%', gain: computeMetrics({ reinvestRate: Math.min(100, s.reinvestRate + 15) }).projYrN - m.projYrN, steps: ['Cap monthly household drawings', 'Sweep advance-tax reserve monthly', 'Retain surplus in active working capital'] },
+        { name: 'Prepay ₹3 L High-Cost Debt', gain: computeMetrics({ totalDebt: Math.max(0, s.totalDebt - 300000) }).projYrN - m.projYrN, steps: ['Direct recovered overdue cash to OD', 'Reduce highest-interest credit line first', 'Keep CC/OD cushion above ₹2 L'] }
+      ].sort((a, b) => b.gain - a.gain);
+
+      const top = levers[0];
+      document.getElementById('topLeverTitle').textContent = top.name;
+      document.getElementById('topLeverGain').textContent = `+${fmtINR(top.gain)} Yr ${s.horizonYears}`;
+      document.getElementById('topLeverSteps').innerHTML = top.steps.map(st => `<li>${st}</li>`).join('');
+      document.getElementById('leverRankList').innerHTML = levers.slice(0, 4).map((l, i) => `<div class="rounded-lg bg-white/10 px-2.5 py-1.5 flex justify-between"><span>#${i+1} ${l.name}</span><span class="font-bold">${fmtINR(l.gain)}</span></div>`).join('');
+
+      // What-If Simulator
+      const dMargin = parseFloat(document.getElementById('simMargin').value) || 0;
+      const dCycle = parseFloat(document.getElementById('simCycle').value) || 0;
+      const rLeak = parseFloat(document.getElementById('simLeak').value) || 0;
+      const dReinv = parseFloat(document.getElementById('simReinv').value) || 0;
+      const dDebtL = parseFloat(document.getElementById('simDebtPay').value) || 0;
+
+      document.getElementById('simMarginVal').textContent = `${dMargin >= 0 ? '+' : ''}${dMargin}%`;
+      document.getElementById('simCycleVal').textContent = `${dCycle >= 0 ? '+' : ''}${dCycle}d`;
+      document.getElementById('simLeakVal').textContent = `${rLeak}%`;
+      document.getElementById('simReinvVal').textContent = `${dReinv >= 0 ? '+' : ''}${dReinv}%`;
+      document.getElementById('simDebtVal').textContent = `₹${dDebtL} L`;
+
+      const simM = computeMetrics({
+        netMargin: s.netMargin + dMargin,
+        recDays: Math.max(0, s.recDays + dCycle),
+        leakageAmount: s.leakageAmount * (1 - rLeak / 100),
+        reinvestRate: Math.max(0, Math.min(100, s.reinvestRate + dReinv)),
+        totalDebt: Math.max(0, s.totalDebt - dDebtL * 100000)
+      });
+
+      document.getElementById('simCurrYrN').textContent = fmtINR(m.projYrN);
+      document.getElementById('simNewYrN').textContent = fmtINR(simM.projYrN);
+      const delta = simM.projYrN - m.projYrN;
+      const deltaEl = document.getElementById('simDelta');
+      deltaEl.textContent = `${delta >= 0 ? '+' : ''}${fmtINR(delta)}`;
+      deltaEl.className = `text-sm sm:text-base font-bold tabular-nums ${delta >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}`;
+
+      const yCurr = yearsToTarget(m.auditNW, m.compRate, s.targetCapital);
+      const ySim = yearsToTarget(simM.auditNW, simM.compRate, s.targetCapital);
+      const monthsEl = document.getElementById('simMonths');
+      if (yCurr !== null && ySim !== null) {
+        const diffMo = Math.round((yCurr - ySim) * 12);
+        monthsEl.textContent = diffMo >= 0 ? `${diffMo} mo faster` : `${Math.abs(diffMo)} mo slower`;
+      } else {
+        monthsEl.textContent = '—';
+      }
+
+      // Trajectory Chart
+      const labels = Array.from({ length: s.horizonYears + 1 }, (_, i) => `Yr ${i}`);
+      const baseStart = m.isInsolvent ? 0 : m.auditNW;
+      const targetSeries = labels.map((_, i) =>
+        m.isInsolvent
+          ? (s.targetCapital * (i / s.horizonYears))
+          : baseStart * Math.pow(Math.max(1, s.targetCapital) / Math.max(1, baseStart), i / s.horizonYears)
+      );
+      const paceSeries = labels.map((_, i) =>
+        m.isInsolvent
+          ? m.auditNW - (s.monthlyDrawings * 12 * i)
+          : m.auditNW * Math.pow(1 + m.compRate, i)
+      );
+      const simSeries = labels.map((_, i) =>
+        simM.isInsolvent
+          ? simM.auditNW - (s.monthlyDrawings * 12 * i)
+          : simM.auditNW * Math.pow(1 + simM.compRate, i)
+      );
+
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(document.getElementById('trajectoryChart'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Target', data: targetSeries, borderColor: s.dark ? '#F5EFE6' : '#2D1D14', borderDash: [5, 5], tension: 0.25, pointRadius: 2 },
+            { label: 'Current Pace', data: paceSeries, borderColor: '#B45309', backgroundColor: 'rgba(180,83,9,0.12)', tension: 0.25, fill: true, pointRadius: 2 },
+            { label: 'Simulated', data: simSeries, borderColor: '#047857', tension: 0.25, pointRadius: 2 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { y: { ticks: { callback: v => fmtINR(v), font: { size: 10 } } } }
+        }
+      });
+
+      // Monthly Logs Table
+      document.getElementById('logTableBody').innerHTML = (s.logs || []).slice().reverse().map(row => `
+        <tr class="border-b border-[#2D1D14]/10 dark:border-white/10">
+          <td class="py-2 pr-2">${row.date}</td>
+          <td class="py-2 pr-2 font-semibold">${fmtINR(row.auditNW)}</td>
+          <td class="py-2 pr-2">${fmtINR(row.debt)}</td>
+          <td class="py-2">${row.verdict}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" class="py-3 opacity-60">No snapshots saved yet. Tap "+ Save Month" to record today.</td></tr>';
+    }
+
+    function saveAndRender() {
+      readInputsToState();
+      persistState();
+      render();
+    }
+
+    function loadSampleData() {
+      state = { ...DEFAULT_STATE, dark: state.dark, seatMode: state.seatMode, pin: state.pin, soundMuted: state.soundMuted, logs: state.logs || [] };
+      persistState();
+      syncInputsFromState();
+      render();
+      playChime('success');
+      showToast('Sample proprietorship numbers loaded.');
+    }
+
+    function resetSim() {
+      ['simMargin','simCycle','simLeak','simReinv','simDebtPay'].forEach(id => document.getElementById(id).value = 0);
+      playChime('tap');
+      render();
+    }
+
+    function toggleDark() {
+      state.dark = !state.dark;
+      persistState(false);
+      document.documentElement.classList.toggle('dark', state.dark);
+      playChime('tap');
+      render();
+    }
+
+    function switchTab(name) {
+      ['cockpit','numbers','sim','log'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === name;
+        btn.className = `nav-btn tap-min flex flex-col items-center justify-center rounded-xl text-xs ${active ? 'font-bold text-[#B45309]' : 'font-semibold opacity-70'}`;
+      });
+      playChime('tap');
+    }
+
+    function openInfo(key) {
+      const item = INFO_MAP[key] || { title: 'Metric', meaning: 'Boardroom metric.', formula: 'Dynamic', why: 'Supports proprietorship governance.' };
+      document.getElementById('infoTitle').textContent = item.title;
+      document.getElementById('infoMeaning').textContent = item.meaning;
+      document.getElementById('infoFormula').textContent = item.formula;
+      document.getElementById('infoWhy').textContent = item.why;
+      const m = document.getElementById('infoModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      playChime('tap');
+    }
+
+    function closeInfo() {
+      const m = document.getElementById('infoModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    // Deduplicated Monthly Snapshot Save
+    function saveSnapshot() {
+      const m = computeMetrics();
+      const today = new Date().toISOString().slice(0, 10);
+      const entry = { date: today, auditNW: m.auditNW, debt: state.totalDebt, ccCushion: m.ccCushion, verdict: m.verdict };
+      state.logs = (state.logs || []).filter(r => r.date !== today);
+      state.logs.push(entry);
+      persistState();
+      saveSnapshotToCloud(entry);
+      render();
+      playChime('success');
+      showToast(`Snapshot saved for ${today}.`);
+    }
+
+    function buildSummaryText() {
+      const m = computeMetrics();
+      return `*V-CONTROL BOS ${APP_VERSION} (Proprietorship)*\nVerdict: ${m.verdict}\nAudit-Adj. Net Worth: ${fmtINR(m.auditNW)}\nActive WC: ${fmtINR(m.activeWC)} | Debt: ${fmtINR(state.totalDebt)}\nCC/OD Cushion: ${fmtINR(m.ccCushion)}\nProj. Yr ${state.horizonYears} Equity: ${fmtINR(m.projYrN)}\nDrawings 5Y Cost: ${fmtINR(m.drawings5YCost)}\nSPOF Continuity: ${state.spofStatus}`;
+    }
+
+    function copyBoardSummary() {
+      const text = buildSummaryText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          playChime('success');
+          showToast('Board summary copied.');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Board summary copied.'); } catch { showToast('Copy unavailable on this browser.'); }
+      document.body.removeChild(ta);
+    }
+
+    function shareWhatsApp() {
+      const url = `https://wa.me/?text=${encodeURIComponent(buildSummaryText())}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function exportJson() {
+      const { pin, ...exportable } = state;
+      const blob = new Blob([JSON.stringify(exportable, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `v-control-bos-${APP_VERSION}-backup.json`;
+      a.click();
+      playChime('success');
+      showToast('JSON backup exported.');
+    }
+
+    // Universal File Importer (Excel + CSV + JSON)
+    const TALLY_FIELD_MAP = [
+      { key: 'openingCapital', label: 'Opening Capital (₹)', patterns: [/capital\s*account/i, /opening\s*capital/i, /proprietor.*capital/i] },
+      { key: 'businessCapital', label: 'Business Working Capital (₹)', patterns: [/current\s*assets/i, /working\s*capital/i, /sundry\s*debtors/i, /closing\s*stock/i] },
+      { key: 'fixedAssets', label: 'Fixed Assets (₹)', patterns: [/fixed\s*assets/i, /machinery/i, /warehouse/i] },
+      { key: 'totalDebt', label: 'Loans & CC/OD Utilized (₹)', patterns: [/loans\s*\(liability\)/i, /bank\s*od/i, /cc\s*\/?\s*od/i, /secured\s*loans/i, /total\s*debt/i] },
+      { key: 'drawingPower', label: 'Bank CC/OD Drawing Power (₹)', patterns: [/drawing\s*power/i, /sanctioned\s*limit/i, /od\s*limit/i] },
+      { key: 'taxReserve', label: 'CA Statutory & Tax Reserves (₹)', patterns: [/duties\s*&\s*taxes/i, /gst\s*payable/i, /tax\s*reserve/i, /statutory/i] },
+      { key: 'leakageAmount', label: 'Stuck Leakage (>30d / Dead) (₹)', patterns: [/overdue/i, /dead\s*stock/i, /leakage/i, /doubtful/i] },
+      { key: 'monthlyDrawings', label: 'Monthly Owner Drawings (₹)', patterns: [/drawings/i, /personal\s*draw/i] }
+    ];
+
+    function parseNumberCell(val) {
+      if (typeof val === 'number' && Number.isFinite(val)) return Math.abs(val);
+      if (typeof val !== 'string') return null;
+      const cleaned = val.replace(/[₹,\s]/g, '').replace(/(dr|cr)$/i, '');
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) ? Math.abs(n) : null;
+    }
+
+    function extractFromRows(rows) {
+      const found = {};
+      rows.forEach(row => {
+        if (!Array.isArray(row) || row.length < 2) return;
+        const labelText = row.map(c => String(c || '')).join(' ');
+        let numVal = null;
+        for (let i = row.length - 1; i >= 1; i--) {
+          const parsed = parseNumberCell(row[i]);
+          if (parsed !== null && parsed > 0) { numVal = parsed; break; }
+        }
+        if (numVal === null) return;
+        TALLY_FIELD_MAP.forEach(def => {
+          if (found[def.key] === undefined && def.patterns.some(rx => rx.test(labelText))) {
+            found[def.key] = numVal;
+          }
+        });
+      });
+      return found;
+    }
+
+    function parseCsvText(text) {
+      return text.split(/\r?\n/).map(line =>
+        line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(cell => cell.replace(/^"|"$/g, '').trim())
+      );
+    }
+
+    function handleUniversalImport(ev) {
+      const file = ev.target.files?.[0];
+      ev.target.value = '';
+      if (!file) return;
+      const name = file.name.toLowerCase();
+
+      if (name.endsWith('.json')) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (typeof parsed !== 'object' || !parsed) throw new Error('Invalid');
+            pendingImportPatch = { mode: 'json', data: parsed, fileName: file.name };
+            openImportPreviewModal(file.name, 'Full V-CONTROL JSON backup detected. Confirm to restore numbers and snapshots.', parsed);
+          } catch {
+            showToast('Could not read JSON file.');
+          }
+        };
+        reader.readAsText(file);
+        return;
+      }
+
+      if (name.endsWith('.csv')) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const rows = parseCsvText(String(reader.result || ''));
+          const extracted = extractFromRows(rows);
+          if (!Object.keys(extracted).length) {
+            showToast('No matching Tally rows found in CSV.');
+            return;
+          }
+          pendingImportPatch = { mode: 'tally', data: extracted, fileName: file.name };
+          openImportPreviewModal(file.name, 'Matched Tally/CSV rows. Review or tweak before applying.', extracted);
+        };
+        reader.readAsText(file);
+        return;
+      }
+
+      if (name.endsWith('.xlsx') || name.endsWith('.xls')) {
+        if (typeof XLSX === 'undefined') {
+          showToast('Excel reader unavailable offline. Use CSV or JSON.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+            let extracted = {};
+            wb.SheetNames.forEach(sheetName => {
+              const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1 });
+              extracted = { ...extractFromRows(rows), ...extracted };
+            });
+            if (!Object.keys(extracted).length) {
+              showToast('No matching Tally headings found in Excel workbook.');
+              return;
+            }
+            pendingImportPatch = { mode: 'tally', data: extracted, fileName: file.name };
+            openImportPreviewModal(file.name, 'Matched Tally Excel rows. Review or edit before applying.', extracted);
+          } catch {
+            showToast('Could not read Excel file.');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+        return;
+      }
+
+      showToast('Please select an .xlsx, .xls, .csv, or .json file.');
+    }
+
+    function openImportPreviewModal(fileName, desc, dataObj) {
+      document.getElementById('importModalTitle').textContent = `Import: ${fileName}`;
+      document.getElementById('importModalDesc').textContent = desc;
+      const listEl = document.getElementById('importPreviewList');
+
+      if (pendingImportPatch.mode === 'json') {
+        const keys = ['businessCapital','fixedAssets','totalDebt','openingCapital','taxReserve','leakageAmount'];
+        listEl.innerHTML = keys.filter(k => dataObj[k] !== undefined).map(k => `
+          <div class="flex items-center justify-between rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] px-3 py-2">
+            <span class="font-semibold">${k}</span>
+            <span class="font-bold tabular-nums">${fmtINR(dataObj[k])}</span>
+          </div>
+        `).join('') + `<div class="text-[11px] opacity-70 pt-1">Snapshots included: ${(dataObj.logs || []).length}</div>`;
+      } else {
+        listEl.innerHTML = Object.entries(dataObj).map(([k, v]) => {
+          const def = TALLY_FIELD_MAP.find(f => f.key === k);
+          return `
+            <div class="flex items-center justify-between gap-2 rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] px-3 py-2">
+              <label class="font-semibold">${def ? def.label : k}</label>
+              <input data-import-key="${k}" type="number" value="${v}" class="w-32 rounded-lg border border-[#2D1D14]/20 dark:border-white/20 bg-white dark:bg-[#221711] px-2 py-1 text-right font-bold tabular-nums" />
+            </div>
+          `;
+        }).join('');
+      }
+
+      const m = document.getElementById('importModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      playChime('tap');
+    }
+
+    function closeImportModal() {
+      const m = document.getElementById('importModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      pendingImportPatch = null;
+    }
+
+    function applyImportedData() {
+      if (!pendingImportPatch) return;
+      if (pendingImportPatch.mode === 'json') {
+        const keepPin = state.pin;
+        state = { ...DEFAULT_STATE, ...pendingImportPatch.data, pin: keepPin };
+      } else {
+        document.querySelectorAll('[data-import-key]').forEach(inp => {
+          const k = inp.getAttribute('data-import-key');
+          const v = parseFloat(inp.value);
+          if (Number.isFinite(v)) state[k] = v;
+        });
+      }
+      persistState();
+      syncInputsFromState();
+      render();
+      closeImportModal();
+      playChime('success');
+      showToast('File imported into V-CONTROL BOS v6.2.');
+    }
+
+    function downloadSampleTallyCsv() {
+      const csv = [
+        'Particulars,Amount (INR)',
+        'Capital Account,2800000',
+        'Current Assets,4200000',
+        'Fixed Assets,950000',
+        'Bank OD / CC Loans (Liability),1350000',
+        'CC/OD Drawing Power,2000000',
+        'Duties & Taxes,210000',
+        'Overdue Receivables (>30d),480000',
+        'Monthly Drawings,65000'
+      ].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sample-tally-balance-sheet.csv';
+      a.click();
+      playChime('tap');
+      showToast('Sample Tally CSV downloaded.');
+    }
+
+    // Device-Local Privacy PIN
+    function setupPin() {
+      if (state.pin) {
+        state.pin = '';
+        persistState(false);
+        showToast('Director PIN cleared.');
+      } else {
+        const p = prompt('Enter a 4-digit Privacy PIN (stored only on this device):');
+        if (p && /^\d{4}$/.test(p)) {
+          state.pin = p;
+          persistState(false);
+          playChime('success');
+          showToast('4-digit PIN enabled on this device.');
+        } else if (p !== null) {
+          showToast('PIN must be exactly 4 digits.');
+        }
+      }
+    }
+
+    function gatePinIfNeeded() {
+      if (!state.pin) return;
+      const modal = document.getElementById('pinModal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      document.getElementById('pinSubmitBtn').onclick = () => {
+        if (document.getElementById('pinInput').value === state.pin) {
+          modal.classList.add('hidden'); modal.classList.remove('flex');
+          document.getElementById('pinError').classList.add('hidden');
+          playChime('success');
+        } else {
+          document.getElementById('pinError').classList.remove('hidden');
+        }
+      };
+    }
+
+    // Multi-Device Supabase Sync (Configurable in Settings)
+    function loadCloudConfig() {
+      try { return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || '{}'); } catch { return {}; }
+    }
+
+    function setSyncLabel(text) {
+      const el = document.getElementById('syncStatusLabel');
+      if (el) el.textContent = text;
+    }
+
+    function initSupabaseFromConfig() {
+      const cfg = loadCloudConfig();
+      const urlEl = document.getElementById('sbUrlInput');
+      const keyEl = document.getElementById('sbKeyInput');
+      if (urlEl && cfg.url) urlEl.value = cfg.url;
+      if (keyEl && cfg.key) keyEl.value = cfg.key;
+
+      if (!cfg.url || !cfg.key || typeof window.supabase === 'undefined') {
+        sbClient = null;
+        setSyncLabel('Local only');
+        return;
+      }
+
+      sbClient = window.supabase.createClient(cfg.url, cfg.key);
+      sbClient.auth.getSession().then(({ data }) => {
+        refreshAuthUI(data?.session?.user || null);
+        if (data?.session?.user) syncNow();
+      });
+
+      sbClient.auth.onAuthStateChange((_ev, sess) => {
+        refreshAuthUI(sess?.user || null);
+        if (sess?.user) syncNow();
+      });
+    }
+
+    function saveCloudConfig() {
+      const url = (document.getElementById('sbUrlInput').value || '').trim();
+      const key = (document.getElementById('sbKeyInput').value || '').trim();
+      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url, key }));
+      initSupabaseFromConfig();
+      playChime('success');
+      showToast(url && key ? 'Cloud keys saved.' : 'Cloud sync cleared (Local only).');
+    }
+
+    function refreshAuthUI(user) {
+      const outEl = document.getElementById('loggedOutControls');
+      const inEl = document.getElementById('loggedInControls');
+      const emailEl = document.getElementById('authUserEmail');
+      if (!outEl || !inEl) return;
+      outEl.classList.toggle('hidden', !!user);
+      inEl.classList.toggle('hidden', !user);
+      if (emailEl) emailEl.textContent = user?.email || '';
+      setSyncLabel(user ? 'Synced' : (sbClient ? 'Signed out' : 'Local only'));
+    }
+
+    async function sendMagicLink() {
+      if (!sbClient) return showToast('Save your Supabase URL and Anon Key first.');
+      const email = (document.getElementById('authEmail').value || '').trim();
+      if (!email) return showToast('Enter your email address.');
+      const { error } = await sbClient.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: window.location.href }
+      });
+      showToast(error ? error.message : 'Magic login link sent to your email.');
+    }
+
+    async function signOutCloud() {
+      if (!sbClient) return;
+      await sbClient.auth.signOut();
+      refreshAuthUI(null);
+      showToast('Signed out of cloud sync.');
+    }
+
+    async function pushStateToCloud(stateObj, ts) {
+      if (!sbClient) return;
+      const { data } = await sbClient.auth.getUser();
+      const user = data?.user;
+      if (!user) return;
+      const { pin, ...safeState } = stateObj;
+      const row = {
+        owner_id: user.id,
+        version: 'bos-v6.2',
+        ring_fenced: !!stateObj.ringFenceToggle,
+        state_json: { ...safeState, clientUpdatedAt: ts },
+        client_updated_at: ts
+      };
+      const { error } = await sbClient.from('boardroom_state').upsert(row, { onConflict: 'owner_id' });
+      if (error || !navigator.onLine) {
+        localStorage.setItem(QUEUE_KEY, JSON.stringify({ state: safeState, clientUpdatedAt: ts }));
+        setSyncLabel('Queued offline');
+      } else {
+        setSyncLabel('Synced');
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (!sbClient) return;
+      setSyncLabel('Saving…');
+      clearTimeout(pushTimer);
+      pushTimer = setTimeout(() => pushStateToCloud(state, state.clientUpdatedAt), 800);
+    }
+
+    async function flushOfflineQueue() {
+      const raw = localStorage.getItem(QUEUE_KEY);
+      if (!raw || !navigator.onLine || !sbClient) return;
+      try {
+        const queued = JSON.parse(raw);
+        await pushStateToCloud(queued.state, queued.clientUpdatedAt);
+        localStorage.removeItem(QUEUE_KEY);
+      } catch {}
+    }
+
+    async function syncNow() {
+      if (!sbClient) return;
+      const { data } = await sbClient.auth.getUser();
+      const user = data?.user;
+      if (!user) return;
+      await flushOfflineQueue();
+
+      const { data: remote } = await sbClient
+        .from('boardroom_state')
+        .select('state_json, client_updated_at, ring_fenced')
+        .eq('owner_id', user.id)
+        .maybeSingle();
+
+      if (!remote) {
+        await pushStateToCloud(state, state.clientUpdatedAt || new Date().toISOString());
+        return;
+      }
+
+      const localTs = Date.parse(state.clientUpdatedAt || 0);
+      const remoteTs = Date.parse(remote.client_updated_at || 0);
+      if (remoteTs > localTs) {
+        const keepPin = state.pin;
+        state = { ...DEFAULT_STATE, ...remote.state_json, ringFenceToggle: remote.ring_fenced, clientUpdatedAt: remote.client_updated_at, pin: keepPin };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        syncInputsFromState();
+        render();
+      } else if (localTs > remoteTs) {
+        await pushStateToCloud(state, state.clientUpdatedAt);
+      }
+      setSyncLabel('Synced');
+    }
+
+    function manualSyncNow() {
+      if (!sbClient) return showToast('Save your Supabase keys and sign in first.');
+      syncNow().then(() => showToast('Cloud sync complete.'));
+    }
+
+    async function saveSnapshotToCloud(snapshot) {
+      if (!sbClient) return;
+      const { data } = await sbClient.auth.getUser();
+      const user = data?.user;
+      if (!user) return;
+      await sbClient.from('boardroom_snapshots').upsert({
+        owner_id: user.id,
+        snapshot_date: snapshot.date,
+        audit_net_worth: snapshot.auditNW,
+        total_debt: snapshot.debt,
+        cc_od_cushion: snapshot.ccCushion || 0,
+        verdict: snapshot.verdict,
+        payload_json: snapshot
+      }, { onConflict: 'owner_id,snapshot_date' });
+    }
+
+    window.addEventListener('online', () => flushOfflineQueue());
+
+    // PWA Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Boot
+    syncInputsFromState();
+    render();
+    gatePinIfNeeded();
+    initSupabaseFromConfig();
+  </script>
+</body>
+</html>
