@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-view-mode="mobile">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>V-CONTROL BOS v6.2 — Proprietorship True Mirror</title>
-  <meta name="description" content="Mobile-first Proprietorship Boardroom OS for B2B distributors. True Net Worth mirror, Tally Excel/CSV/JSON import, 2-Seat & 6-Seat cockpit, and What-If simulator." />
+  <title>V-CONTROL BOS v6.2-r3 — Proprietorship True Mirror</title>
+  <meta name="description" content="Mobile & Android Desktop Proprietorship Boardroom OS for B2B distributors. True Net Worth mirror, Tally Excel/CSV/JSON import, 2-Seat & 6-Seat cockpit, and What-If simulator." />
   <meta name="theme-color" content="#B45309" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon/icon-192.png" />
 
   <!-- WhatsApp & Social Rich Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="V-CONTROL BOS v6.2 — Proprietorship True Mirror" />
-  <meta property="og:description" content="Audit-adjusted True Net Worth, Tally Excel/CSV/JSON import, 6-Seat governance, CC/OD alerts, and offline-first compounding cockpit." />
-  <meta property="og:image" content="./icons/og-card.png" />
-  <meta property="og:url" content="./index.html" />
+  <meta property="og:title" content="V-CONTROL BOS v6.2-r3 — Proprietorship True Mirror" />
+  <meta property="og:description" content="Audit-adjusted True Net Worth, Tally Excel/CSV/JSON import, Mobile & Android Desktop views, 6-Seat governance, and offline-first compounding cockpit." />
+  <meta property="og:image" content="./icon/og-card.png" />
+  <meta property="og:url" content="https://bos.vcontrol.in/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="V-CONTROL BOS v6.2 — Proprietorship True Mirror" />
-  <meta name="twitter:description" content="Audit-adjusted True Net Worth, Tally Excel/CSV/JSON import, and 6-Seat B2B governance." />
-  <meta name="twitter:image" content="./icons/og-card.png" />
+  <meta name="twitter:title" content="V-CONTROL BOS v6.2-r3 — Proprietorship True Mirror" />
+  <meta name="twitter:description" content="Audit-adjusted True Net Worth, Tally Excel/CSV/JSON import, Mobile & Android Desktop views." />
+  <meta name="twitter:image" content="./icon/og-card.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -67,6 +67,32 @@
       border: 1px solid rgba(45,29,20,0.2); background: rgba(45,29,20,0.04);
     }
     .dark .step-btn { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); }
+
+    /* Dual View Mode: Mobile vs. Android Desktop */
+    html[data-view-mode="mobile"] .bos-shell { max-width: 44rem; }
+    html[data-view-mode="desktop"] .bos-shell { max-width: 76rem; }
+    html[data-view-mode="desktop"] .bos-cockpit-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+    html[data-view-mode="desktop"] .bos-col-7 { grid-column: span 7 / span 7; }
+    html[data-view-mode="desktop"] .bos-col-5 { grid-column: span 5 / span 5; }
+    html[data-view-mode="desktop"] .bos-col-12 { grid-column: span 12 / span 12; }
+    html[data-view-mode="desktop"] .bos-kpi-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    html[data-view-mode="desktop"] .bos-chart-box { height: 17.5rem; }
+    @media (max-width: 639px) {
+      html[data-view-mode="desktop"] .bos-cockpit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      html[data-view-mode="desktop"] .bos-col-7,
+      html[data-view-mode="desktop"] .bos-col-5 { grid-column: span 1 / span 1; }
+      html[data-view-mode="desktop"] .bos-col-12 { grid-column: span 2 / span 2; }
+      html[data-view-mode="desktop"] .bos-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body class="bg-[#F6F1E7] text-[#2D1D14] dark:bg-[#140E0A] dark:text-[#F5EFE6] font-sans antialiased transition-colors">
@@ -78,7 +104,7 @@
   <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#221711] p-6 shadow-2xl border border-[#2D1D14]/15 dark:border-white/10">
       <h2 class="font-serif text-xl font-bold mb-1">Director PIN Lock</h2>
-      <p class="text-sm opacity-75 mb-4">Enter your 4-digit device PIN to unlock V-CONTROL BOS v6.2.</p>
+      <p class="text-sm opacity-75 mb-4">Enter your 4-digit device PIN to unlock V-CONTROL BOS v6.2-r3.</p>
       <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
         class="w-full rounded-xl border border-[#2D1D14]/25 dark:border-white/20 bg-transparent px-4 py-3 text-center text-2xl tracking-[0.5em] tabular-nums mb-3" />
       <p id="pinError" class="text-xs text-red-600 dark:text-red-400 mb-3 hidden">Incorrect PIN. Try again.</p>
@@ -132,26 +158,26 @@
     </div>
   </div>
 
-  <!-- Sticky Header -->
+  <!-- Sticky Header (Clean, Uncrowded Mobile & Desktop Controls) -->
   <header class="sticky top-0 z-30 bg-[#F6F1E7]/95 dark:bg-[#140E0A]/95 backdrop-blur border-b border-[#2D1D14]/12 dark:border-white/10">
-    <div class="max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+    <div class="bos-shell mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
       <div class="min-w-0">
         <div class="flex items-center gap-1.5">
-          <h1 class="font-serif text-base sm:text-lg font-bold truncate">V-CONTROL BOS</h1>
-          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#B45309] text-white shrink-0">v6.2</span>
+          <h1 class="font-serif text-base sm:text-lg font-bold whitespace-nowrap">V-CONTROL BOS</h1>
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#B45309] text-white shrink-0">v6.2-r3</span>
         </div>
-        <p id="headerSubtitle" class="text-[11px] opacity-70 truncate">Proprietorship · 6-Seat True Mirror</p>
+        <p id="headerSubtitle" class="text-[11px] opacity-70 truncate">Proprietorship · 6-Seat · Mobile</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="seatModeBtn" onclick="toggleSeatMode()" class="tap-min px-2.5 rounded-xl text-[11px] font-bold bg-[#2D1D14] text-[#F6F1E7] dark:bg-amber-600 dark:text-white">6-Seat</button>
-        <button onclick="loadSampleData()" class="tap-min px-2.5 rounded-xl text-[11px] font-semibold border border-[#2D1D14]/20 dark:border-white/20 hover:bg-[#B45309]/10">Sample</button>
+        <button id="viewModeBtn" onclick="toggleViewMode()" class="tap-min px-2.5 rounded-xl text-[11px] font-bold border border-[#2D1D14]/25 dark:border-white/25 bg-white/70 dark:bg-white/5" title="Switch Mobile vs Android Desktop View">Mobile</button>
+        <button id="seatModeBtn" onclick="toggleSeatMode()" class="tap-min px-2.5 rounded-xl text-[11px] font-bold bg-[#2D1D14] text-[#F6F1E7] dark:bg-amber-600 dark:text-white" title="Switch 6-Seat vs 2-Seat Mode">6-Seat</button>
         <button onclick="toggleDark()" class="tap-min px-2.5 rounded-xl text-sm border border-[#2D1D14]/20 dark:border-white/20" aria-label="Toggle Night Mode">🌓</button>
       </div>
     </div>
   </header>
 
   <!-- Main Workspace -->
-  <main class="max-w-3xl mx-auto px-3.5 pt-4 safe-bottom space-y-4">
+  <main class="bos-shell mx-auto px-3.5 pt-4 safe-bottom space-y-4">
 
     <!-- TAB 1: COCKPIT -->
     <section id="tab-cockpit" class="space-y-4">
@@ -173,135 +199,144 @@
       <!-- Hardened Alerts Strip -->
       <div id="alertsBox" class="space-y-2"></div>
 
-      <!-- Hero True Mirror Card -->
-      <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 sm:p-5 border border-[#2D1D14]/12 dark:border-white/10 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
-            <h2 class="font-serif text-base sm:text-lg font-bold">True Mirror — Proprietorship Equity</h2>
-            <button class="info-btn" onclick="openInfo('trueNetWorth')">i</button>
-          </div>
-          <span id="paceBadge" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
-            <div class="text-[11px] opacity-70">Active Working Cap</div>
-            <div id="kpiActiveWC" class="text-base sm:text-lg font-bold tabular-nums mt-0.5"></div>
-          </div>
-          <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
-            <div class="text-[11px] opacity-70">Total Liabilities</div>
-            <div id="kpiDebt" class="text-base sm:text-lg font-bold tabular-nums mt-0.5 text-red-700 dark:text-red-400"></div>
-          </div>
-          <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
-            <div class="text-[11px] opacity-70">Audit-Adj. Net Worth</div>
-            <div id="kpiAuditNW" class="text-base sm:text-lg font-bold tabular-nums mt-0.5 text-[#B45309] dark:text-amber-300"></div>
-          </div>
-          <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
-            <div id="kpiProjLabel" class="text-[11px] opacity-70">Proj. Yr 5 Equity</div>
-            <div id="kpiProjNW" class="text-base sm:text-lg font-bold tabular-nums mt-0.5"></div>
-          </div>
-        </div>
-
-        <!-- Capital Account Split & Drawings Opportunity Cost -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="rounded-xl border border-[#2D1D14]/12 dark:border-white/10 p-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold flex items-center gap-1">Capital Account Split <button class="info-btn" onclick="openInfo('capitalAccount')">i</button></span>
-              <span id="capClosing" class="text-xs font-bold tabular-nums text-[#B45309] dark:text-amber-300"></span>
+      <!-- Responsive Grid: Single-column in Mobile View, Multi-column in Android Desktop View -->
+      <div class="bos-cockpit-grid space-y-4">
+        <!-- Left / Primary Column (7 cols on Desktop) -->
+        <div class="bos-col-7 space-y-4">
+          <!-- Hero True Mirror Card -->
+          <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 sm:p-5 border border-[#2D1D14]/12 dark:border-white/10 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <h2 class="font-serif text-base sm:text-lg font-bold">True Mirror — Proprietorship Equity</h2>
+                <button class="info-btn" onclick="openInfo('trueNetWorth')">i</button>
+              </div>
+              <span id="paceBadge" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
             </div>
-            <p id="capFormulaLine" class="text-[11px] opacity-75 mt-1 tabular-nums"></p>
-          </div>
-          <div class="rounded-xl border border-[#2D1D14]/12 dark:border-white/10 p-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold flex items-center gap-1">Drawings 5Y Cost <button class="info-btn" onclick="openInfo('drawingsCost')">i</button></span>
-              <span id="drawingsCostVal" class="text-xs font-bold tabular-nums text-red-700 dark:text-red-400"></span>
+
+            <div class="bos-kpi-grid grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+                <div class="text-[11px] opacity-70">Active Working Cap</div>
+                <div id="kpiActiveWC" class="text-base sm:text-lg font-bold tabular-nums mt-0.5"></div>
+              </div>
+              <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+                <div class="text-[11px] opacity-70">Total Liabilities</div>
+                <div id="kpiDebt" class="text-base sm:text-lg font-bold tabular-nums mt-0.5 text-red-700 dark:text-red-400"></div>
+              </div>
+              <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+                <div class="text-[11px] opacity-70">Audit-Adj. Net Worth</div>
+                <div id="kpiAuditNW" class="text-base sm:text-lg font-bold tabular-nums mt-0.5 text-[#B45309] dark:text-amber-300"></div>
+              </div>
+              <div class="rounded-xl bg-[#F6F1E7] dark:bg-[#140E0A] p-3">
+                <div id="kpiProjLabel" class="text-[11px] opacity-70">Proj. Yr 5 Equity</div>
+                <div id="kpiProjNW" class="text-base sm:text-lg font-bold tabular-nums mt-0.5"></div>
+              </div>
             </div>
-            <p id="drawingsNote" class="text-[11px] opacity-75 mt-1 tabular-nums"></p>
+
+            <!-- Capital Account Split & Drawings Opportunity Cost -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-xl border border-[#2D1D14]/12 dark:border-white/10 p-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold flex items-center gap-1">Capital Account Split <button class="info-btn" onclick="openInfo('capitalAccount')">i</button></span>
+                  <span id="capClosing" class="text-xs font-bold tabular-nums text-[#B45309] dark:text-amber-300"></span>
+                </div>
+                <p id="capFormulaLine" class="text-[11px] opacity-75 mt-1 tabular-nums"></p>
+              </div>
+              <div class="rounded-xl border border-[#2D1D14]/12 dark:border-white/10 p-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold flex items-center gap-1">Drawings 5Y Cost <button class="info-btn" onclick="openInfo('drawingsCost')">i</button></span>
+                  <span id="drawingsCostVal" class="text-xs font-bold tabular-nums text-red-700 dark:text-red-400"></span>
+                </div>
+                <p id="drawingsNote" class="text-[11px] opacity-75 mt-1 tabular-nums"></p>
+              </div>
+            </div>
+
+            <!-- Ring-Fenced Personal Vault Summary -->
+            <div id="personalVaultCard" class="rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-[#B45309]/25 p-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold flex items-center gap-1">Ring-Fenced Personal / Family Summary <button class="info-btn" onclick="openInfo('ringFence')">i</button></span>
+                <span id="personalNetSummary" class="text-xs font-bold tabular-nums"></span>
+              </div>
+              <p id="personalExposureNote" class="text-[11px] opacity-80 mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Trajectory Chart -->
+          <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 sm:p-5 border border-[#2D1D14]/12 dark:border-white/10 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-1.5">
+                <h3 class="font-serif text-base font-bold">Compounding Trajectory</h3>
+                <button class="info-btn" onclick="openInfo('trajectory')">i</button>
+              </div>
+              <span id="gapLabel" class="text-xs font-semibold tabular-nums opacity-80"></span>
+            </div>
+            <div class="bos-chart-box relative h-56 w-full">
+              <canvas id="trajectoryChart"></canvas>
+            </div>
           </div>
         </div>
 
-        <!-- Ring-Fenced Personal Vault Summary -->
-        <div id="personalVaultCard" class="rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-[#B45309]/25 p-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold flex items-center gap-1">Ring-Fenced Personal / Family Summary <button class="info-btn" onclick="openInfo('ringFence')">i</button></span>
-            <span id="personalNetSummary" class="text-xs font-bold tabular-nums"></span>
+        <!-- Right / Secondary Column (5 cols on Desktop) -->
+        <div class="bos-col-5 space-y-4">
+          <!-- Scorecard Strip (2-Seat or 6-Seat) -->
+          <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-1.5">
+                <h3 id="scorecardHeading" class="font-serif text-base font-bold">6-Seat & Pillar Scorecard</h3>
+                <button class="info-btn" onclick="openInfo('scorecard')">i</button>
+              </div>
+              <span id="seatBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F6F1E7] dark:bg-[#140E0A]"></span>
+            </div>
+            <div id="scorecardGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
           </div>
-          <p id="personalExposureNote" class="text-[11px] opacity-80 mt-1"></p>
-        </div>
-      </div>
 
-      <!-- Trajectory Chart -->
-      <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 sm:p-5 border border-[#2D1D14]/12 dark:border-white/10 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-1.5">
-            <h3 class="font-serif text-base font-bold">Compounding Trajectory</h3>
-            <button class="info-btn" onclick="openInfo('trajectory')">i</button>
+          <!-- Morning Huddle & CFO Leverage -->
+          <div class="grid grid-cols-1 gap-3">
+            <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10">
+              <div class="flex items-center gap-1.5 mb-2">
+                <h3 class="font-serif text-sm font-bold">CEO Morning Huddle Run-Rates</h3>
+                <button class="info-btn" onclick="openInfo('huddle')">i</button>
+              </div>
+              <div class="space-y-1.5 text-xs tabular-nums">
+                <div class="flex justify-between"><span class="opacity-70">Break-Even Monthly Sales</span><span id="huddleBreakEven" class="font-bold"></span></div>
+                <div class="flex justify-between"><span class="opacity-70">Required Daily Billing</span><span id="huddleDailyBill" class="font-bold"></span></div>
+                <div class="flex justify-between"><span class="opacity-70">Required Daily Collection</span><span id="huddleDailyColl" class="font-bold"></span></div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10">
+              <div class="flex items-center gap-1.5 mb-2">
+                <h3 class="font-serif text-sm font-bold">CFO & Operations Checks</h3>
+                <button class="info-btn" onclick="openInfo('roce')">i</button>
+              </div>
+              <div class="space-y-1.5 text-xs tabular-nums">
+                <div class="flex justify-between"><span class="opacity-70">3-Clock Cash Cycle</span><span id="cfoCycle" class="font-bold"></span></div>
+                <div class="flex justify-between"><span class="opacity-70">Effective ROCE vs. Debt Cost</span><span id="cfoRoceVsDebt" class="font-bold"></span></div>
+                <div class="flex justify-between seat6-only"><span class="opacity-70">COO OTIF Fulfillment</span><span id="cooOtif" class="font-bold"></span></div>
+              </div>
+            </div>
           </div>
-          <span id="gapLabel" class="text-xs font-semibold tabular-nums opacity-80"></span>
-        </div>
-        <div class="relative h-56 w-full">
-          <canvas id="trajectoryChart"></canvas>
-        </div>
-      </div>
 
-      <!-- Scorecard Strip (2-Seat or 6-Seat) -->
-      <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-1.5">
-            <h3 id="scorecardHeading" class="font-serif text-base font-bold">6-Seat & Pillar Scorecard</h3>
-            <button class="info-btn" onclick="openInfo('scorecard')">i</button>
-          </div>
-          <span id="seatBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F6F1E7] dark:bg-[#140E0A]"></span>
-        </div>
-        <div id="scorecardGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-      </div>
-
-      <!-- Morning Huddle & CFO Leverage -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10">
-          <div class="flex items-center gap-1.5 mb-2">
-            <h3 class="font-serif text-sm font-bold">CEO Morning Huddle Run-Rates</h3>
-            <button class="info-btn" onclick="openInfo('huddle')">i</button>
-          </div>
-          <div class="space-y-1.5 text-xs tabular-nums">
-            <div class="flex justify-between"><span class="opacity-70">Break-Even Monthly Sales</span><span id="huddleBreakEven" class="font-bold"></span></div>
-            <div class="flex justify-between"><span class="opacity-70">Required Daily Billing</span><span id="huddleDailyBill" class="font-bold"></span></div>
-            <div class="flex justify-between"><span class="opacity-70">Required Daily Collection</span><span id="huddleDailyColl" class="font-bold"></span></div>
+          <!-- #1 Highest-Leverage Fix -->
+          <div class="rounded-2xl bg-[#2D1D14] text-[#F6F1E7] dark:bg-[#2B1D14] p-4 sm:p-5 shadow-md">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">#1 Highest-Leverage Fix This Month</span>
+              <span id="topLeverGain" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 tabular-nums"></span>
+            </div>
+            <h3 id="topLeverTitle" class="font-serif text-lg font-bold mb-2"></h3>
+            <ol id="topLeverSteps" class="list-decimal list-inside text-xs sm:text-sm space-y-1 text-[#F6F1E7]/90 mb-3"></ol>
+            <div id="leverRankList" class="grid grid-cols-1 gap-1.5 text-[11px] opacity-85"></div>
           </div>
         </div>
-        <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10">
-          <div class="flex items-center gap-1.5 mb-2">
-            <h3 class="font-serif text-sm font-bold">CFO & Operations Checks</h3>
-            <button class="info-btn" onclick="openInfo('roce')">i</button>
-          </div>
-          <div class="space-y-1.5 text-xs tabular-nums">
-            <div class="flex justify-between"><span class="opacity-70">3-Clock Cash Cycle</span><span id="cfoCycle" class="font-bold"></span></div>
-            <div class="flex justify-between"><span class="opacity-70">Effective ROCE vs. Debt Cost</span><span id="cfoRoceVsDebt" class="font-bold"></span></div>
-            <div class="flex justify-between seat6-only"><span class="opacity-70">COO OTIF Fulfillment</span><span id="cooOtif" class="font-bold"></span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- #1 Highest-Leverage Fix -->
-      <div class="rounded-2xl bg-[#2D1D14] text-[#F6F1E7] dark:bg-[#2B1D14] p-4 sm:p-5 shadow-md">
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">#1 Highest-Leverage Fix This Month</span>
-          <span id="topLeverGain" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 tabular-nums"></span>
-        </div>
-        <h3 id="topLeverTitle" class="font-serif text-lg font-bold mb-2"></h3>
-        <ol id="topLeverSteps" class="list-decimal list-inside text-xs sm:text-sm space-y-1 text-[#F6F1E7]/90 mb-3"></ol>
-        <div id="leverRankList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] opacity-85"></div>
       </div>
     </section>
 
     <!-- TAB 2: MY NUMBERS -->
     <section id="tab-numbers" class="hidden space-y-3">
-      <!-- Universal File Importer Card -->
+      <!-- Universal File Importer & Quick Starter Card -->
       <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-white dark:from-[#2A1C13] dark:to-[#221711] p-4 border border-[#B45309]/30 shadow-sm space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="flex items-center gap-1.5">
-              <h2 class="font-serif text-base font-bold">Universal File Importer</h2>
+              <h2 class="font-serif text-base font-bold">Universal File Importer & Starter Data</h2>
               <button class="info-btn" onclick="openInfo('importer')">i</button>
             </div>
             <p class="text-xs opacity-75">Upload TallyPrime Excel (.xlsx/.xls), CSV (.csv), or BOS Backup (.json) privately on your device.</p>
@@ -313,6 +348,7 @@
             <input id="universalFileInput" type="file" accept=".xlsx,.xls,.csv,.json" class="hidden" onchange="handleUniversalImport(event)" />
           </label>
           <button onclick="downloadSampleTallyCsv()" class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-semibold">⬇ Sample Tally CSV</button>
+          <button onclick="loadSampleData()" class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-semibold">↻ Load Sample Numbers</button>
         </div>
       </div>
 
@@ -558,6 +594,19 @@
         </div>
       </div>
 
+      <!-- Display Layout Mode Switcher (Mobile vs Android Desktop) -->
+      <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-base font-bold">Display Layout Mode</h3>
+          <span id="viewModeStatus" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F6F1E7] dark:bg-[#140E0A]">Mobile View</span>
+        </div>
+        <p class="text-xs opacity-75">Switch between single-column Mobile View and multi-column Android Desktop View (saved per device).</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnModeMobile" onclick="setViewMode('mobile')" class="tap-min rounded-xl border text-xs font-bold">📱 Mobile View</button>
+          <button id="btnModeDesktop" onclick="setViewMode('desktop')" class="tap-min rounded-xl border text-xs font-bold">🖥️ Android Desktop View</button>
+        </div>
+      </div>
+
       <!-- Multi-Device Cloud Sync (Supabase) -->
       <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10 space-y-3">
         <div class="flex items-center justify-between">
@@ -587,7 +636,7 @@
       <div class="rounded-2xl bg-white dark:bg-[#221711] p-4 border border-[#2D1D14]/12 dark:border-white/10 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="font-serif text-base font-bold">Backup, Privacy PIN & Audio</h3>
-          <span class="text-[11px] font-bold opacity-60">V-CONTROL BOS v6.2</span>
+          <span class="text-[11px] font-bold opacity-60">V-CONTROL BOS v6.2-r3</span>
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="exportJson()" class="tap-min px-3 rounded-xl border border-[#2D1D14]/20 dark:border-white/20 text-xs font-semibold">Export JSON</button>
@@ -602,13 +651,13 @@
     </section>
 
     <footer class="text-center text-[11px] opacity-60 pt-2">
-      V-CONTROL BOS · v6.2 · Proprietorship True Mirror (Offline-First PWA)
+      V-CONTROL BOS · v6.2-r3 · Proprietorship True Mirror (Mobile & Android Desktop PWA)
     </footer>
   </main>
 
   <!-- Bottom Navigation -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#F6F1E7]/95 dark:bg-[#140E0A]/95 backdrop-blur border-t border-[#2D1D14]/12 dark:border-white/10">
-    <div class="max-w-3xl mx-auto grid grid-cols-4 px-2 py-1.5">
+    <div class="bos-shell mx-auto grid grid-cols-4 px-2 py-1.5">
       <button data-tab="cockpit" onclick="switchTab('cockpit')" class="nav-btn tap-min flex flex-col items-center justify-center rounded-xl text-xs font-bold text-[#B45309]">Cockpit</button>
       <button data-tab="numbers" onclick="switchTab('numbers')" class="nav-btn tap-min flex flex-col items-center justify-center rounded-xl text-xs font-semibold opacity-70">My Numbers</button>
       <button data-tab="sim" onclick="switchTab('sim')" class="nav-btn tap-min flex flex-col items-center justify-center rounded-xl text-xs font-semibold opacity-70">What-If</button>
@@ -617,7 +666,7 @@
   </nav>
 
   <script>
-    const APP_VERSION = 'v6.2';
+    const APP_VERSION = 'v6.2-r3';
     const STORAGE_KEY = 'vcontrol_bos_v62_state';
     const CLOUD_CFG_KEY = 'vcontrol_bos_v62_cloud_cfg';
     const QUEUE_KEY = 'vcontrol_bos_v62_pending_push';
@@ -651,6 +700,7 @@
 
     const DEFAULT_STATE = {
       dark: false,
+      viewMode: 'mobile',
       seatMode: '6',
       soundMuted: false,
       pin: '',
@@ -713,7 +763,37 @@
       el._t = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
-    // Subtle Web Audio Cues
+    // Dual View Mode: Mobile vs. Android Desktop
+    function setViewMode(mode) {
+      state.viewMode = mode === 'desktop' ? 'desktop' : 'mobile';
+      persistState(false);
+      applyViewMode();
+      render();
+      playChime('tap');
+      showToast(state.viewMode === 'desktop' ? 'Android Desktop View active.' : 'Mobile View active.');
+    }
+
+    function toggleViewMode() {
+      setViewMode(state.viewMode === 'desktop' ? 'mobile' : 'desktop');
+    }
+
+    function applyViewMode() {
+      const mode = state.viewMode === 'desktop' ? 'desktop' : 'mobile';
+      document.documentElement.setAttribute('data-view-mode', mode);
+      const btn = document.getElementById('viewModeBtn');
+      if (btn) btn.textContent = mode === 'desktop' ? 'Desktop' : 'Mobile';
+      const statusEl = document.getElementById('viewModeStatus');
+      if (statusEl) statusEl.textContent = mode === 'desktop' ? 'Android Desktop View' : 'Mobile View';
+
+      const mBtn = document.getElementById('btnModeMobile');
+      const dBtn = document.getElementById('btnModeDesktop');
+      if (mBtn && dBtn) {
+        mBtn.className = `tap-min rounded-xl border text-xs font-bold ${mode === 'mobile' ? 'bg-[#B45309] text-white border-[#B45309]' : 'border-[#2D1D14]/20 dark:border-white/20'}`;
+        dBtn.className = `tap-min rounded-xl border text-xs font-bold ${mode === 'desktop' ? 'bg-[#B45309] text-white border-[#B45309]' : 'border-[#2D1D14]/20 dark:border-white/20'}`;
+      }
+      updateSeatUI();
+    }
+
     function playChime(type = 'tap') {
       if (state.soundMuted) return;
       try {
@@ -790,7 +870,7 @@
       });
       document.getElementById('ringFenceToggle').checked = !!state.ringFenceToggle;
       document.documentElement.classList.toggle('dark', !!state.dark);
-      updateSeatUI();
+      applyViewMode();
       updateAudioBtn();
     }
 
@@ -822,10 +902,11 @@
 
     function updateSeatUI() {
       const isSix = state.seatMode !== '2';
+      const vLabel = state.viewMode === 'desktop' ? 'Desktop' : 'Mobile';
       document.getElementById('seatModeBtn').textContent = isSix ? '6-Seat' : '2-Seat';
       document.getElementById('headerSubtitle').textContent = isSix
-        ? 'Proprietorship · 6-Seat True Mirror'
-        : 'Proprietorship · Simple 2-Seat (CEO + CFO)';
+        ? `Proprietorship · 6-Seat · ${vLabel}`
+        : `Proprietorship · 2-Seat · ${vLabel}`;
       document.getElementById('scorecardHeading').textContent = isSix
         ? '6-Seat & Pillar Scorecard'
         : '2-Seat Daily Scorecard (CEO + CFO)';
@@ -914,7 +995,6 @@
       const s = state;
       const isSix = s.seatMode !== '2';
 
-      // Verdict Banner
       const banner = document.getElementById('verdictBanner');
       const badge = document.getElementById('verdictBadge');
       banner.className = 'rounded-2xl p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 ' + (
@@ -931,7 +1011,6 @@
       document.getElementById('verdictReason').textContent = m.verdictReason;
       document.getElementById('reqCagrText').textContent = m.reqCagr === null ? 'INSOLVENT' : `${(m.reqCagr * 100).toFixed(1)}%`;
 
-      // Hardened Alerts
       const alerts = [];
       if (m.ccCushion < 200000) {
         alerts.push(`<div class="rounded-xl bg-red-100/90 dark:bg-red-950/50 border border-red-300 dark:border-red-800 px-3.5 py-2.5 text-xs font-semibold flex items-center justify-between gap-2"><span>CC/OD Cushion Alert: DP buffer is ${fmtINR(m.ccCushion)} after debt & 50% leakage.</span><button class="info-btn" onclick="openInfo('ccodAlert')">i</button></div>`);
@@ -950,7 +1029,6 @@
       }
       document.getElementById('alertsBox').innerHTML = alerts.join('');
 
-      // KPIs
       document.getElementById('kpiActiveWC').textContent = fmtINR(m.activeWC);
       document.getElementById('kpiDebt').textContent = fmtINR(s.totalDebt);
       document.getElementById('kpiAuditNW').textContent = fmtINR(m.auditNW);
@@ -961,19 +1039,16 @@
       paceBadge.textContent = m.isInsolvent ? 'INSOLVENT' : (onTrack ? 'ON TRACK' : 'BEHIND TARGET');
       paceBadge.className = `text-xs font-bold px-2.5 py-1 rounded-full ${m.isInsolvent ? 'bg-red-100 text-red-800' : (onTrack ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800')}`;
 
-      // Capital Account & Drawings
       document.getElementById('capClosing').textContent = fmtINR(m.closingCap);
       document.getElementById('capFormulaLine').textContent = `Open ${fmtINR(s.openingCapital)} − Draws ${fmtINR(s.monthlyDrawings * 12)}/yr`;
       document.getElementById('drawingsCostVal').textContent = fmtINR(m.drawings5YCost);
       document.getElementById('drawingsNote').textContent = `At ${fmtINR(s.monthlyDrawings)}/mo personal draw`;
 
-      // Personal Vault
       const pvCard = document.getElementById('personalVaultCard');
       pvCard.classList.toggle('hidden', !s.ringFenceToggle);
       document.getElementById('personalNetSummary').textContent = `Net ${fmtINR(m.personalNet)}`;
       document.getElementById('personalExposureNote').textContent = `Ring-fenced from ROCE. Proprietorship unlimited-liability note: combined debt exposure is ${fmtINR(m.totalExposureDebt)}.`;
 
-      // Morning Huddle & CFO Checks
       const annualBurn = s.monthlyBurn * 12;
       document.getElementById('huddleBreakEven').textContent = fmtINR(s.monthlyBurn);
       document.getElementById('huddleDailyBill').textContent = fmtINR(annualBurn / 300);
@@ -983,7 +1058,6 @@
       document.getElementById('cooOtif').textContent = `${s.otifRate}%`;
       document.getElementById('gapLabel').textContent = `Gap: ${fmtINR(s.targetCapital - m.projYrN)}`;
 
-      // Scorecard (2-Seat vs 6-Seat)
       const allSeats = [
         { seat: 'CEO', label: 'Margin', ok: s.netMargin >= 10, core: true },
         { seat: 'CFO', label: 'Cycle', ok: m.cycleDays <= 45, core: true },
@@ -1000,7 +1074,6 @@
         </div>
       `).join('');
 
-      // 5-Lever Sensitivity Ranker
       const levers = [
         { name: 'Lift Net Margin +1.5%', gain: computeMetrics({ netMargin: s.netMargin + 1.5 }).projYrN - m.projYrN, steps: ['Trim low-margin dealer schemes', 'Re-price slow-moving SKUs', 'Audit freight & delivery leaks'] },
         { name: 'Cut Cash Cycle -10 Days', gain: computeMetrics({ recDays: Math.max(0, s.recDays - 10) }).projYrN - m.projYrN, steps: ['Enforce 7-day invoice reminders', 'Offer 1% cash discount on >30d dues', 'Link dispatch release to collection'] },
@@ -1015,7 +1088,6 @@
       document.getElementById('topLeverSteps').innerHTML = top.steps.map(st => `<li>${st}</li>`).join('');
       document.getElementById('leverRankList').innerHTML = levers.slice(0, 4).map((l, i) => `<div class="rounded-lg bg-white/10 px-2.5 py-1.5 flex justify-between"><span>#${i+1} ${l.name}</span><span class="font-bold">${fmtINR(l.gain)}</span></div>`).join('');
 
-      // What-If Simulator
       const dMargin = parseFloat(document.getElementById('simMargin').value) || 0;
       const dCycle = parseFloat(document.getElementById('simCycle').value) || 0;
       const rLeak = parseFloat(document.getElementById('simLeak').value) || 0;
@@ -1053,7 +1125,6 @@
         monthsEl.textContent = '—';
       }
 
-      // Trajectory Chart
       const labels = Array.from({ length: s.horizonYears + 1 }, (_, i) => `Yr ${i}`);
       const baseStart = m.isInsolvent ? 0 : m.auditNW;
       const targetSeries = labels.map((_, i) =>
@@ -1091,7 +1162,6 @@
         }
       });
 
-      // Monthly Logs Table
       document.getElementById('logTableBody').innerHTML = (s.logs || []).slice().reverse().map(row => `
         <tr class="border-b border-[#2D1D14]/10 dark:border-white/10">
           <td class="py-2 pr-2">${row.date}</td>
@@ -1109,7 +1179,15 @@
     }
 
     function loadSampleData() {
-      state = { ...DEFAULT_STATE, dark: state.dark, seatMode: state.seatMode, pin: state.pin, soundMuted: state.soundMuted, logs: state.logs || [] };
+      state = {
+        ...DEFAULT_STATE,
+        dark: state.dark,
+        viewMode: state.viewMode,
+        seatMode: state.seatMode,
+        pin: state.pin,
+        soundMuted: state.soundMuted,
+        logs: state.logs || []
+      };
       persistState();
       syncInputsFromState();
       render();
@@ -1158,7 +1236,6 @@
       m.classList.add('hidden'); m.classList.remove('flex');
     }
 
-    // Deduplicated Monthly Snapshot Save
     function saveSnapshot() {
       const m = computeMetrics();
       const today = new Date().toISOString().slice(0, 10);
@@ -1216,7 +1293,6 @@
       showToast('JSON backup exported.');
     }
 
-    // Universal File Importer (Excel + CSV + JSON)
     const TALLY_FIELD_MAP = [
       { key: 'openingCapital', label: 'Opening Capital (₹)', patterns: [/capital\s*account/i, /opening\s*capital/i, /proprietor.*capital/i] },
       { key: 'businessCapital', label: 'Business Working Capital (₹)', patterns: [/current\s*assets/i, /working\s*capital/i, /sundry\s*debtors/i, /closing\s*stock/i] },
@@ -1371,7 +1447,8 @@
       if (!pendingImportPatch) return;
       if (pendingImportPatch.mode === 'json') {
         const keepPin = state.pin;
-        state = { ...DEFAULT_STATE, ...pendingImportPatch.data, pin: keepPin };
+        const keepView = state.viewMode;
+        state = { ...DEFAULT_STATE, ...pendingImportPatch.data, pin: keepPin, viewMode: keepView };
       } else {
         document.querySelectorAll('[data-import-key]').forEach(inp => {
           const k = inp.getAttribute('data-import-key');
@@ -1384,7 +1461,7 @@
       render();
       closeImportModal();
       playChime('success');
-      showToast('File imported into V-CONTROL BOS v6.2.');
+      showToast('File imported into V-CONTROL BOS v6.2-r3.');
     }
 
     function downloadSampleTallyCsv() {
@@ -1408,7 +1485,6 @@
       showToast('Sample Tally CSV downloaded.');
     }
 
-    // Device-Local Privacy PIN
     function setupPin() {
       if (state.pin) {
         state.pin = '';
@@ -1442,7 +1518,6 @@
       };
     }
 
-    // Multi-Device Supabase Sync (Configurable in Settings)
     function loadCloudConfig() {
       try { return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || '{}'); } catch { return {}; }
     }
@@ -1523,7 +1598,7 @@
       const { pin, ...safeState } = stateObj;
       const row = {
         owner_id: user.id,
-        version: 'bos-v6.2',
+        version: 'bos-v6.2-r3',
         ring_fenced: !!stateObj.ringFenceToggle,
         state_json: { ...safeState, clientUpdatedAt: ts },
         client_updated_at: ts
@@ -1576,7 +1651,15 @@
       const remoteTs = Date.parse(remote.client_updated_at || 0);
       if (remoteTs > localTs) {
         const keepPin = state.pin;
-        state = { ...DEFAULT_STATE, ...remote.state_json, ringFenceToggle: remote.ring_fenced, clientUpdatedAt: remote.client_updated_at, pin: keepPin };
+        const keepView = state.viewMode;
+        state = {
+          ...DEFAULT_STATE,
+          ...remote.state_json,
+          ringFenceToggle: remote.ring_fenced,
+          clientUpdatedAt: remote.client_updated_at,
+          pin: keepPin,
+          viewMode: keepView
+        };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         syncInputsFromState();
         render();
@@ -1609,14 +1692,12 @@
 
     window.addEventListener('online', () => flushOfflineQueue());
 
-    // PWA Service Worker Registration
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    // Boot
     syncInputsFromState();
     render();
     gatePinIfNeeded();
