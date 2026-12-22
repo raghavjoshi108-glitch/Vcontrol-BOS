@@ -1,56 +1,28 @@
-const CACHE_VERSION = 'vcontrol-bos-v6.5-2026-12-cream-emerald';
-const STATIC_ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon/icon-192.png',
-  './icon/icon-512.png',
-  './icon/maskable-512.png',
-  './icon/og-card.png'
-];
-const CDN_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+const CACHE_VERSION = 'vcontrol-bos-v6.6-2026-12-clean';
+const STATIC_ASSETS = ['./','./index.html','./manifest.json','./icon/icon-192.png','./icon/icon-512.png','./icon/maskable-512.png'];
+const CDN_HOSTS = ['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) =>
-      Promise.allSettled(STATIC_ASSETS.map((u) => cache.add(u)))
-    )
-  );
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE_VERSION).then(c => Promise.allSettled(STATIC_ASSETS.map(u => c.add(u)))));
   self.skipWaiting();
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k)))
-    )
-  );
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_VERSION).map(k => caches.delete(k)))));
   self.clients.claim();
 });
-
-self.addEventListener('fetch', (event) => {
-  const { request } = event;
-  if (request.method !== 'GET') return;
-  const url = new URL(request.url);
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
   if (url.hostname.endsWith('.supabase.co')) return;
-  const sameOrigin = url.origin === self.location.origin;
-  const isCdn = CDN_HOSTS.includes(url.hostname);
-  if (!sameOrigin && !isCdn) return;
-
-  event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (response && (response.status === 200 || response.type === 'opaque')) {
-          const copy = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      })
-      .catch(async () => {
-        const cached = await caches.match(request);
-        if (cached) return cached;
-        if (request.mode === 'navigate') return caches.match('./index.html');
-        return new Response('Offline', { status: 503, statusText: 'Offline' });
-      })
+  if (url.origin !== self.location.origin && !CDN_HOSTS.includes(url.hostname)) return;
+  e.respondWith(
+    fetch(req).then(res => {
+      if (res && (res.status === 200 || res.type === 'opaque')) {
+        const cp = res.clone();
+        caches.open(CACHE_VERSION).then(c => c.put(req, cp));
+      }
+      return res;
+    }).catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match('./index.html') : new Response('Offline', { status: 503 }))))
   );
 });

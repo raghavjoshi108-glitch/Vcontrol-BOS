@@ -1,1525 +1,714 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-view-mode="auto">
+<html lang="en" data-theme="light" data-shell="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>V-CONTROL BOS v6.5 — Pro Luxury Glass (Cream & Emerald)</title>
-  <meta name="description" content="Private-wealth Pro Display Boardroom OS for B2B Proprietorships. Audit-Adjusted True Net Worth, Tally Excel/CSV/JSON import, 6-Seat Governance, and What-If Simulator." />
-  <meta name="theme-color" content="#112A20" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>V-CONTROL BOS v6.6 — Proprietorship True Mirror</title>
+  <meta name="description" content="Clean, high-trust Proprietorship Boardroom OS for B2B distributors. Real Net Worth mirror, Tally Excel/CSV/JSON import, What-If simulator, and optional 6-Seat boardroom." />
+  <meta name="theme-color" content="#102B21" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon/icon-192.png" />
   <link rel="apple-touch-icon" href="./icon/icon-192.png" />
 
-  <!-- Rich Social & WhatsApp Sharing -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="V-CONTROL BOS v6.5 — Pro Luxury Glass (Cream & Emerald)" />
-  <meta property="og:description" content="Audit-Adjusted True Net Worth, Tally Excel/CSV/JSON Importer, 6-Seat Governance, CC/OD Alerts, and Offline-First Compounding Trajectory." />
-  <meta property="og:image" content="./icon/og-card.png" />
-  <meta property="og:url" content="https://bos.vcontrol.in/" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="V-CONTROL BOS v6.5 — Pro Luxury Glass (Cream & Emerald)" />
-  <meta name="twitter:description" content="Audit-Adjusted True Net Worth, Tally Excel/CSV/JSON Importer, and 6-Seat B2B Governance." />
-  <meta name="twitter:image" content="./icon/og-card.png" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
   <style>
     :root {
-      /* Light Mode: Warm Cream Alabaster & Deep Forest Emerald Glass */
       --bg: #F6F3EB;
-      --bg-mesh: radial-gradient(circle at 12% 8%, rgba(20, 83, 58, 0.08), transparent 42%),
-                 radial-gradient(circle at 88% 18%, rgba(184, 137, 46, 0.10), transparent 45%),
-                 #F6F3EB;
-      --surface: rgba(255, 253, 248, 0.84);
-      --surface-solid: #FFFDF8;
-      --surface-subtle: rgba(238, 233, 220, 0.72);
-      --rail-bg: linear-gradient(180deg, #0E261D 0%, #143629 100%);
-      --rail-surface: rgba(255, 253, 248, 0.07);
-      --rail-text: #FAF7F0;
-      --rail-muted: #A7C4B5;
-      --hero-bg: linear-gradient(135deg, #102B21 0%, #183E30 58%, #1E4B3B 100%);
-      --hero-text: #FAF7F0;
-      --hero-muted: #B6D1C4;
-      --text: #11241C;
-      --text-muted: #526B60;
-      --border: rgba(17, 42, 32, 0.10);
-      --border-strong: rgba(17, 42, 32, 0.18);
-      --accent-green: #14533A;
-      --accent-green-bright: #1B6B4B;
-      --accent-green-soft: rgba(20, 83, 58, 0.10);
+      --surface: #FFFDF8;
+      --surface-tint: #EFECE2;
+      --ink: #10241C;
+      --ink-muted: #536A60;
+      --rail: #0F291F;
+      --rail-ink: #F5F2EA;
+      --rail-muted: #A2C0B1;
+      --emerald: #14533A;
+      --emerald-soft: rgba(20, 83, 58, 0.10);
       --gold: #8F6822;
-      --gold-bright: #B8892E;
-      --gold-soft: rgba(184, 137, 46, 0.13);
-      --gold-border: rgba(184, 137, 46, 0.36);
-      --emerald: #0F764A;
-      --emerald-soft: rgba(15, 118, 74, 0.12);
-      --crimson: #C53030;
-      --crimson-soft: rgba(197, 48, 48, 0.10);
-      --amber: #C27803;
-      --amber-soft: rgba(194, 120, 3, 0.12);
-      --glass: rgba(246, 243, 235, 0.80);
-      --shadow-card: 0 2px 6px rgba(16, 43, 33, 0.04), 0 12px 28px -14px rgba(16, 43, 33, 0.12);
-      --shadow-hero: 0 20px 44px -16px rgba(14, 38, 29, 0.48);
-      --radius-card: 20px;
-      --radius-ctrl: 12px;
-      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --gold-soft: rgba(143, 104, 34, 0.12);
+      --red: #B91C1C;
+      --red-soft: rgba(185, 28, 28, 0.10);
+      --amber: #B45309;
+      --amber-soft: rgba(180, 83, 9, 0.12);
+      --line: rgba(16, 36, 28, 0.12);
+      --line-strong: rgba(16, 36, 28, 0.22);
+      --radius: 16px;
     }
 
     [data-theme="dark"] {
-      /* Dark Mode: Deep Botanical Obsidian & Warm Cream Glass */
-      --bg: #0A1712;
-      --bg-mesh: radial-gradient(circle at 15% 10%, rgba(27, 107, 75, 0.18), transparent 44%),
-                 radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.10), transparent 46%),
-                 #0A1712;
-      --surface: rgba(17, 36, 29, 0.82);
-      --surface-solid: #11241D;
-      --surface-subtle: rgba(24, 50, 40, 0.78);
-      --rail-bg: linear-gradient(180deg, #07110D 0%, #0D1F18 100%);
-      --rail-surface: rgba(247, 244, 236, 0.06);
-      --rail-text: #F7F4EC;
-      --rail-muted: #98B8A8;
-      --hero-bg: linear-gradient(135deg, #0E231B 0%, #16372B 60%, #1C4536 100%);
-      --hero-text: #F7F4EC;
-      --hero-muted: #A7C4B5;
-      --text: #F7F4EC;
-      --text-muted: #9BB9AA;
-      --border: rgba(247, 244, 236, 0.10);
-      --border-strong: rgba(247, 244, 236, 0.18);
-      --accent-green: #2BB673;
-      --accent-green-bright: #34D399;
-      --accent-green-soft: rgba(52, 211, 153, 0.14);
-      --gold: #DFBE6F;
-      --gold-bright: #E8CA7E;
-      --gold-soft: rgba(223, 190, 111, 0.14);
-      --gold-border: rgba(223, 190, 111, 0.36);
+      --bg: #0A1612;
+      --surface: #12251E;
+      --surface-tint: #183027;
+      --ink: #F5F2EA;
+      --ink-muted: #9DBAA9;
+      --rail: #07110D;
+      --rail-ink: #F5F2EA;
+      --rail-muted: #94B4A4;
       --emerald: #34D399;
-      --emerald-soft: rgba(52, 211, 153, 0.15);
-      --crimson: #F87171;
-      --crimson-soft: rgba(248, 113, 113, 0.15);
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --gold: #E0BE6D;
+      --gold-soft: rgba(224, 190, 109, 0.14);
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
       --amber: #FBBF24;
-      --amber-soft: rgba(251, 191, 36, 0.15);
-      --glass: rgba(10, 23, 18, 0.82);
-      --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.32), 0 14px 32px -12px rgba(0, 0, 0, 0.55);
-      --shadow-hero: 0 22px 48px -16px rgba(0, 0, 0, 0.72);
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --line: rgba(245, 242, 234, 0.12);
+      --line-strong: rgba(245, 242, 234, 0.22);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
-      margin: 0; padding: 0;
-      max-width: 100vw; overflow-x: hidden;
-      background: var(--bg-mesh); color: var(--text);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0; padding: 0; max-width: 100vw; overflow-x: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       font-size: 15px; line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 200ms var(--ease), color 200ms var(--ease);
     }
+    .font-serif { font-family: 'Lora', Georgia, serif; }
+    .num { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
 
-    .font-display { font-family: 'Playfair Display', Georgia, serif; }
-    .tabular { font-variant-numeric: tabular-nums; }
-    .micro-label {
-      font-size: 11px; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--text-muted);
+    /* Shell Layout */
+    .shell { display: flex; min-height: 100vh; }
+    .rail {
+      display: none; width: 236px; flex-shrink: 0;
+      background: var(--rail); color: var(--rail-ink);
+      padding: 20px 14px; flex-direction: column; justify-content: space-between;
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 30;
     }
+    @media (min-width: 960px) {
+      html:not([data-shell="mobile"]) .rail { display: flex; }
+      html:not([data-shell="mobile"]) .main-wrap { margin-left: 236px; }
+      html:not([data-shell="mobile"]) .bottom-nav { display: none; }
+    }
+    html[data-shell="desktop"] .rail { display: flex; }
+    html[data-shell="desktop"] .main-wrap { margin-left: 236px; }
+    html[data-shell="desktop"] .bottom-nav { display: none; }
 
-    /* App Shell & Pro Display Split Architecture */
-    .app-layout { display: flex; min-height: 100vh; }
-
-    .left-rail {
-      display: none;
-      width: 256px; flex-shrink: 0;
-      background: var(--rail-bg); color: var(--rail-text);
-      border-right: 1px solid rgba(255, 255, 255, 0.08);
-      position: fixed; top: 0; bottom: 0; left: 0; z-index: 40;
-      flex-direction: column; justify-content: space-between;
-      padding: 24px 16px;
-    }
-    @media (min-width: 900px) {
-      html:not([data-view-mode="mobile"]) .left-rail { display: flex; }
-      html:not([data-view-mode="mobile"]) .workspace { margin-left: 256px; width: calc(100% - 256px); }
-      html:not([data-view-mode="mobile"]) .mobile-dock { display: none; }
-    }
-    html[data-view-mode="desktop"] .left-rail { display: flex; }
-    html[data-view-mode="desktop"] .workspace { margin-left: 256px; width: calc(100% - 256px); }
-    html[data-view-mode="desktop"] .mobile-dock { display: none; }
-
-    .rail-brand {
-      display: flex; align-items: center; gap: 12px;
-      padding: 4px 8px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .brand-emblem {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      display: inline-flex; align-items: center; justify-content: center;
-      color: #D4AF37; flex-shrink: 0;
-    }
-    .rail-nav { display: flex; flex-direction: column; gap: 6px; margin-top: 20px; }
+    .rail-brand { padding: 4px 8px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .rail-nav { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
     .rail-btn {
-      min-height: 46px; width: 100%;
-      display: flex; align-items: center; gap: 12px;
-      padding: 10px 14px; border-radius: 12px;
-      border: 1px solid transparent;
+      width: 100%; min-height: 44px; border: 0; border-radius: 12px;
       background: transparent; color: var(--rail-muted);
-      font-family: inherit; font-size: 14px; font-weight: 600;
-      cursor: pointer; text-align: left;
-      transition: all 180ms var(--ease);
+      padding: 0 12px; text-align: left; font: 600 14px/1 inherit;
+      cursor: pointer; display: flex; align-items: center; gap: 10px;
     }
-    .rail-btn:hover { background: var(--rail-surface); color: var(--rail-text); }
-    .rail-btn.active {
-      background: rgba(212, 175, 55, 0.14);
-      border-color: rgba(212, 175, 55, 0.35);
-      color: #F8FAFC;
-    }
-    .rail-btn.active svg { color: #D4AF37; }
+    .rail-btn.active { background: rgba(255,255,255,0.12); color: #FFF; }
+    .rail-meta { font-size: 12px; color: var(--rail-muted); padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.05); }
 
-    .rail-footer {
-      padding: 14px; border-radius: 14px;
-      background: var(--rail-surface);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 12px; color: var(--rail-muted);
+    .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bg); border-bottom: 1px solid var(--line);
     }
-
-    /* Sticky Top Frosted Command Bar */
-    .workspace { width: 100%; min-width: 0; display: flex; flex-direction: column; }
-    .command-bar {
-      position: sticky; top: 0; z-index: 30;
-      background: var(--glass);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-    .command-inner {
-      max-width: 1180px; margin: 0 auto;
-      padding: 12px 16px;
+    .topbar-inner {
+      max-width: 1040px; margin: 0 auto; padding: 10px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .version-pill {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
-      padding: 3px 8px; border-radius: 999px;
-      background: var(--gold-soft); color: var(--gold);
-      border: 1px solid var(--gold-border);
+    .badge-ver {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold); border: 1px solid var(--line);
+    }
+    .controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn {
+      min-height: 40px; padding: 0 12px; border-radius: 11px;
+      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+      font: 600 12.5px/1 inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
       white-space: nowrap;
     }
+    .btn-primary { background: var(--emerald); color: #FFFDF8; border-color: var(--emerald); }
+    [data-theme="dark"] .btn-primary { color: #07110D; }
 
-    /* Buttons & Controls */
-    .btn {
-      min-height: 44px; min-width: 44px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 0 14px; border-radius: var(--radius-ctrl);
-      border: 1px solid var(--border-strong);
-      background: var(--surface); color: var(--text);
-      font-family: inherit; font-size: 13px; font-weight: 600;
-      cursor: pointer; white-space: nowrap;
-      transition: transform 160ms var(--ease), background-color 180ms var(--ease), border-color 180ms var(--ease);
-    }
-    .btn:hover { border-color: var(--gold-border); }
-    .btn:active { transform: scale(0.98); }
-    .btn-gold {
-      background: linear-gradient(135deg, #14533A 0%, #1B6B4B 100%);
-      border-color: rgba(223, 190, 111, 0.45);
-      color: #FAF7F0;
-      box-shadow: 0 8px 18px -6px rgba(20, 83, 58, 0.52);
-    }
-    [data-theme="dark"] .btn-gold {
-      background: linear-gradient(135deg, #2BB673 0%, #1B6B4B 100%);
-      color: #0A1712;
-    }
-    .btn-obsidian {
-      background: #102B21; color: #FAF7F0;
-      border-color: rgba(223, 190, 111, 0.38);
-    }
-    [data-theme="dark"] .btn-obsidian {
-      background: var(--surface-subtle); color: #F8FAFC;
-    }
-    .btn-sm { min-height: 40px; padding: 0 11px; font-size: 12px; }
+    .container { max-width: 1040px; width: 100%; margin: 0 auto; padding: 18px 16px 92px; }
+    .stack > * + * { margin-top: 14px; }
 
-    /* Main Content Container */
-    .main-container {
-      max-width: 1180px; width: 100%; margin: 0 auto;
-      padding: 18px 16px calc(6.5rem + env(safe-area-inset-bottom, 0px));
+    .panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 18px;
     }
+    .hero {
+      background: var(--rail); color: var(--rail-ink);
+      border-radius: 18px; padding: 20px;
+    }
+    .kpi-row {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px;
+    }
+    @media (min-width: 720px) { .kpi-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .kpi-box {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 12px;
+    }
+    .kpi-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rail-muted); font-weight: 700; }
+    .kpi-val { font-size: 19px; font-weight: 800; margin-top: 4px; }
 
-    /* Elevated Cards & Hero */
-    .card {
-      background: var(--surface);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-      transition: transform 200ms var(--ease), border-color 200ms var(--ease);
-    }
-    .hero-card {
-      background: var(--hero-bg);
-      color: var(--hero-text);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: var(--shadow-hero);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-card::after {
-      content: '';
-      position: absolute; top: -60px; right: -60px;
-      width: 210px; height: 210px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-tile {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .sub-tile {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-    /* Bento Grid System */
-    .bento-cockpit {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 900px) {
-      html:not([data-view-mode="mobile"]) .bento-cockpit {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        align-items: start;
-      }
-      html:not([data-view-mode="mobile"]) .span-7 { grid-column: span 7; }
-      html:not([data-view-mode="mobile"]) .span-5 { grid-column: span 5; }
-    }
-    html[data-view-mode="desktop"] .bento-cockpit {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      align-items: start;
-    }
-    html[data-view-mode="desktop"] .span-7 { grid-column: span 7; }
-    html[data-view-mode="desktop"] .span-5 { grid-column: span 5; }
-
-    .kpi-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    @media (min-width: 640px) {
-      .kpi-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 640px) {
-      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 640px) {
-      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    /* Squircles & Badges */
-    .squircle {
-      width: 38px; height: 38px; border-radius: 12px;
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--gold-soft); color: var(--gold);
-      border: 1px solid var(--gold-border);
-      flex-shrink: 0;
-    }
     .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
     }
-    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
-    .pill-crimson { background: var(--crimson-soft); color: var(--crimson); }
-    .pill-amber { background: var(--amber-soft); color: var(--amber); }
-    .pill-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+    .pill-ok { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-warn { background: var(--amber-soft); color: var(--amber); }
+    .pill-bad { background: var(--red-soft); color: var(--red); }
+    .pill-gold { background: var(--gold-soft); color: var(--gold); }
 
     .info-btn {
-      width: 21px; height: 21px; border-radius: 999px;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 700;
-      border: 1px solid var(--gold-border);
-      background: var(--gold-soft); color: var(--gold);
-      cursor: pointer; flex-shrink: 0;
-    }
-    .hero-card .info-btn {
-      border-color: rgba(212, 175, 55, 0.45);
-      background: rgba(212, 175, 55, 0.14);
-      color: #E5C158;
+      width: 20px; height: 20px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--surface-tint); color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer;
     }
 
-    /* Form Controls */
-    .field-label {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      font-size: 12px; font-weight: 600; color: var(--text-muted);
-      margin-bottom: 6px;
+    /* Clean Form Inputs */
+    .lbl { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-bottom: 5px; }
+    .inp {
+      width: 100%; min-height: 42px; padding: 8px 11px; border-radius: 10px;
+      border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);
+      font: 600 14px/1.2 inherit;
     }
-    .input {
-      width: 100%; min-height: 44px;
-      padding: 9px 12px; border-radius: var(--radius-ctrl);
-      border: 1px solid var(--border-strong);
-      background: var(--surface); color: var(--text);
-      font-family: inherit; font-size: 14px; font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      transition: border-color 160ms var(--ease);
-    }
-    .input:focus { outline: none; border-color: var(--gold-bright); }
-    .stepper-row { display: flex; align-items: center; gap: 6px; }
-    .step-btn {
-      min-width: 44px; min-height: 44px;
-      border-radius: var(--radius-ctrl);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-subtle); color: var(--text);
-      font-size: 16px; font-weight: 700; cursor: pointer;
-    }
-    .step-btn:active { transform: scale(0.96); }
+    .step-row { display: flex; gap: 6px; align-items: center; }
+    .step-btn { min-width: 40px; min-height: 42px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-tint); color: var(--ink); font-weight: 700; cursor: pointer; }
 
-    /* Details Accordion */
-    details.drawer {
-      background: var(--surface);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-card);
+    /* Compact Checklist */
+    .chk-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border-radius: 12px; background: var(--surface-tint); border: 1px solid var(--line); cursor: pointer;
     }
-    details.drawer summary {
-      list-style: none; cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      min-height: 36px;
-    }
-    details.drawer summary::-webkit-details-marker { display: none; }
+    .chk-row input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--emerald); flex-shrink: 0; }
 
-    /* Range Sliders */
-    input[type="range"] {
-      width: 100%; accent-color: var(--gold-bright); cursor: pointer; height: 6px;
+    /* Bottom Nav for Mobile */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
+      background: var(--surface); border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; gap: 4px;
     }
+    .nav-btn {
+      min-height: 46px; border: 0; border-radius: 10px; background: transparent;
+      color: var(--ink-muted); font: 600 12px/1 inherit; cursor: pointer;
+    }
+    .nav-btn.active { background: var(--emerald-soft); color: var(--emerald); font-weight: 700; }
 
-    /* Floating Glassmorphic Mobile Dock */
-    .mobile-dock {
-      position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 35;
-      background: var(--glass);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 6px;
-      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.25);
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
-    }
-    .dock-btn {
-      min-height: 48px; border-radius: 14px;
-      border: 1px solid transparent; background: transparent;
-      color: var(--text-muted);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      font-family: inherit; font-size: 11px; font-weight: 600;
-      cursor: pointer;
-      transition: all 160ms var(--ease);
-    }
-    .dock-btn.active {
-      background: var(--gold-soft);
-      border-color: var(--gold-border);
-      color: var(--gold);
-      font-weight: 700;
-    }
+    /* Modal */
+    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-box { width: 100%; max-width: 500px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 18px; padding: 20px; max-height: 86vh; overflow-y: auto; }
 
-    /* Modals & Bottom Sheets */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 50;
-      background: rgba(8, 10, 15, 0.68);
-      backdrop-filter: blur(6px);
-      display: none; align-items: flex-end; justify-content: center;
-      padding: 0;
-    }
-    .modal-backdrop.open { display: flex; }
-    @media (min-width: 640px) {
-      .modal-backdrop { align-items: center; padding: 16px; }
-    }
-    .modal-sheet {
-      width: 100%; max-width: 520px;
-      background: var(--surface-solid); color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: 24px 24px 0 0;
-      padding: 24px;
-      max-height: 88vh; overflow-y: auto;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-      animation: sheetUp 200ms var(--ease);
-    }
-    @media (min-width: 640px) {
-      .modal-sheet { border-radius: 20px; }
-    }
-    @keyframes sheetUp {
-      from { transform: translateY(14px); opacity: 0.6; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    /* Toast */
     .toast {
-      position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
-      z-index: 60; display: none;
-      background: #102B21; color: #FAF7F0;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 10px 18px; border-radius: 999px;
-      font-size: 12px; font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 60;
+      background: var(--rail); color: var(--rail-ink); padding: 8px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; display: none;
     }
     .toast.show { display: block; }
 
-    .hidden { display: none !important; }
-    .space-y > * + * { margin-top: 16px; }
-    .space-y-sm > * + * { margin-top: 10px; }
-
-    /* Print-to-PDF Executive Report Styles */
     @media print {
-      .left-rail, .command-bar, .mobile-dock, .btn, .info-btn, .toast, #printHideNotice { display: none !important; }
-      .workspace { margin-left: 0 !important; width: 100% !important; }
-      body { background: #FFFFFF !important; color: #0F172A !important; }
-      .card, .hero-card {
-        background: #FFFFFF !important; color: #0F172A !important;
-        border: 1px solid #CBD5E1 !important; box-shadow: none !important;
-        break-inside: avoid;
-      }
-      .hero-tile { background: #F8FAFC !important; border: 1px solid #CBD5E1 !important; }
-      .print-header { display: flex !important; }
-      .print-footer { display: flex !important; }
+      .rail, .topbar, .bottom-nav, .btn, .info-btn, .toast { display: none !important; }
+      .main-wrap { margin-left: 0 !important; }
+      .panel, .hero { background: #fff !important; color: #000 !important; border: 1px solid #ccc !important; }
     }
-    .print-header, .print-footer { display: none; }
   </style>
 </head>
 <body>
-
-  <!-- Toast -->
   <div id="toast" class="toast"></div>
 
-  <!-- PIN Lock Modal -->
-  <div id="pinModal" class="modal-backdrop">
-    <div class="modal-sheet" style="max-width: 390px; border-radius: 20px; margin: auto;">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-        <div class="squircle">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <div>
-          <div class="micro-label" style="color:var(--gold);">Executive Security</div>
-          <h2 class="font-display" style="margin:0;font-size:20px;">Director PIN Lock</h2>
-        </div>
+  <!-- Info Modal -->
+  <div id="infoModal" class="modal" onclick="if(event.target===this)closeInfo()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <h3 id="infoTitle" class="font-serif" style="margin:0;font-size:19px;"></h3>
+        <button class="btn" onclick="closeInfo()">Close</button>
       </div>
-      <p style="font-size:13px;color:var(--text-muted);margin:0 0 14px;">Enter your 4-digit device PIN to unlock V-CONTROL BOS v6.3.</p>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="input tabular" style="text-align:center;font-size:24px;letter-spacing:0.5em;margin-bottom:10px;" />
-      <p id="pinError" class="hidden" style="font-size:12px;color:var(--crimson);margin:0 0 10px;">Incorrect PIN. Please try again.</p>
-      <button id="pinSubmitBtn" class="btn btn-gold" style="width:100%;">Unlock Executive Cockpit</button>
+      <p id="infoMeaning" style="margin:0 0 10px;font-size:14px;"></p>
+      <div style="padding:10px 12px;border-radius:10px;background:var(--surface-tint);font-family:monospace;font-size:12px;margin-bottom:10px;" id="infoFormula"></div>
+      <p id="infoWhy" style="margin:0;font-size:13.5px;color:var(--ink-muted);"></p>
     </div>
   </div>
 
-  <!-- Terminology Explainer Modal -->
-  <div id="infoModal" class="modal-backdrop" onclick="if(event.target===this)closeInfo()">
-    <div class="modal-sheet">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;">
-        <div>
-          <span class="pill pill-gold" style="margin-bottom:6px;">Boardroom Glossary</span>
-          <h3 id="infoTitle" class="font-display" style="margin:0;font-size:21px;"></h3>
-        </div>
-        <button onclick="closeInfo()" class="btn btn-sm" aria-label="Close">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
+  <!-- Import Preview Modal -->
+  <div id="importModal" class="modal" onclick="if(event.target===this)closeImportModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+        <h3 id="importModalTitle" class="font-serif" style="margin:0;font-size:18px;">Verify Extracted Figures</h3>
+        <button class="btn" onclick="closeImportModal()">✕</button>
       </div>
-      <div class="space-y-sm" style="font-size:14px;">
-        <div>
-          <div class="micro-label" style="margin-bottom:4px;">Plain-English Meaning</div>
-          <p id="infoMeaning" style="margin:0;"></p>
-        </div>
-        <div class="sub-tile">
-          <div class="micro-label" style="color:var(--gold);margin-bottom:4px;">Formula &amp; Benchmark</div>
-          <p id="infoFormula" class="tabular" style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;"></p>
-        </div>
-        <div>
-          <div class="micro-label" style="margin-bottom:4px;">Why It Matters (Proprietorship B2B)</div>
-          <p id="infoWhy" style="margin:0;"></p>
-        </div>
+      <p id="importModalDesc" style="margin:0 0 12px;font-size:12.5px;color:var(--ink-muted);"></p>
+      <div id="importPreviewList" class="stack" style="margin-bottom:14px;"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" style="flex:1;" onclick="closeImportModal()">Cancel</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="applyImportedData()">Apply</button>
       </div>
     </div>
   </div>
 
-  <!-- Universal File Import Preview Modal -->
-  <div id="importModal" class="modal-backdrop" onclick="if(event.target===this)closeImportModal()">
-    <div class="modal-sheet">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;">
-        <div>
-          <span class="pill pill-emerald" style="margin-bottom:6px;">Universal File Importer</span>
-          <h3 id="importModalTitle" class="font-display" style="margin:0;font-size:19px;">Verify Extracted Figures</h3>
-          <p id="importModalDesc" style="font-size:12.5px;color:var(--text-muted);margin:4px 0 0;"></p>
-        </div>
-        <button onclick="closeImportModal()" class="btn btn-sm" aria-label="Close">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div id="importPreviewList" class="space-y-sm" style="margin-bottom:16px;"></div>
-      <div style="display:flex;gap:10px;">
-        <button onclick="closeImportModal()" class="btn" style="flex:1;">Cancel</button>
-        <button onclick="applyImportedData()" class="btn btn-gold" style="flex:1;">Apply to Cockpit</button>
-      </div>
+  <!-- PIN Modal -->
+  <div id="pinModal" class="modal">
+    <div class="modal-box" style="max-width:360px;text-align:center;">
+      <h3 class="font-serif" style="margin:0 0 6px;">Director PIN Lock</h3>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--ink-muted);">Enter 4-digit PIN</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" class="inp num" style="text-align:center;font-size:22px;letter-spacing:0.4em;margin-bottom:10px;" />
+      <button id="pinSubmitBtn" class="btn btn-primary" style="width:100%;">Unlock</button>
     </div>
   </div>
 
-  <div class="app-layout">
-    <!-- Left Obsidian Navigation Rail (Desktop & Android Desktop Mode) -->
-    <aside class="left-rail" aria-label="Executive Navigation">
+  <div class="shell">
+    <!-- Desktop Left Rail -->
+    <aside class="rail">
       <div>
         <div class="rail-brand">
-          <div class="brand-emblem">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l7 14 7-14"/><circle cx="12" cy="5" r="1.5" fill="currentColor"/></svg>
-          </div>
-          <div>
-            <div class="font-display" style="font-size:16px;font-weight:700;line-height:1.2;">V-CONTROL BOS</div>
-            <div style="font-size:11px;color:#D4AF37;font-weight:600;letter-spacing:0.06em;">PRO LUXURY v6.5</div>
-          </div>
+          <div class="font-serif" style="font-size:17px;font-weight:700;">V-CONTROL BOS</div>
+          <div style="font-size:11px;color:var(--gold);font-weight:700;margin-top:2px;">v6.6 · PROPRIETORSHIP</div>
         </div>
-
         <nav class="rail-nav">
-          <button data-tab="cockpit" onclick="switchTab('cockpit')" class="rail-btn active">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-            <span>Cockpit Mirror</span>
-          </button>
-          <button data-tab="numbers" onclick="switchTab('numbers')" class="rail-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            <span>My Numbers &amp; Import</span>
-          </button>
-          <button data-tab="sim" onclick="switchTab('sim')" class="rail-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="20" cy="14" r="2"/></svg>
-            <span>What-If War Room</span>
-          </button>
-          <button data-tab="log" onclick="switchTab('log')" class="rail-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            <span>Board Pack &amp; Sync</span>
-          </button>
+          <button data-tab="cockpit" class="rail-btn active" onclick="switchTab('cockpit')">1. Cockpit</button>
+          <button data-tab="numbers" class="rail-btn" onclick="switchTab('numbers')">2. My Numbers &amp; Tally</button>
+          <button data-tab="sim" class="rail-btn" onclick="switchTab('sim')">3. What-If</button>
+          <button data-tab="log" class="rail-btn" onclick="switchTab('log')">4. Board Pack</button>
         </nav>
       </div>
-
-      <div class="rail-footer">
-        <div style="font-weight:700;color:#F8FAFC;margin-bottom:4px;">Proprietorship Governance</div>
-        <div>CEO · CFO · COO · CA · Director · HR</div>
-        <div style="margin-top:8px;color:#D4AF37;font-weight:600;">Offline-First PWA · v6.3</div>
+      <div class="rail-meta">
+        <div style="font-weight:700;color:var(--rail-ink);margin-bottom:2px;">True Mirror Flow</div>
+        <div>Today → Target → #1 Fix</div>
       </div>
     </aside>
 
-    <!-- Main Workspace -->
-    <div class="workspace">
-      <!-- Sticky Frosted Top Command Bar -->
-      <header class="command-bar">
-        <div class="command-inner">
-          <div style="min-width:0;">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span class="font-display" style="font-size:18px;font-weight:700;white-space:nowrap;">V-CONTROL BOS</span>
-              <span class="version-pill">v6.5</span>
-            </div>
-            <div id="headerSubtitle" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Proprietorship · 6-Seat · Auto Layout</div>
+    <div class="main-wrap">
+      <!-- Single-Row Topbar -->
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <span class="font-serif" style="font-weight:700;font-size:17px;white-space:nowrap;">V-CONTROL BOS</span>
+            <span class="badge-ver">v6.6</span>
           </div>
-
-          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-            <button id="viewModeBtn" onclick="toggleViewMode()" class="btn btn-sm" title="Cycle Auto / Mobile / Desktop View">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              <span id="viewModeText">Auto</span>
-            </button>
-            <button id="seatModeBtn" onclick="toggleSeatMode()" class="btn btn-sm btn-obsidian" title="Switch 6-Seat vs 2-Seat Mode">6-Seat</button>
-            <button id="themeToggleBtn" onclick="toggleTheme()" class="btn btn-sm" aria-label="Toggle Light/Dark Theme" title="Toggle Executive Porcelain / Obsidian Pro">
-              <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-              <svg id="themeIconMoon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            </button>
+          <div class="controls">
+            <button id="shellModeBtn" class="btn" onclick="toggleShellMode()">Auto</button>
+            <button id="seatModeBtn" class="btn" onclick="toggleSeatMode()">2-Seat</button>
+            <button class="btn" onclick="toggleTheme()" aria-label="Toggle Theme">Theme</button>
           </div>
         </div>
       </header>
 
-      <!-- Print Report Header -->
-      <div class="print-header" style="justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0F172A;padding:16px 20px;margin-bottom:16px;">
-        <div>
-          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9A7228;">Executive Boardroom Report</div>
-          <h1 class="font-display" style="margin:2px 0 0;font-size:22px;">V-CONTROL BOS v6.3 — Proprietorship True Mirror</h1>
-        </div>
-        <div id="printDateStamp" style="font-size:12px;font-weight:600;"></div>
-      </div>
-
-      <!-- Content Area -->
-      <main class="main-container space-y">
-
+      <main class="container stack">
         <!-- TAB 1: COCKPIT (3-Card Layman Flow) -->
-        <section id="tab-cockpit" class="space-y">
-          <!-- CARD 1: Today vs. Target (The 5-Second Truth) -->
-          <div class="hero-card space-y">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <section id="tab-cockpit" class="stack">
+          <!-- Card 1: Today vs Target -->
+          <div class="hero">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;">
               <div>
-                <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#D4AF37;font-weight:600;">Card 1 · Today vs. Target</div>
-                <h2 id="truthHeadline" class="font-display" style="margin:4px 0 0;font-size:21px;line-height:1.3;"></h2>
+                <div class="kpi-lbl" style="color:var(--gold);">Card 1 · Where You Stand Today</div>
+                <h1 id="truthHeadline" class="font-serif" style="margin:4px 0 0;font-size:20px;line-height:1.3;"></h1>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span id="verdictBadge" class="pill"></span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span id="verdictBadge" class="pill pill-ok"></span>
                 <button class="info-btn" onclick="openInfo('verdict')">i</button>
               </div>
             </div>
 
-            <div class="kpi-grid-4">
-              <div class="hero-tile" style="border-color:rgba(212,175,55,0.42);background:rgba(212,175,55,0.10);">
-                <div style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#E5C158;">Real Net Worth Today</div>
-                <div id="kpiAuditNW" class="tabular" style="font-size:19px;font-weight:700;margin-top:4px;color:#D4AF37;"></div>
+            <div class="kpi-row num">
+              <div class="kpi-box">
+                <div class="kpi-lbl">Real Net Worth</div>
+                <div id="kpiAuditNW" class="kpi-val" style="color:var(--gold);"></div>
               </div>
-              <div class="hero-tile">
-                <div id="kpiProjLabel" style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--hero-muted);">At Current Speed (Yr 5)</div>
-                <div id="kpiProjNW" class="tabular" style="font-size:19px;font-weight:700;margin-top:4px;"></div>
+              <div class="kpi-box">
+                <div id="kpiProjLabel" class="kpi-lbl">Projected Yr 5</div>
+                <div id="kpiProjNW" class="kpi-val"></div>
               </div>
-              <div class="hero-tile">
-                <div style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--hero-muted);">Gap to Target</div>
-                <div id="kpiGapVal" class="tabular" style="font-size:19px;font-weight:700;margin-top:4px;"></div>
+              <div class="kpi-box">
+                <div class="kpi-lbl">Gap to Target</div>
+                <div id="kpiGapVal" class="kpi-val"></div>
               </div>
-              <div class="hero-tile">
-                <div style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--hero-muted);">Pace Status</div>
-                <div style="margin-top:6px;"><span id="paceBadge" class="pill"></span></div>
+              <div class="kpi-box">
+                <div class="kpi-lbl">Req. CAGR</div>
+                <div id="reqCagrText" class="kpi-val"></div>
               </div>
             </div>
-
-            <p id="verdictReason" style="margin:0;font-size:13.5px;color:#E2E8F0;"></p>
+            <p id="verdictReason" style="margin:12px 0 0;font-size:13px;color:var(--rail-muted);"></p>
           </div>
 
-          <!-- CARD 2: Your #1 Move This Month -->
-          <div class="card space-y-sm" style="border-color:var(--gold-border);">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <!-- Card 2: #1 Fix This Month -->
+          <div class="panel">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
               <div>
-                <div class="micro-label" style="color:var(--gold);">Card 2 · What To Do This Month</div>
-                <h3 id="topLeverTitle" class="font-display" style="margin:4px 0 0;font-size:19px;"></h3>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold);">Card 2 · #1 Move This Month</div>
+                <h2 id="topLeverTitle" class="font-serif" style="margin:2px 0 0;font-size:18px;"></h2>
               </div>
-              <span id="topLeverGain" class="pill pill-gold tabular"></span>
+              <span id="topLeverGain" class="pill pill-gold num"></span>
             </div>
-            <ol id="topLeverSteps" style="margin:0;padding-left:20px;font-size:14px;line-height:1.6;"></ol>
+            <ol id="topLeverSteps" style="margin:0;padding-left:18px;font-size:13.5px;"></ol>
           </div>
 
-          <!-- CARD 3: Trend Chart (Target vs. Current Pace) -->
-          <div class="card">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <div>
-                  <div class="micro-label">Card 3 · Trend Chart</div>
-                  <h3 class="font-display" style="margin:2px 0 0;font-size:17px;">Target Curve vs. Current Pace</h3>
-                </div>
+          <!-- Card 3: Trend Chart -->
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <h2 class="font-serif" style="margin:0;font-size:17px;">Card 3 · Target vs. Current Pace</h2>
                 <button class="info-btn" onclick="openInfo('trajectory')">i</button>
               </div>
-              <span id="reqCagrText" class="pill pill-gold tabular"></span>
+              <span id="paceBadge" class="pill pill-warn"></span>
             </div>
-            <div style="position:relative;height:250px;width:100%;">
+            <div style="position:relative;height:240px;">
               <canvas id="trajectoryChart"></canvas>
             </div>
           </div>
 
-          <!-- Optional Expandable Boardroom Details (Hidden Behind Toggle by Default) -->
-          <div class="card space-y-sm">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <!-- Collapsible Boardroom Details (Hidden by default) -->
+          <div class="panel">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
               <div>
-                <div class="micro-label">Optional Depth</div>
-                <h3 class="font-display" style="margin:2px 0 0;font-size:16px;">Full Boardroom Details (6 Seats, Drawings &amp; Vault)</h3>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--ink-muted);">Optional Boardroom View</div>
+                <div class="font-serif" style="font-weight:700;font-size:16px;">6-Seat Scorecard, Drawings &amp; Personal Vault</div>
               </div>
-              <button id="boardroomDetailsBtn" onclick="toggleBoardroomDetails()" class="btn btn-sm">Show full boardroom details</button>
+              <button id="detailsToggleBtn" class="btn" onclick="toggleDetails()">Show boardroom details</button>
             </div>
 
-            <div id="boardroomDetailsPanel" class="hidden space-y" style="padding-top:8px;">
-              <!-- Alerts -->
-              <div id="alertsBox" class="space-y-sm"></div>
-
-              <!-- Working Capital, Capital Split, Drawings & Ring-Fenced Vault -->
-              <div class="grid-3">
-                <div class="sub-tile">
-                  <div class="micro-label">Active Working Cap</div>
-                  <div id="kpiActiveWC" class="tabular" style="font-size:16px;font-weight:700;margin-top:4px;"></div>
-                  <div class="micro-label" style="margin-top:6px;">Total Liabilities</div>
-                  <div id="kpiDebt" class="tabular" style="font-size:15px;font-weight:700;color:var(--crimson);"></div>
+            <div id="detailsPanel" class="hidden stack" style="margin-top:14px;">
+              <div id="alertsBox" class="stack"></div>
+              <div class="grid-3 num">
+                <div class="panel" style="padding:12px;background:var(--surface-tint);">
+                  <div class="lbl">Active Working Cap</div>
+                  <div id="kpiActiveWC" style="font-size:16px;font-weight:800;"></div>
+                  <div class="lbl" style="margin-top:6px;">Total Debt</div>
+                  <div id="kpiDebt" style="font-size:15px;font-weight:700;color:var(--red);"></div>
                 </div>
-                <div class="sub-tile">
-                  <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <span class="micro-label">Capital Account</span>
-                    <button class="info-btn" onclick="openInfo('capitalAccount')">i</button>
-                  </div>
-                  <div id="capClosing" class="tabular" style="font-size:16px;font-weight:700;color:var(--gold);margin-top:4px;"></div>
-                  <div id="capFormulaLine" class="tabular" style="font-size:11.5px;color:var(--text-muted);margin-top:4px;"></div>
+                <div class="panel" style="padding:12px;background:var(--surface-tint);">
+                  <div class="lbl"><span>Capital Account</span><button class="info-btn" onclick="openInfo('capitalAccount')">i</button></div>
+                  <div id="capClosing" style="font-size:16px;font-weight:800;color:var(--gold);"></div>
+                  <div id="capFormulaLine" style="font-size:11.5px;color:var(--ink-muted);margin-top:4px;"></div>
                 </div>
-                <div class="sub-tile">
-                  <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <span class="micro-label">Drawings 5Y Cost</span>
-                    <button class="info-btn" onclick="openInfo('drawingsCost')">i</button>
-                  </div>
-                  <div id="drawingsCostVal" class="tabular" style="font-size:16px;font-weight:700;color:var(--crimson);margin-top:4px;"></div>
-                  <div id="drawingsNote" class="tabular" style="font-size:11.5px;color:var(--text-muted);margin-top:4px;"></div>
+                <div class="panel" style="padding:12px;background:var(--surface-tint);">
+                  <div class="lbl"><span>Drawings 5Y Cost</span><button class="info-btn" onclick="openInfo('drawingsCost')">i</button></div>
+                  <div id="drawingsCostVal" style="font-size:16px;font-weight:800;color:var(--red);"></div>
+                  <div id="drawingsNote" style="font-size:11.5px;color:var(--ink-muted);margin-top:4px;"></div>
                 </div>
               </div>
-
-              <div id="personalVaultCard" class="sub-tile" style="border-color:var(--gold-border);">
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-                  <span style="font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;">Ring-Fenced Personal / Family Vault <button class="info-btn" onclick="openInfo('ringFence')">i</button></span>
-                  <span id="personalNetSummary" class="tabular" style="font-size:13px;font-weight:700;color:var(--gold);"></span>
+              <div id="personalVaultCard" class="panel" style="padding:12px;background:var(--gold-soft);">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:13px;">Ring-Fenced Personal Vault</strong>
+                  <span id="personalNetSummary" class="num" style="font-weight:700;"></span>
                 </div>
-                <p id="personalExposureNote" style="margin:6px 0 0;font-size:12px;color:var(--text-muted);"></p>
+                <div id="personalExposureNote" style="font-size:12px;color:var(--ink-muted);margin-top:4px;"></div>
               </div>
-
-              <!-- Scorecard Grid -->
-              <div>
-                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-                  <span id="scorecardHeading" class="font-display" style="font-size:15.5px;font-weight:700;">6-Seat Governance Scorecard</span>
-                  <span id="seatBadge" class="pill pill-gold"></span>
+              <div id="scorecardGrid" class="grid-2"></div>
+              <div class="grid-2 num" style="font-size:13px;">
+                <div class="panel" style="padding:12px;background:var(--surface-tint);">
+                  <div style="display:flex;justify-content:space-between;"><span>Monthly Burn</span><strong id="huddleBreakEven"></strong></div>
+                  <div style="display:flex;justify-content:space-between;margin-top:4px;"><span>Daily Billing (300d)</span><strong id="huddleDailyBill"></strong></div>
+                  <div style="display:flex;justify-content:space-between;margin-top:4px;"><span>Daily Collection</span><strong id="huddleDailyColl"></strong></div>
                 </div>
-                <div id="scorecardGrid" class="grid-2"></div>
-              </div>
-
-              <!-- Huddle & CFO Checks -->
-              <div class="grid-2">
-                <div class="sub-tile space-y-sm tabular" style="font-size:13px;">
-                  <div class="micro-label" style="color:var(--gold);">Daily Run-Rates (300d/yr)</div>
-                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Monthly Burn</span><span id="huddleBreakEven" style="font-weight:700;"></span></div>
-                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Daily Billing</span><span id="huddleDailyBill" style="font-weight:700;"></span></div>
-                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Daily Collection</span><span id="huddleDailyColl" style="font-weight:700;"></span></div>
-                </div>
-                <div class="sub-tile space-y-sm tabular" style="font-size:13px;">
-                  <div class="micro-label" style="color:var(--gold);">Cash &amp; Leverage Checks</div>
-                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Cash Cycle</span><span id="cfoCycle" style="font-weight:700;"></span></div>
-                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">ROCE vs. Debt Cost</span><span id="cfoRoceVsDebt" style="font-weight:700;"></span></div>
-                  <div class="seat6-only" style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">COO OTIF</span><span id="cooOtif" style="font-weight:700;"></span></div>
+                <div class="panel" style="padding:12px;background:var(--surface-tint);">
+                  <div style="display:flex;justify-content:space-between;"><span>Cash Cycle</span><strong id="cfoCycle"></strong></div>
+                  <div style="display:flex;justify-content:space-between;margin-top:4px;"><span>ROCE vs Debt</span><strong id="cfoRoceVsDebt"></strong></div>
+                  <div class="seat6-only" style="display:flex;justify-content:space-between;margin-top:4px;"><span>COO OTIF</span><strong id="cooOtif"></strong></div>
                 </div>
               </div>
-
               <div id="leverRankList" class="grid-2"></div>
             </div>
           </div>
         </section>
 
-        <!-- TAB 2: MY NUMBERS & IMPORT -->
-        <section id="tab-numbers" class="hidden space-y">
-          <!-- Guided 5-Line Tally Checklist (Interactive Layman Helper) -->
-          <div class="card space-y-sm" style="border-color:var(--gold-border);background:var(--accent-green-soft);">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-              <div style="display:flex;align-items:center;gap:10px;">
-                <div class="squircle" style="background:var(--surface-solid);color:var(--accent-green);">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                </div>
-                <div>
-                  <div class="micro-label" style="color:var(--accent-green);">Guided Tally Checklist · 5-Minute Routine</div>
-                  <h2 class="font-display" style="margin:2px 0 0;font-size:17px;">Exact Tally Figures to Pull Before Importing</h2>
-                </div>
+        <!-- TAB 2: MY NUMBERS & TALLY -->
+        <section id="tab-numbers" class="hidden stack">
+          <!-- Guided 5-Line Tally Checklist -->
+          <div class="panel stack">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <h2 class="font-serif" style="margin:0;font-size:17px;">Guided Tally Checklist</h2>
+                <div style="font-size:12.5px;color:var(--ink-muted);">Pull from Balance Sheet (Alt+E → Excel) or verify manually.</div>
               </div>
-              <span id="tallyChecklistProgress" class="pill pill-emerald tabular">0 / 5 Ready</span>
+              <span id="tallyChecklistProgress" class="pill pill-ok num">0 / 5</span>
             </div>
-
-            <p style="margin:0;font-size:12.5px;color:var(--text-muted);">
-              In TallyPrime, open <strong>Gateway of Tally → Balance Sheet</strong> (or Trial Balance) and press <strong>Alt + E / Ctrl + E → Excel</strong>, or tick off these 5 summary totals as you verify them:
-            </p>
-
-            <div class="space-y-sm" id="tallyChecklistItems">
-              <label class="sub-tile" style="display:flex;align-items:flex-start;gap:10px;padding:11px 13px;cursor:pointer;">
-                <input type="checkbox" data-tally-chk="0" onchange="toggleTallyCheck(0)" style="width:18px;height:18px;margin-top:2px;accent-color:var(--accent-green);flex-shrink:0;" />
-                <div style="flex:1;font-size:13px;">
-                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
-                    <strong>1. Capital Account (Opening / Closing Balance)</strong>
-                    <span class="pill pill-gold" style="font-size:10px;">From Tally BS</span>
-                  </div>
-                  <span style="color:var(--text-muted);font-size:12px;">Found under <em>Liabilities side → Capital Account</em> (plus net profit/loss minus personal drawings).</span>
-                </div>
-              </label>
-
-              <label class="sub-tile" style="display:flex;align-items:flex-start;gap:10px;padding:11px 13px;cursor:pointer;">
-                <input type="checkbox" data-tally-chk="1" onchange="toggleTallyCheck(1)" style="width:18px;height:18px;margin-top:2px;accent-color:var(--accent-green);flex-shrink:0;" />
-                <div style="flex:1;font-size:13px;">
-                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
-                    <strong>2. Current Assets (Closing Stock + Sundry Debtors + Cash/Bank)</strong>
-                    <span class="pill pill-gold" style="font-size:10px;">From Tally BS</span>
-                  </div>
-                  <span style="color:var(--text-muted);font-size:12px;">Found under <em>Assets side → Current Assets</em>. Maps into <strong>Business Working Capital</strong>.</span>
-                </div>
-              </label>
-
-              <label class="sub-tile" style="display:flex;align-items:flex-start;gap:10px;padding:11px 13px;cursor:pointer;">
-                <input type="checkbox" data-tally-chk="2" onchange="toggleTallyCheck(2)" style="width:18px;height:18px;margin-top:2px;accent-color:var(--accent-green);flex-shrink:0;" />
-                <div style="flex:1;font-size:13px;">
-                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
-                    <strong>3. Loans &amp; Bank CC/OD Utilized + Fixed Assets</strong>
-                    <span class="pill pill-gold" style="font-size:10px;">From Tally BS</span>
-                  </div>
-                  <span style="color:var(--text-muted);font-size:12px;">Check <em>Loans (Liability) / Bank OD A/c</em> and <em>Fixed Assets</em> (vehicles, racks, godown).</span>
-                </div>
-              </label>
-
-              <label class="sub-tile" style="display:flex;align-items:flex-start;gap:10px;padding:11px 13px;cursor:pointer;">
-                <input type="checkbox" data-tally-chk="3" onchange="toggleTallyCheck(3)" style="width:18px;height:18px;margin-top:2px;accent-color:var(--accent-green);flex-shrink:0;" />
-                <div style="flex:1;font-size:13px;">
-                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
-                    <strong>4. Duties &amp; Taxes Payable (GST / TDS / Advance Tax)</strong>
-                    <span class="pill pill-gold" style="font-size:10px;">From Tally BS</span>
-                  </div>
-                  <span style="color:var(--text-muted);font-size:12px;">Found under <em>Current Liabilities → Duties &amp; Taxes</em> so statutory dues aren't spent as free cash.</span>
-                </div>
-              </label>
-
-              <label class="sub-tile" style="display:flex;align-items:flex-start;gap:10px;padding:11px 13px;cursor:pointer;">
-                <input type="checkbox" data-tally-chk="4" onchange="toggleTallyCheck(4)" style="width:18px;height:18px;margin-top:2px;accent-color:var(--accent-green);flex-shrink:0;" />
-                <div style="flex:1;font-size:13px;">
-                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
-                    <strong>5. Overdue Receivables (&gt;30 Days) &amp; Monthly Personal Drawings</strong>
-                    <span class="pill pill-amber" style="font-size:10px;">Bills Receivable + Owner</span>
-                  </div>
-                  <span style="color:var(--text-muted);font-size:12px;">Check <em>Display → Statements of Accounts → Outstandings → Receivables</em> (&gt;30d) + your monthly household draw.</span>
-                </div>
-              </label>
+            <div class="stack">
+              <label class="chk-row"><input type="checkbox" data-tally-chk="0" onchange="toggleTallyCheck(0)" /><div><strong>1. Capital Account</strong><div style="font-size:12px;color:var(--ink-muted);">Liabilities → Capital Account (opening &amp; closing).</div></div></label>
+              <label class="chk-row"><input type="checkbox" data-tally-chk="1" onchange="toggleTallyCheck(1)" /><div><strong>2. Current Assets</strong><div style="font-size:12px;color:var(--ink-muted);">Stock + Debtors + Cash/Bank → Working Capital.</div></div></label>
+              <label class="chk-row"><input type="checkbox" data-tally-chk="2" onchange="toggleTallyCheck(2)" /><div><strong>3. Loans / CC-OD &amp; Fixed Assets</strong><div style="font-size:12px;color:var(--ink-muted);">Bank OD/CC utilized, drawing power, and fixed assets.</div></div></label>
+              <label class="chk-row"><input type="checkbox" data-tally-chk="3" onchange="toggleTallyCheck(3)" /><div><strong>4. Duties &amp; Taxes</strong><div style="font-size:12px;color:var(--ink-muted);">GST, TDS, and advance-tax reserve.</div></div></label>
+              <label class="chk-row"><input type="checkbox" data-tally-chk="4" onchange="toggleTallyCheck(4)" /><div><strong>5. Overdue Credit (&gt;30d) &amp; Drawings</strong><div style="font-size:12px;color:var(--ink-muted);">Stuck receivables + monthly household draw.</div></div></label>
             </div>
           </div>
 
-          <!-- Universal File Importer Card -->
-          <div class="card" style="border-color:var(--gold-border);">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-              <div style="display:flex;align-items:center;gap:12px;">
-                <div class="squircle">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                </div>
-                <div>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <h2 class="font-display" style="margin:0;font-size:17px;">Universal Tally &amp; Backup Importer</h2>
-                    <button class="info-btn" onclick="openInfo('importer')">i</button>
-                  </div>
-                  <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-muted);">Import TallyPrime Excel (.xlsx/.xls), CSV (.csv), or BOS JSON (.json) privately on your device.</p>
-                </div>
+          <!-- Importer -->
+          <div class="panel">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <div>
+                <h2 class="font-serif" style="margin:0;font-size:17px;">Import Excel / CSV / JSON</h2>
+                <div style="font-size:12.5px;color:var(--ink-muted);">Parsed privately in your browser.</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <label class="btn btn-gold" style="cursor:pointer;">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                  <span>Import Excel / CSV / JSON</span>
-                  <input id="universalFileInput" type="file" accept=".xlsx,.xls,.csv,.json" class="hidden" onchange="handleUniversalImport(event)" />
-                </label>
-                <button onclick="downloadSampleTallyCsv()" class="btn">Sample Tally CSV</button>
-                <button onclick="loadSampleData()" class="btn">Load Sample Numbers</button>
+                <label class="btn btn-primary" style="cursor:pointer;">Import File<input type="file" accept=".xlsx,.xls,.csv,.json" class="hidden" onchange="handleUniversalImport(event)" /></label>
+                <button class="btn" onclick="downloadSampleTallyCsv()">Sample CSV</button>
+                <button class="btn" onclick="loadSampleData()">Load Sample Data</button>
               </div>
             </div>
           </div>
 
-          <!-- Goal & Proprietorship Setup -->
-          <div class="card space-y">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-              <h2 class="font-display" style="margin:0;font-size:17px;">North Star Goal &amp; Proprietorship Rules</h2>
-              <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px;">
-                <input id="ringFenceToggle" type="checkbox" style="width:18px;height:18px;accent-color:var(--gold-bright);" onchange="saveAndRender()" />
-                <span>Ring-Fence Personal Vault</span>
+          <!-- Core Goal -->
+          <div class="panel stack">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h2 class="font-serif" style="margin:0;font-size:17px;">Goal &amp; Ring-Fence</h2>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;">
+                <input id="ringFenceToggle" type="checkbox" onchange="saveAndRender()" /> Ring-Fence Personal Vault
               </label>
             </div>
             <div class="grid-3">
               <div>
-                <div class="field-label"><span>Target Capital (₹)</span><button class="info-btn" onclick="openInfo('targetCap')">i</button></div>
-                <div class="stepper-row">
-                  <button type="button" class="step-btn" onclick="stepInput('targetCapital', -500000)">−</button>
-                  <input id="targetCapital" type="number" step="500000" class="input" onchange="saveAndRender()" />
-                  <button type="button" class="step-btn" onclick="stepInput('targetCapital', 500000)">+</button>
+                <div class="lbl"><span>Target Capital (₹)</span><button class="info-btn" onclick="openInfo('targetCap')">i</button></div>
+                <div class="step-row">
+                  <button class="step-btn" onclick="stepInput('targetCapital',-500000)">−</button>
+                  <input id="targetCapital" type="number" class="inp num" onchange="saveAndRender()" />
+                  <button class="step-btn" onclick="stepInput('targetCapital',500000)">+</button>
                 </div>
               </div>
               <div>
-                <div class="field-label"><span>Horizon (Years)</span><button class="info-btn" onclick="openInfo('horizon')">i</button></div>
-                <div class="stepper-row">
-                  <button type="button" class="step-btn" onclick="stepInput('horizonYears', -1)">−</button>
-                  <input id="horizonYears" type="number" min="1" max="15" class="input" onchange="saveAndRender()" />
-                  <button type="button" class="step-btn" onclick="stepInput('horizonYears', 1)">+</button>
+                <div class="lbl"><span>Horizon (Years)</span><button class="info-btn" onclick="openInfo('horizon')">i</button></div>
+                <div class="step-row">
+                  <button class="step-btn" onclick="stepInput('horizonYears',-1)">−</button>
+                  <input id="horizonYears" type="number" min="1" max="15" class="inp num" onchange="saveAndRender()" />
+                  <button class="step-btn" onclick="stepInput('horizonYears',1)">+</button>
                 </div>
               </div>
               <div>
-                <div class="field-label"><span>Effective Tax Rate (%)</span><button class="info-btn" onclick="openInfo('taxRate')">i</button></div>
-                <div class="stepper-row">
-                  <button type="button" class="step-btn" onclick="stepInput('taxRate', -5)">−</button>
-                  <input id="taxRate" type="number" min="0" max="50" step="1" class="input" onchange="saveAndRender()" />
-                  <button type="button" class="step-btn" onclick="stepInput('taxRate', 5)">+</button>
+                <div class="lbl"><span>Tax Rate (%)</span><button class="info-btn" onclick="openInfo('taxRate')">i</button></div>
+                <div class="step-row">
+                  <button class="step-btn" onclick="stepInput('taxRate',-5)">−</button>
+                  <input id="taxRate" type="number" min="0" max="50" class="inp num" onchange="saveAndRender()" />
+                  <button class="step-btn" onclick="stepInput('taxRate',5)">+</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Drawer 1: Owner Capital & Personal Vault -->
-          <details open class="drawer">
-            <summary>
-              <span class="font-display" style="font-size:16.5px;font-weight:700;">Proprietorship Capital, Drawings &amp; Personal Vault</span>
-              <span class="pill pill-gold">OWNER</span>
-            </summary>
-            <div class="grid-2" style="margin-top:16px;">
+          <!-- Owner & Balance Sheet -->
+          <div class="panel stack">
+            <h2 class="font-serif" style="margin:0;font-size:17px;">Capital, Debt &amp; Operations</h2>
+            <div class="grid-2">
+              <div><div class="lbl"><span>Opening Capital (₹)</span><button class="info-btn" onclick="openInfo('capitalAccount')">i</button></div><input id="openingCapital" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Monthly Drawings (₹)</span><button class="info-btn" onclick="openInfo('drawingsCost')">i</button></div><input id="monthlyDrawings" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Personal Assets (₹)</span></div><input id="personalAssets" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Personal Debt (₹)</span></div><input id="personalDebt" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Business Working Capital (₹)</span><button class="info-btn" onclick="openInfo('trueNetWorth')">i</button></div><input id="businessCapital" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Fixed Assets (₹)</span></div><input id="fixedAssets" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Loans &amp; CC/OD Used (₹)</span><button class="info-btn" onclick="openInfo('ccodAlert')">i</button></div><input id="totalDebt" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>CC/OD Drawing Power (₹)</span></div><input id="drawingPower" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Debt Interest (%)</span></div><input id="debtInterest" type="number" step="0.5" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Stuck Leakage (₹)</span><button class="info-btn" onclick="openInfo('leakage')">i</button></div><input id="leakageAmount" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Net Margin (%)</span><button class="info-btn" onclick="openInfo('margin')">i</button></div><input id="netMargin" type="number" step="0.5" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Reinvestment (%)</span></div><input id="reinvestRate" type="number" step="5" class="inp num" onchange="saveAndRender()" /></div>
               <div>
-                <div class="field-label"><span>Opening Capital (₹)</span><button class="info-btn" onclick="openInfo('capitalAccount')">i</button></div>
-                <input id="openingCapital" type="number" step="100000" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>Monthly Owner Drawings (₹)</span><button class="info-btn" onclick="openInfo('drawingsCost')">i</button></div>
-                <input id="monthlyDrawings" type="number" step="5000" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>Personal / Family Assets (₹)</span><button class="info-btn" onclick="openInfo('ringFence')">i</button></div>
-                <input id="personalAssets" type="number" step="100000" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>Personal Liabilities / Home Loan (₹)</span><button class="info-btn" onclick="openInfo('ringFence')">i</button></div>
-                <input id="personalDebt" type="number" step="100000" class="input" onchange="saveAndRender()" />
-              </div>
-            </div>
-          </details>
-
-          <!-- Drawer 2: CFO Balance Sheet & Cash Cycle -->
-          <details open class="drawer">
-            <summary>
-              <span class="font-display" style="font-size:16.5px;font-weight:700;">CFO — Balance Sheet, CC/OD &amp; Cash Cycle</span>
-              <span class="pill pill-gold">CFO</span>
-            </summary>
-            <div class="grid-2" style="margin-top:16px;">
-              <div>
-                <div class="field-label"><span>Business Working Capital (₹)</span><button class="info-btn" onclick="openInfo('trueNetWorth')">i</button></div>
-                <input id="businessCapital" type="number" step="100000" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>Fixed Assets Value (₹)</span><button class="info-btn" onclick="openInfo('trueNetWorth')">i</button></div>
-                <input id="fixedAssets" type="number" step="100000" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>Loans &amp; CC/OD Utilized (₹)</span><button class="info-btn" onclick="openInfo('ccodAlert')">i</button></div>
-                <input id="totalDebt" type="number" step="100000" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>Bank CC/OD Drawing Power (₹)</span><button class="info-btn" onclick="openInfo('ccodAlert')">i</button></div>
-                <input id="drawingPower" type="number" step="100000" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>Avg. Debt Interest Rate (%)</span><button class="info-btn" onclick="openInfo('roce')">i</button></div>
-                <input id="debtInterest" type="number" step="0.5" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>Stuck Leakage (&gt;30d / Dead) (₹)</span><button class="info-btn" onclick="openInfo('leakage')">i</button></div>
-                <input id="leakageAmount" type="number" step="50000" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>Net Margin (%)</span><button class="info-btn" onclick="openInfo('margin')">i</button></div>
-                <input id="netMargin" type="number" step="0.5" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>Reinvestment Rate (%)</span><button class="info-btn" onclick="openInfo('reinvest')">i</button></div>
-                <input id="reinvestRate" type="number" step="5" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>3-Clock: Inv + Rec − Pay Days</span><button class="info-btn" onclick="openInfo('cycle')">i</button></div>
-                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
-                  <input id="invDays" type="number" placeholder="Inv" title="Inventory Days" class="input" onchange="saveAndRender()" />
-                  <input id="recDays" type="number" placeholder="Rec" title="Receivable Days" class="input" onchange="saveAndRender()" />
-                  <input id="payDays" type="number" placeholder="Pay" title="Payable Days" class="input" onchange="saveAndRender()" />
+                <div class="lbl"><span>Inv / Rec / Pay Days</span></div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                  <input id="invDays" type="number" class="inp num" onchange="saveAndRender()" />
+                  <input id="recDays" type="number" class="inp num" onchange="saveAndRender()" />
+                  <input id="payDays" type="number" class="inp num" onchange="saveAndRender()" />
                 </div>
               </div>
-              <div>
-                <div class="field-label"><span>Monthly Fixed Burn + EMI (₹)</span><button class="info-btn" onclick="openInfo('huddle')">i</button></div>
-                <input id="monthlyBurn" type="number" step="25000" class="input" onchange="saveAndRender()" />
-              </div>
+              <div><div class="lbl"><span>Monthly Burn + EMI (₹)</span></div><input id="monthlyBurn" type="number" class="inp num" onchange="saveAndRender()" /></div>
             </div>
-          </details>
+          </div>
 
-          <!-- Drawer 3: 6-Seat Governance -->
-          <details class="drawer seat6-only">
-            <summary>
-              <span class="font-display" style="font-size:16.5px;font-weight:700;">COO · CA · Director · HR Continuity</span>
-              <span class="pill pill-gold">6-SEAT</span>
-            </summary>
-            <div class="grid-2" style="margin-top:16px;">
-              <div>
-                <div class="field-label"><span>CA Statutory &amp; Tax Reserves (₹)</span><button class="info-btn" onclick="openInfo('caVault')">i</button></div>
-                <input id="taxReserve" type="number" step="25000" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>COO OTIF Fulfillment (%)</span><button class="info-btn" onclick="openInfo('otif')">i</button></div>
-                <input id="otifRate" type="number" min="0" max="100" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>Supply Reliability</span><button class="info-btn" onclick="openInfo('supply')">i</button></div>
-                <select id="supplyStatus" class="input" onchange="saveAndRender()">
-                  <option value="Ready to Scale">Ready to Scale</option>
-                  <option value="Occasional Stockouts">Occasional Stockouts</option>
-                  <option value="Capped / Irregular">Capped / Irregular</option>
-                </select>
-              </div>
-              <div>
-                <div class="field-label"><span>Top-5 Dealer Share (%)</span><button class="info-btn" onclick="openInfo('dealerRisk')">i</button></div>
-                <input id="top5DealerShare" type="number" min="0" max="100" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>Payroll % of Gross Profit</span><button class="info-btn" onclick="openInfo('hrRisk')">i</button></div>
-                <input id="payrollRatio" type="number" min="0" max="100" class="input" onchange="saveAndRender()" />
-              </div>
-              <div>
-                <div class="field-label"><span>SPOF Continuity Status</span><button class="info-btn" onclick="openInfo('spof')">i</button></div>
-                <select id="spofStatus" class="input" onchange="saveAndRender()">
-                  <option value="Covered">Covered (#2 Backup Ready)</option>
-                  <option value="Partial">Partial (Tally/Dealer Gap)</option>
-                  <option value="Single-Point">Single-Point-of-Failure</option>
-                </select>
-              </div>
-            </div>
-          </details>
-        </section>
-
-        <!-- TAB 3: WHAT-IF WAR ROOM -->
-        <section id="tab-sim" class="hidden space-y">
-          <div class="card space-y">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-              <div>
-                <h2 class="font-display" style="margin:0;font-size:18px;">What-If Growth &amp; Debt War Room</h2>
-                <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-muted);">Stress-test margin, credit cycle, leakage recovery, and debt prepayments live.</p>
-              </div>
-              <button onclick="resetSim()" class="btn btn-sm">Reset</button>
-            </div>
-
-            <div class="space-y" style="font-size:13px;">
-              <div>
-                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-weight:600;">Net Margin Delta (%)</span><span id="simMarginVal" class="tabular" style="font-weight:700;color:var(--gold);"></span></div>
-                <input id="simMargin" type="range" min="-3" max="6" step="0.5" value="0" oninput="render()" />
-              </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-weight:600;">Cash Cycle Shift (Days)</span><span id="simCycleVal" class="tabular" style="font-weight:700;color:var(--gold);"></span></div>
-                <input id="simCycle" type="range" min="-30" max="20" step="2" value="0" oninput="render()" />
-              </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-weight:600;">Leakage Recovery (%)</span><span id="simLeakVal" class="tabular" style="font-weight:700;color:var(--gold);"></span></div>
-                <input id="simLeak" type="range" min="0" max="100" step="5" value="0" oninput="render()" />
-              </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-weight:600;">Reinvestment Delta (%)</span><span id="simReinvVal" class="tabular" style="font-weight:700;color:var(--gold);"></span></div>
-                <input id="simReinv" type="range" min="-20" max="30" step="5" value="0" oninput="render()" />
-              </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-weight:600;">Extra Debt Prepayment (₹ Lakh)</span><span id="simDebtVal" class="tabular" style="font-weight:700;color:var(--gold);"></span></div>
-                <input id="simDebtPay" type="range" min="0" max="25" step="1" value="0" oninput="render()" />
-              </div>
-            </div>
-
-            <div class="kpi-grid-4">
-              <div class="sub-tile">
-                <div class="micro-label">Current Yr N</div>
-                <div id="simCurrYrN" class="tabular" style="font-size:17px;font-weight:700;margin-top:4px;"></div>
-              </div>
-              <div class="sub-tile" style="border-color:var(--gold-border);">
-                <div class="micro-label" style="color:var(--gold);">Simulated Yr N</div>
-                <div id="simNewYrN" class="tabular" style="font-size:17px;font-weight:700;margin-top:4px;color:var(--gold);"></div>
-              </div>
-              <div class="sub-tile">
-                <div class="micro-label">Net Equity Gain</div>
-                <div id="simDelta" class="tabular" style="font-size:17px;font-weight:700;margin-top:4px;"></div>
-              </div>
-              <div class="sub-tile">
-                <div class="micro-label">Timeline Impact</div>
-                <div id="simMonths" class="tabular" style="font-size:17px;font-weight:700;margin-top:4px;"></div>
-              </div>
+          <!-- Optional 6-Seat Fields -->
+          <div class="panel stack seat6-only">
+            <h2 class="font-serif" style="margin:0;font-size:17px;">COO · CA · HR Continuity</h2>
+            <div class="grid-2">
+              <div><div class="lbl"><span>Tax Reserve (₹)</span></div><input id="taxReserve" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>COO OTIF (%)</span></div><input id="otifRate" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Supply Status</span></div><select id="supplyStatus" class="inp" onchange="saveAndRender()"><option>Ready to Scale</option><option>Occasional Stockouts</option><option>Capped / Irregular</option></select></div>
+              <div><div class="lbl"><span>Top-5 Dealer Share (%)</span></div><input id="top5DealerShare" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Payroll % of GP</span></div><input id="payrollRatio" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>SPOF Backup</span></div><select id="spofStatus" class="inp" onchange="saveAndRender()"><option value="Covered">Covered</option><option value="Partial">Partial</option><option value="Single-Point">Single-Point</option></select></div>
             </div>
           </div>
         </section>
 
-        <!-- TAB 4: BOARD PACK & SYNC -->
-        <section id="tab-log" class="hidden space-y">
-          <!-- Monthly Snapshots & Executive Export -->
-          <div class="card space-y">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-              <div>
-                <h2 class="font-display" style="margin:0;font-size:18px;">Monthly Snapshots &amp; Board Export</h2>
-                <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-muted);">Immutable monthly audit log, WhatsApp brief, and A4 PDF print layout.</p>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button onclick="saveSnapshot()" class="btn btn-gold">+ Save Month</button>
-                <button onclick="copyBoardSummary()" class="btn">Copy</button>
-                <button onclick="shareWhatsApp()" class="btn">WhatsApp</button>
-                <button onclick="printExecutiveReport()" class="btn">Print / PDF</button>
+        <!-- TAB 3: WHAT-IF -->
+        <section id="tab-sim" class="hidden stack">
+          <div class="panel stack">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h2 class="font-serif" style="margin:0;font-size:18px;">What-If Simulator</h2>
+              <button class="btn" onclick="resetSim()">Reset</button>
+            </div>
+            <div class="stack" style="font-size:13px;">
+              <div><div style="display:flex;justify-content:space-between;"><span>Net Margin Delta (%)</span><strong id="simMarginVal" class="num"></strong></div><input id="simMargin" type="range" min="-3" max="6" step="0.5" value="0" style="width:100%;" oninput="render()" /></div>
+              <div><div style="display:flex;justify-content:space-between;"><span>Cash Cycle Shift (Days)</span><strong id="simCycleVal" class="num"></strong></div><input id="simCycle" type="range" min="-30" max="20" step="2" value="0" style="width:100%;" oninput="render()" /></div>
+              <div><div style="display:flex;justify-content:space-between;"><span>Leakage Recovery (%)</span><strong id="simLeakVal" class="num"></strong></div><input id="simLeak" type="range" min="0" max="100" step="5" value="0" style="width:100%;" oninput="render()" /></div>
+              <div><div style="display:flex;justify-content:space-between;"><span>Reinvestment Delta (%)</span><strong id="simReinvVal" class="num"></strong></div><input id="simReinv" type="range" min="-20" max="30" step="5" value="0" style="width:100%;" oninput="render()" /></div>
+              <div><div style="display:flex;justify-content:space-between;"><span>Debt Prepayment (₹ Lakh)</span><strong id="simDebtVal" class="num"></strong></div><input id="simDebtPay" type="range" min="0" max="25" step="1" value="0" style="width:100%;" oninput="render()" /></div>
+            </div>
+            <div class="kpi-row num">
+              <div class="panel" style="padding:12px;background:var(--surface-tint);"><div class="lbl">Current Yr N</div><div id="simCurrYrN" style="font-size:17px;font-weight:800;"></div></div>
+              <div class="panel" style="padding:12px;background:var(--surface-tint);"><div class="lbl">Simulated Yr N</div><div id="simNewYrN" style="font-size:17px;font-weight:800;color:var(--emerald);"></div></div>
+              <div class="panel" style="padding:12px;background:var(--surface-tint);"><div class="lbl">Net Gain</div><div id="simDelta" style="font-size:17px;font-weight:800;"></div></div>
+              <div class="panel" style="padding:12px;background:var(--surface-tint);"><div class="lbl">Timeline</div><div id="simMonths" style="font-size:17px;font-weight:800;"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: BOARD PACK -->
+        <section id="tab-log" class="hidden stack">
+          <div class="panel stack">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+              <h2 class="font-serif" style="margin:0;font-size:18px;">Monthly Snapshots &amp; Share</h2>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button class="btn btn-primary" onclick="saveSnapshot()">+ Save Month</button>
+                <button class="btn" onclick="copyBoardSummary()">Copy</button>
+                <button class="btn" onclick="shareWhatsApp()">WhatsApp</button>
+                <button class="btn" onclick="window.print()">Print / PDF</button>
               </div>
             </div>
-
             <div style="overflow-x:auto;">
-              <table class="tabular" style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
-                <thead>
-                  <tr style="border-bottom:1px solid var(--border-strong);color:var(--text-muted);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;">
-                    <th style="padding:10px 8px;">Date</th>
-                    <th style="padding:10px 8px;">Audit Net Worth</th>
-                    <th style="padding:10px 8px;">Total Debt</th>
-                    <th style="padding:10px 8px;">Verdict</th>
-                  </tr>
-                </thead>
+              <table class="num" style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
+                <thead><tr style="border-bottom:1px solid var(--line-strong);color:var(--ink-muted);"><th style="padding:8px;">Date</th><th style="padding:8px;">Net Worth</th><th style="padding:8px;">Debt</th><th style="padding:8px;">Verdict</th></tr></thead>
                 <tbody id="logTableBody"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- Display Layout Mode Switcher -->
-          <div class="card space-y-sm">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <h3 class="font-display" style="margin:0;font-size:16.5px;">Pro Display Layout Mode</h3>
-              <span id="viewModeStatus" class="pill pill-gold">Auto (Responsive)</span>
-            </div>
-            <p style="margin:0;font-size:12.5px;color:var(--text-muted);">Auto adapts to your screen width (left rail on desktop/tablet, floating dock on phone), or lock Mobile / Android Desktop explicitly.</p>
-            <div class="grid-3">
-              <button id="btnModeAuto" onclick="setViewMode('auto')" class="btn">Auto Responsive</button>
-              <button id="btnModeMobile" onclick="setViewMode('mobile')" class="btn">Mobile View</button>
-              <button id="btnModeDesktop" onclick="setViewMode('desktop')" class="btn">Android Desktop</button>
-            </div>
-          </div>
-
-          <!-- Multi-Device Cloud Sync (Supabase) -->
-          <div class="card space-y-sm">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <h3 class="font-display" style="margin:0;font-size:16.5px;">Multi-Device Sync (Supabase)</h3>
-              <span id="syncStatusLabel" class="pill pill-gold">Local only</span>
-            </div>
-            <p style="margin:0;font-size:12.5px;color:var(--text-muted);">Enter your Supabase Project URL and Anon Key once to sync across phone, tablet, and laptop. Your 4-digit PIN remains strictly device-local.</p>
+          <div class="panel stack">
+            <h3 class="font-serif" style="margin:0;font-size:16px;">Sync, Backup &amp; PIN</h3>
             <div class="grid-2">
-              <input id="sbUrlInput" type="url" placeholder="https://project-id.supabase.co" class="input" />
-              <input id="sbKeyInput" type="password" placeholder="Supabase Anon Public Key" class="input" />
+              <input id="sbUrlInput" type="url" placeholder="Supabase URL" class="inp" />
+              <input id="sbKeyInput" type="password" placeholder="Supabase Anon Key" class="inp" />
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button onclick="saveCloudConfig()" class="btn">Save Cloud Keys</button>
-              <button onclick="manualSyncNow()" class="btn">Sync Now</button>
+              <button class="btn" onclick="saveCloudConfig()">Save Keys</button>
+              <button class="btn" onclick="manualSyncNow()">Sync Now</button>
+              <button class="btn" onclick="exportJson()">Export JSON</button>
+              <label class="btn" style="cursor:pointer;">Import JSON<input type="file" accept=".json" class="hidden" onchange="handleUniversalImport(event)" /></label>
+              <button class="btn" onclick="setupPin()">Set / Clear PIN</button>
             </div>
-            <div id="loggedOutControls" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;">
-              <input id="authEmail" type="email" placeholder="owner@vcontrol.in" class="input" style="flex:1;min-width:210px;" />
-              <button onclick="sendMagicLink()" class="btn btn-gold">Send Login Link</button>
+            <div id="loggedOutControls" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="authEmail" type="email" placeholder="owner@vcontrol.in" class="inp" style="flex:1;min-width:200px;" />
+              <button class="btn btn-primary" onclick="sendMagicLink()">Send Login Link</button>
             </div>
-            <div id="loggedInControls" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;">
-              <span id="authUserEmail" style="font-size:13px;font-weight:600;"></span>
-              <button onclick="signOutCloud()" class="btn">Sign Out</button>
-            </div>
-          </div>
-
-          <!-- Backup, Privacy PIN & Audio -->
-          <div class="card space-y-sm">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <h3 class="font-display" style="margin:0;font-size:16.5px;">Backup, Privacy PIN &amp; Audio</h3>
-              <span class="micro-label">V-CONTROL BOS v6.3</span>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button onclick="exportJson()" class="btn">Export JSON</button>
-              <label class="btn" style="cursor:pointer;">
-                <span>Import JSON</span>
-                <input type="file" accept=".json" class="hidden" onchange="handleUniversalImport(event)" />
-              </label>
-              <button onclick="setupPin()" class="btn">Set / Clear PIN</button>
-              <button id="audioMuteBtn" onclick="toggleAudio()" class="btn">Sound: On</button>
-              <button onclick="playChime('success')" class="btn">Test Chime</button>
+            <div id="loggedInControls" class="hidden" style="display:flex;justify-content:space-between;align-items:center;">
+              <span id="authUserEmail" style="font-weight:600;font-size:13px;"></span>
+              <button class="btn" onclick="signOutCloud()">Sign Out</button>
             </div>
           </div>
         </section>
 
-        <!-- Print Footer -->
-        <div class="print-footer" style="justify-content:space-between;align-items:center;border-top:1px solid #CBD5E1;padding-top:14px;margin-top:24px;font-size:11px;color:#475569;">
-          <span>Generated by V-CONTROL BOS v6.3 — Proprietorship True Mirror</span>
-          <span>Proprietor / Director Sign-Off: ________________________</span>
-        </div>
-
-        <footer id="printHideNotice" style="text-align:center;font-size:11.5px;color:var(--text-muted);padding-top:6px;">
-          V-CONTROL BOS · v6.5 · Pro Luxury Glass (Cream & Emerald) · Guided Tally Flow
-        </footer>
+        <footer style="text-align:center;font-size:11.5px;color:var(--ink-muted);">V-CONTROL BOS · v6.6 · Proprietorship True Mirror</footer>
       </main>
     </div>
   </div>
 
-  <!-- Floating Glassmorphic Mobile Bottom Dock -->
-  <nav class="mobile-dock" aria-label="Mobile Navigation">
-    <button data-tab="cockpit" onclick="switchTab('cockpit')" class="dock-btn active">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-      <span>Cockpit</span>
-    </button>
-    <button data-tab="numbers" onclick="switchTab('numbers')" class="dock-btn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-      <span>Numbers</span>
-    </button>
-    <button data-tab="sim" onclick="switchTab('sim')" class="dock-btn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="20" cy="14" r="2"/></svg>
-      <span>What-If</span>
-    </button>
-    <button data-tab="log" onclick="switchTab('log')" class="dock-btn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-      <span>Board Pack</span>
-    </button>
+  <nav class="bottom-nav">
+    <button data-tab="cockpit" class="nav-btn active" onclick="switchTab('cockpit')">Cockpit</button>
+    <button data-tab="numbers" class="nav-btn" onclick="switchTab('numbers')">Numbers</button>
+    <button data-tab="sim" class="nav-btn" onclick="switchTab('sim')">What-If</button>
+    <button data-tab="log" class="nav-btn" onclick="switchTab('log')">Board Pack</button>
   </nav>
 
   <script>
-    const APP_VERSION = 'v6.5';
-    const STORAGE_KEY = 'vcontrol_bos_v62_state';
-    const CLOUD_CFG_KEY = 'vcontrol_bos_v62_cloud_cfg';
-    const QUEUE_KEY = 'vcontrol_bos_v62_pending_push';
+    const APP_VERSION = 'v6.6';
+    const STORAGE_KEY = 'vcontrol_bos_v66_state';
+    const CLOUD_CFG_KEY = 'vcontrol_bos_v66_cloud';
+    const QUEUE_KEY = 'vcontrol_bos_v66_queue';
 
-    const INFO_MAP = {
-      verdict: { title: 'Board Verdict', meaning: 'Your single monthly command across finance, operations, and governance.', formula: 'POLICY BREACH if insolvent/SPOF/CC-OD negative; DEFEND if ROCE < Debt Cost; OPTIMIZE if Margin < 10% or OTIF < 92%; else ATTACK.', why: 'Stops proprietors from pushing sales when bank cushion or single-person risk is stretched.' },
-      trueNetWorth: { title: 'Audit-Adjusted True Net Worth', meaning: 'Business capital + fixed assets minus loans, statutory reserves, and a 50% conservative haircut on stuck leakage.', formula: '(Business Cap + Fixed Assets) − Debt − Tax Reserve − 0.5 × Leakage', why: 'Prevents mistaking bank CC/OD drawing power or overdue dealer bills for real equity.' },
-      capitalAccount: { title: 'Proprietorship Capital Account', meaning: 'Reconciles opening proprietorship capital, retained profit, and annual owner drawings.', formula: 'Opening Capital + Retained Profit − Annual Drawings = Closing Capital', why: 'In a sole proprietorship, personal withdrawals directly shrink compounding equity.' },
-      drawingsCost: { title: 'Drawings 5Y Opportunity Cost', meaning: 'Estimated 5-year compounded wealth foregone by withdrawing cash for household use.', formula: 'Annual Drawings × [((1 + r)^5 − 1) / r]', why: 'Makes monthly draw discipline visible alongside your 5-year wealth target.' },
-      ringFence: { title: 'Ring-Fenced Personal Vault', meaning: 'Tracks personal/family assets separately from business ROCE while reminding you of unlimited liability.', formula: 'Personal Net = Personal Assets − Personal Liabilities', why: 'Keeps business return math honest while surfacing total household debt exposure.' },
-      ccodAlert: { title: 'CC/OD Cushion Alert', meaning: 'Checks available bank drawing power after debt utilized and 50% of overdue leakage.', formula: 'Cushion = Drawing Power − (Debt + 0.5 × Leakage)', why: 'Prevents sudden bank drawing-power cuts and EMI stress.' },
-      spof: { title: 'SPOF Continuity', meaning: 'Checks if banking, UPI, Tally access, and top dealers can run if the founder is away.', formula: 'Covered | Partial | Single-Point-of-Failure', why: 'Proprietorships stall fast during health or travel gaps without a trained backup.' },
-      importer: { title: 'Universal File Importer', meaning: 'Reads TallyPrime Excel (.xlsx/.xls), CSV (.csv), or BOS JSON (.json) files directly in your browser.', formula: 'Matches Capital, Stock, Debtors, CC/OD, Fixed Assets, and Taxes automatically.', why: 'Saves monthly typing time and keeps your financial files 100% private on your device.' },
-      trajectory: { title: 'Compounding Trajectory', meaning: 'Compares your required target path against your tax-adjusted current pace and simulated pace.', formula: 'Target(t) = Start × (Target/Start)^(t/N)', why: 'Shows early whether margin or cash cycle is falling behind schedule.' },
-      scorecard: { title: '2-Seat / 6-Seat Scorecard', meaning: 'Traffic-light health check across your active leadership seats.', formula: 'Solid vs. Cracked', why: 'Pinpoints which pillar is blocking compounding this month.' },
-      huddle: { title: 'Morning Huddle Run-Rates', meaning: 'Converts fixed monthly burn and EMIs into daily billing and collection targets.', formula: 'Daily Target = (Monthly Burn × 12) / 300 working days', why: 'Turns abstract 5-year targets into concrete morning execution for your team.' },
-      roce: { title: 'ROCE vs. Debt Cost', meaning: 'Compares annual return on active working capital against your bank borrowing rate.', formula: 'ROCE = Net Margin × (365 / Cycle) × (Active WC / Cap)', why: 'If bank interest exceeds ROCE, pay down OD before expanding credit.' },
-      targetCap: { title: 'Target Capital', meaning: 'Your multi-year net worth goal.', formula: 'Default ₹2.00 Cr', why: 'Anchors your required annual compounding rate (CAGR).' },
-      horizon: { title: 'Horizon (Years)', meaning: 'Years allowed to reach your target capital.', formula: 'Default 5 years', why: 'Sets the required speed of capital rotation.' },
-      taxRate: { title: 'Effective Tax Rate', meaning: 'Income/advance tax percentage deducted from compounding profit.', formula: 'After-Tax Retention = Reinvest % × (1 − Tax %)', why: 'Prevents overstating 5-year equity by ignoring advance tax.' },
-      leakage: { title: 'Working Capital Leakage', meaning: 'Cash stuck in >30-day overdue receivables, dead stock, or stuck vendor advances.', formula: 'Active WC = Business Working Capital − Leakage', why: 'Uncollected credit starves fast-moving inventory.' },
-      margin: { title: 'Net Margin (%)', meaning: 'Net profit per rupee of sales after COGS, freight, schemes, and overheads.', formula: 'Net Profit / Billing', why: 'Primary profit multiplier in your ROCE.' },
-      reinvest: { title: 'Reinvestment Rate (%)', meaning: 'Share of net profit kept inside the business after personal drawings.', formula: 'Retained Profit / Net Profit', why: 'Drives internal compounding without fresh debt.' },
-      cycle: { title: '3-Clock Cash Cycle', meaning: 'Total days cash is tied up from paying suppliers to collecting from dealers.', formula: 'Inventory Days + Receivable Days − Payable Days', why: 'Shorter cycles multiply annual stock rotations.' },
-      caVault: { title: 'CA Statutory Reserve', meaning: 'GST, TDS, PF, and advance-tax dues set aside.', formula: 'Deducted from free equity', why: 'Stops statutory bills from wiping out working capital.' },
-      otif: { title: 'COO OTIF (%)', meaning: 'On-Time In-Full order fulfillment rate.', formula: 'Benchmark ≥ 92%', why: 'Protects dealer loyalty and repeat orders.' },
-      supply: { title: 'Supply Reliability', meaning: 'Manufacturer/vendor stock availability.', formula: 'Ready | Occasional | Capped', why: 'Warns before scaling sales into a supply bottleneck.' },
-      dealerRisk: { title: 'Top-5 Dealer Share', meaning: 'Percentage of billing concentrated in your top 5 dealers.', formula: 'Benchmark ≤ 50%', why: 'Protects against sudden default or churn shocks.' },
-      hrRisk: { title: 'Payroll % of Gross Profit', meaning: 'Total salaries relative to gross profit.', formula: 'Benchmark ≤ 35%', why: 'Prevents fixed salary bloat from eroding margin.' }
+    const INFO = {
+      verdict: { title: 'Board Verdict', meaning: 'Monthly command based on solvency, CC/OD buffer, and continuity.', formula: 'POLICY BREACH if insolvent/OD negative; DEFEND if ROCE < Debt Cost; else ATTACK.', why: 'Prevents scaling into a cash or bank-limit trap.' },
+      trajectory: { title: 'Compounding Trajectory', meaning: 'Compares your required target path against your current compounding speed.', formula: 'Target(t) = Start × (Target/Start)^(t/N)', why: 'Shows early whether you will hit your goal on time.' },
+      capitalAccount: { title: 'Capital Account', meaning: 'Opening capital plus retained profit minus personal drawings.', formula: 'Opening + Retained − Drawings', why: 'Shows how household draws affect ownership.' },
+      drawingsCost: { title: 'Drawings 5Y Cost', meaning: 'Compounded value foregone by taking monthly personal draws.', formula: 'Annual Draws × [((1+r)^5 − 1) / r]', why: 'Makes personal draw discipline visible.' },
+      targetCap: { title: 'Target Capital', meaning: 'Your multi-year business net worth target.', formula: 'Default ₹2.00 Cr', why: 'Anchors required CAGR.' },
+      horizon: { title: 'Horizon (Years)', meaning: 'Years to reach your target.', formula: 'Default 5 years', why: 'Sets pace pressure.' },
+      taxRate: { title: 'Effective Tax Rate', meaning: 'Income/advance tax drag on retained earnings.', formula: 'Retention × (1 − Tax%)', why: 'Avoids inflated 5-year projections.' },
+      trueNetWorth: { title: 'Real Net Worth', meaning: 'Business working capital + fixed assets minus debt, tax reserve, and 50% leakage.', formula: '(WC + Fixed) − Debt − Tax − 0.5×Leakage', why: 'Separates real equity from bank OD.' },
+      ccodAlert: { title: 'CC/OD Cushion', meaning: 'Remaining bank drawing power after debt and leakage.', formula: 'DP − (Debt + 0.5×Leakage)', why: 'Warns before bank DP cuts.' },
+      leakage: { title: 'Stuck Leakage', meaning: 'Overdue receivables (>30d), dead stock, or stuck advances.', formula: 'Active WC = WC − Leakage', why: 'Freeing stuck cash is the fastest funding.' },
+      margin: { title: 'Net Margin (%)', meaning: 'Net profit per rupee of billing.', formula: 'Net Profit / Sales', why: 'Primary compounding multiplier.' }
     };
 
-    const DEFAULT_STATE = {
-      dark: false,
-      viewMode: 'auto',
-      seatMode: '2',
-      showBoardroomDetails: false,
-      tallyChecklist: [false, false, false, false, false],
-      soundMuted: false,
-      pin: '',
-      ringFenceToggle: true,
-      targetCapital: 20000000,
-      horizonYears: 5,
-      taxRate: 25,
-      openingCapital: 2500000,
-      monthlyDrawings: 60000,
-      personalAssets: 4500000,
-      personalDebt: 1200000,
-      businessCapital: 3500000,
-      fixedAssets: 800000,
-      totalDebt: 1400000,
-      drawingPower: 1800000,
-      debtInterest: 10.5,
-      leakageAmount: 550000,
-      netMargin: 11,
-      reinvestRate: 75,
-      invDays: 28,
-      recDays: 42,
-      payDays: 18,
-      monthlyBurn: 220000,
-      taxReserve: 180000,
-      otifRate: 93,
-      supplyStatus: 'Ready to Scale',
-      top5DealerShare: 44,
-      payrollRatio: 28,
-      spofStatus: 'Partial',
-      clientUpdatedAt: '',
-      logs: []
+    const DEFAULTS = {
+      dark: false, shellMode: 'auto', seatMode: '2', showDetails: false,
+      tallyChecklist: [false,false,false,false,false],
+      pin: '', ringFenceToggle: true,
+      targetCapital: 20000000, horizonYears: 5, taxRate: 25,
+      openingCapital: 2500000, monthlyDrawings: 60000, personalAssets: 4500000, personalDebt: 1200000,
+      businessCapital: 3500000, fixedAssets: 800000, totalDebt: 1400000, drawingPower: 1800000,
+      debtInterest: 10.5, leakageAmount: 550000, netMargin: 11, reinvestRate: 75,
+      invDays: 28, recDays: 42, payDays: 18, monthlyBurn: 220000,
+      taxReserve: 180000, otifRate: 93, supplyStatus: 'Ready to Scale',
+      top5DealerShare: 44, payrollRatio: 28, spofStatus: 'Partial',
+      clientUpdatedAt: '', logs: []
     };
 
     let state = loadState();
-    let chartInstance = null;
-    let pendingImportPatch = null;
-    let sbClient = null;
+    let chart = null;
+    let pendingImport = null;
+    let sb = null;
     let pushTimer = null;
 
-    function toggleTallyCheck(idx) {
-      if (!Array.isArray(state.tallyChecklist)) state.tallyChecklist = [false, false, false, false, false];
-      state.tallyChecklist[idx] = !state.tallyChecklist[idx];
-      persistState(false);
-      syncTallyChecklistUI();
-      playChime('tap');
-    }
-
-    function syncTallyChecklistUI() {
-      const arr = Array.isArray(state.tallyChecklist) ? state.tallyChecklist : [false, false, false, false, false];
-      let done = 0;
-      for (let i = 0; i < 5; i++) {
-        const cb = document.querySelector(`[data-tally-chk="${i}"]`);
-        if (cb) cb.checked = !!arr[i];
-        if (arr[i]) done++;
-      }
-      const badge = document.getElementById('tallyChecklistProgress');
-      if (badge) badge.textContent = `${done} / 5 Ready`;
-    }
-
-    function toggleBoardroomDetails() {
-      state.showBoardroomDetails = !state.showBoardroomDetails;
-      persistState(false);
-      syncBoardroomDetailsUI();
-    syncTallyChecklistUI();
-    }
-
-    function syncBoardroomDetailsUI() {
-      const open = !!state.showBoardroomDetails;
-      const panel = document.getElementById('boardroomDetailsPanel');
-      const btn = document.getElementById('boardroomDetailsBtn');
-      if (panel) panel.classList.toggle('hidden', !open);
-      if (btn) btn.textContent = open ? 'Hide full boardroom details' : 'Show full boardroom details';
-    }
-
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw) } : { ...DEFAULT_STATE };
-      } catch {
-        return { ...DEFAULT_STATE };
-      }
+      try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
+      catch { return { ...DEFAULTS }; }
     }
-
-    function persistState(triggerCloud = true) {
+    function persist(cloud = true) {
       state.clientUpdatedAt = new Date().toISOString();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (triggerCloud) scheduleCloudPush();
+      if (cloud) scheduleCloudPush();
     }
-
-    function showToast(msg) {
+    function toast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2600);
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2400);
     }
-
-    // Theme System (Executive Porcelain vs. Obsidian Pro)
-    function applyTheme() {
-      const isDark = !!state.dark;
-      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-      document.getElementById('themeIconSun').classList.toggle('hidden', isDark);
-      document.getElementById('themeIconMoon').classList.toggle('hidden', !isDark);
-    }
-
-    function toggleTheme() {
-      state.dark = !state.dark;
-      persistState(false);
-      applyTheme();
-      playChime('tap');
-      render();
-    }
-
-    // Dual View Mode: Auto / Mobile / Android Desktop
-    function setViewMode(mode) {
-      state.viewMode = ['auto', 'mobile', 'desktop'].includes(mode) ? mode : 'auto';
-      persistState(false);
-      applyViewMode();
-      render();
-      playChime('tap');
-      const label = state.viewMode === 'desktop' ? 'Android Desktop' : (state.viewMode === 'mobile' ? 'Mobile View' : 'Auto Responsive');
-      showToast(`Layout: ${label}`);
-    }
-
-    function toggleViewMode() {
-      const order = ['auto', 'mobile', 'desktop'];
-      const next = order[(order.indexOf(state.viewMode || 'auto') + 1) % order.length];
-      setViewMode(next);
-    }
-
-    function applyViewMode() {
-      const mode = ['auto', 'mobile', 'desktop'].includes(state.viewMode) ? state.viewMode : 'auto';
-      document.documentElement.setAttribute('data-view-mode', mode);
-      const labelMap = { auto: 'Auto', mobile: 'Mobile', desktop: 'Desktop' };
-      const fullMap = { auto: 'Auto (Responsive)', mobile: 'Mobile View', desktop: 'Android Desktop' };
-      const vt = document.getElementById('viewModeText');
-      if (vt) vt.textContent = labelMap[mode];
-      const vs = document.getElementById('viewModeStatus');
-      if (vs) vs.textContent = fullMap[mode];
-
-      ['auto', 'mobile', 'desktop'].forEach(m => {
-        const b = document.getElementById('btnMode' + m.charAt(0).toUpperCase() + m.slice(1));
-        if (b) {
-          b.className = m === mode ? 'btn btn-gold' : 'btn';
-        }
-      });
-      updateSeatUI();
-    }
-
-    function playChime(type = 'tap') {
-      if (state.soundMuted) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        const now = ctx.currentTime;
-        if (type === 'success') {
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.12);
-          gain.gain.setValueAtTime(0.05, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.25);
-        } else {
-          osc.frequency.setValueAtTime(440, now);
-          gain.gain.setValueAtTime(0.03, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(now); osc.stop(now + 0.09);
-        }
-      } catch {}
-    }
-
-    function toggleAudio() {
-      state.soundMuted = !state.soundMuted;
-      persistState(false);
-      updateAudioBtn();
-      if (!state.soundMuted) playChime('success');
-    }
-
-    function updateAudioBtn() {
-      const btn = document.getElementById('audioMuteBtn');
-      if (btn) btn.textContent = state.soundMuted ? 'Sound: Muted' : 'Sound: On';
-    }
-
-    function fmtINR(val) {
-      const n = Number.isFinite(val) ? val : 0;
+    function fmtINR(v) {
+      const n = Number.isFinite(v) ? v : 0;
       const sign = n < 0 ? '-' : '';
-      const abs = Math.abs(n);
-      if (abs >= 10000000) return `${sign}₹${(abs / 10000000).toFixed(2)} Cr`;
-      if (abs >= 100000) return `${sign}₹${(abs / 100000).toFixed(2)} L`;
-      return `${sign}₹${Math.round(abs).toLocaleString('en-IN')}`;
+      const a = Math.abs(n);
+      if (a >= 1e7) return `${sign}₹${(a/1e7).toFixed(2)} Cr`;
+      if (a >= 1e5) return `${sign}₹${(a/1e5).toFixed(2)} L`;
+      return `${sign}₹${Math.round(a).toLocaleString('en-IN')}`;
     }
 
-    function stepInput(id, delta) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const cur = parseFloat(el.value) || 0;
-      const minAttr = el.getAttribute('min');
-      const maxAttr = el.getAttribute('max');
-      let next = cur + delta;
-      if (minAttr !== null) next = Math.max(parseFloat(minAttr), next);
-      if (maxAttr !== null) next = Math.min(parseFloat(maxAttr), next);
-      el.value = next;
-      playChime('tap');
-      saveAndRender();
+    function applyShell() {
+      document.documentElement.setAttribute('data-theme', state.dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-shell', state.shellMode || 'auto');
+      document.getElementById('shellModeBtn').textContent = (state.shellMode || 'auto').charAt(0).toUpperCase() + (state.shellMode || 'auto').slice(1);
+      const isSix = state.seatMode === '6';
+      document.getElementById('seatModeBtn').textContent = isSix ? '6-Seat' : '2-Seat';
+      document.querySelectorAll('.seat6-only').forEach(e => e.classList.toggle('hidden', !isSix));
+      document.getElementById('detailsPanel').classList.toggle('hidden', !state.showDetails);
+      document.getElementById('detailsToggleBtn').textContent = state.showDetails ? 'Hide details' : 'Show boardroom details';
+      const chk = state.tallyChecklist || [false,false,false,false,false];
+      let done = 0;
+      chk.forEach((v, i) => {
+        const el = document.querySelector(`[data-tally-chk="${i}"]`);
+        if (el) el.checked = !!v;
+        if (v) done++;
+      });
+      document.getElementById('tallyChecklistProgress').textContent = `${done} / 5`;
     }
 
-    function syncInputsFromState() {
-      const ids = [
-        'targetCapital','horizonYears','taxRate','openingCapital','monthlyDrawings',
-        'personalAssets','personalDebt','businessCapital','fixedAssets','totalDebt',
-        'drawingPower','debtInterest','leakageAmount','netMargin','reinvestRate',
-        'invDays','recDays','payDays','monthlyBurn','taxReserve','otifRate',
-        'supplyStatus','top5DealerShare','payrollRatio','spofStatus'
-      ];
-      ids.forEach(id => {
+    function toggleTheme() { state.dark = !state.dark; persist(false); applyShell(); render(); }
+    function toggleShellMode() {
+      const order = ['auto','mobile','desktop'];
+      state.shellMode = order[(order.indexOf(state.shellMode||'auto')+1)%3];
+      persist(false); applyShell(); render(); toast(`View: ${state.shellMode}`);
+    }
+    function toggleSeatMode() { state.seatMode = state.seatMode === '6' ? '2' : '6'; persist(); applyShell(); render(); }
+    function toggleDetails() { state.showDetails = !state.showDetails; persist(false); applyShell(); }
+    function toggleTallyCheck(i) { state.tallyChecklist[i] = !state.tallyChecklist[i]; persist(false); applyShell(); }
+
+    function syncInputs() {
+      ['targetCapital','horizonYears','taxRate','openingCapital','monthlyDrawings','personalAssets','personalDebt',
+       'businessCapital','fixedAssets','totalDebt','drawingPower','debtInterest','leakageAmount','netMargin',
+       'reinvestRate','invDays','recDays','payDays','monthlyBurn','taxReserve','otifRate','supplyStatus',
+       'top5DealerShare','payrollRatio','spofStatus'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = state[id];
       });
       document.getElementById('ringFenceToggle').checked = !!state.ringFenceToggle;
-      applyTheme();
-      applyViewMode();
-      updateAudioBtn();
     }
 
-    function readInputsToState() {
-      const numIds = [
-        'targetCapital','horizonYears','taxRate','openingCapital','monthlyDrawings',
-        'personalAssets','personalDebt','businessCapital','fixedAssets','totalDebt',
-        'drawingPower','debtInterest','leakageAmount','netMargin','reinvestRate',
-        'invDays','recDays','payDays','monthlyBurn','taxReserve','otifRate',
-        'top5DealerShare','payrollRatio'
-      ];
-      numIds.forEach(id => {
+    function readInputs() {
+      ['targetCapital','horizonYears','taxRate','openingCapital','monthlyDrawings','personalAssets','personalDebt',
+       'businessCapital','fixedAssets','totalDebt','drawingPower','debtInterest','leakageAmount','netMargin',
+       'reinvestRate','invDays','recDays','payDays','monthlyBurn','taxReserve','otifRate',
+       'top5DealerShare','payrollRatio'].forEach(id => {
         const v = parseFloat(document.getElementById(id).value);
         state[id] = Number.isFinite(v) ? v : 0;
       });
@@ -1529,847 +718,242 @@
       state.ringFenceToggle = document.getElementById('ringFenceToggle').checked;
     }
 
-    function toggleSeatMode() {
-      state.seatMode = state.seatMode === '6' ? '2' : '6';
-      playChime('tap');
-      persistState();
-      updateSeatUI();
-      render();
+    function saveAndRender() { readInputs(); persist(); render(); }
+
+    function stepInput(id, d) {
+      const el = document.getElementById(id);
+      el.value = (parseFloat(el.value) || 0) + d;
+      saveAndRender();
     }
 
-    function updateSeatUI() {
-      const isSix = state.seatMode !== '2';
-      const vLabel = state.viewMode === 'desktop' ? 'Desktop' : (state.viewMode === 'mobile' ? 'Mobile' : 'Auto');
-      document.getElementById('seatModeBtn').textContent = isSix ? '6-Seat' : '2-Seat';
-      document.getElementById('headerSubtitle').textContent = isSix
-        ? `Proprietorship · 6-Seat · ${vLabel}`
-        : `Proprietorship · 2-Seat · ${vLabel}`;
-      document.getElementById('scorecardHeading').textContent = isSix
-        ? '6-Seat Governance Scorecard'
-        : '2-Seat Daily Scorecard';
-      document.getElementById('seatBadge').textContent = isSix ? 'FULL BOARD' : 'DAILY MODE';
-      document.querySelectorAll('.seat6-only').forEach(el => {
-        el.classList.toggle('hidden', !isSix);
-      });
-    }
-
-    function computeMetrics(override = {}) {
-      const s = { ...state, ...override };
+    function compute(ov = {}) {
+      const s = { ...state, ...ov };
       const cap = Math.max(0, s.businessCapital || 0);
       const fixed = Math.max(0, s.fixedAssets || 0);
       const debt = Math.max(0, s.totalDebt || 0);
-      const taxRes = Math.max(0, s.taxReserve || 0);
-      const leakage = Math.max(0, Math.min(s.leakageAmount || 0, cap + fixed));
+      const tax = Math.max(0, s.taxReserve || 0);
+      const leak = Math.max(0, Math.min(s.leakageAmount || 0, cap + fixed));
+      const activeWC = Math.max(0, cap - leak);
+      const auditNW = (cap + fixed) - debt - tax - 0.5 * leak;
+      const insolvent = auditNW <= 0;
+      const cycle = Math.max(7, (s.invDays||0) + (s.recDays||0) - (s.payDays||0));
+      const rot = 365 / cycle;
+      const roce = (s.netMargin / 100) * rot * (activeWC / Math.max(1, cap));
+      const ret = Math.max(0, Math.min(1, (s.reinvestRate||0)/100)) * (1 - Math.min(0.5, Math.max(0, (s.taxRate||0)/100)));
+      const rate = s.reinvestRate <= 0 ? 0 : Math.max(-0.35, Math.min(1.5, roce * ret));
+      const projYrN = insolvent ? auditNW - s.monthlyDrawings * 12 * s.horizonYears : auditNW * Math.pow(1 + rate, s.horizonYears);
+      const reqCagr = insolvent ? null : Math.pow(Math.max(1, s.targetCapital) / auditNW, 1 / s.horizonYears) - 1;
+      const ccCushion = (s.drawingPower||0) - (debt + 0.5 * leak);
+      const annualDraws = (s.monthlyDrawings||0) * 12;
+      const closingCap = (s.openingCapital||0) + Math.max(0, auditNW * (s.netMargin/100) * ((s.reinvestRate||0)/100)) - annualDraws;
+      const rDraw = s.netMargin > 0 ? Math.max(0.06, Math.min(0.35, rate)) : 0.06;
+      const drawings5YCost = annualDraws * ((Math.pow(1+rDraw, 5)-1)/rDraw);
 
-      const activeWC = Math.max(0, cap - leakage);
-      const auditNW = (cap + fixed) - debt - taxRes - (0.5 * leakage);
-      const isInsolvent = auditNW <= 0;
-
-      const rawCycle = (s.invDays || 0) + (s.recDays || 0) - (s.payDays || 0);
-      const cycleDays = Math.max(7, rawCycle);
-      const rotations = 365 / cycleDays;
-
-      const denomCap = Math.max(1, cap);
-      const roce = (s.netMargin / 100) * rotations * (activeWC / denomCap);
-      const taxFactor = 1 - Math.min(0.5, Math.max(0, (s.taxRate || 0) / 100));
-      const retention = Math.max(0, Math.min(1, (s.reinvestRate || 0) / 100)) * taxFactor;
-
-      const compRate = s.reinvestRate <= 0
-        ? 0
-        : Math.max(-0.35, Math.min(1.5, roce * retention));
-
-      const horizon = Math.max(1, s.horizonYears || 5);
-      const target = Math.max(1, s.targetCapital || 1);
-      const reqCagr = isInsolvent ? null : Math.pow(target / auditNW, 1 / horizon) - 1;
-
-      const annualDrawings = Math.max(0, s.monthlyDrawings || 0) * 12;
-      const projYrN = isInsolvent
-        ? auditNW - (annualDrawings * horizon)
-        : auditNW * Math.pow(1 + compRate, horizon);
-
-      const retainedEst = Math.max(0, auditNW * (s.netMargin / 100) * ((s.reinvestRate || 0) / 100));
-      const closingCap = (s.openingCapital || 0) + retainedEst - annualDrawings;
-
-      const rDraw = s.netMargin > 0 ? Math.max(0.06, Math.min(0.35, compRate)) : 0.06;
-      const drawings5YCost = annualDrawings * ((Math.pow(1 + rDraw, 5) - 1) / rDraw);
-
-      const ccCushion = (s.drawingPower || 0) - (debt + 0.5 * leakage);
-      const personalNet = (s.personalAssets || 0) - (s.personalDebt || 0);
-      const totalExposureDebt = debt + (s.ringFenceToggle ? 0 : Math.max(0, s.personalDebt || 0));
-
-      let verdict = 'ATTACK (SCALE)';
-      let verdictReason = 'ROCE beats debt cost, OTIF is healthy, and continuity guards are clear.';
-      if (isInsolvent) {
+      let verdict = 'ATTACK';
+      let reason = 'Margin, cash flow, and bank buffer support steady compounding.';
+      if (insolvent || ccCushion < 0 || (s.seatMode === '6' && s.spofStatus === 'Single-Point')) {
         verdict = 'POLICY BREACH';
-        verdictReason = 'Audit-adjusted net worth is zero or negative—halt drawings and restructure debt immediately.';
-      } else if ((s.seatMode !== '2' && s.spofStatus === 'Single-Point') || ccCushion < 0) {
-        verdict = 'POLICY BREACH';
-        verdictReason = ccCushion < 0
-          ? 'CC/OD drawing power cushion is negative—stabilize DP before scaling.'
-          : 'Single-Point-of-Failure detected in banking, Tally, or dealer continuity.';
-      } else if (roce * 100 < s.debtInterest || (denomCap > 0 && leakage / denomCap >= 0.25)) {
-        verdict = 'DEFEND (CASH & DEBT)';
-        verdictReason = 'Borrowing cost or overdue leakage is dragging equity—prioritize collections & OD paydown.';
-      } else if (s.netMargin < 10 || (s.seatMode !== '2' && s.otifRate < 92)) {
-        verdict = 'OPTIMIZE (MARGIN/OTIF)';
-        verdictReason = 'Solvency is intact, but margin or fulfillment needs tuning before aggressive expansion.';
+        reason = ccCushion < 0 ? 'Bank CC/OD cushion is negative—stabilize DP first.' : 'Critical risk detected—pause drawings and fix continuity.';
+      } else if (roce * 100 < s.debtInterest || leak / Math.max(1, cap) >= 0.25) {
+        verdict = 'DEFEND';
+        reason = 'Collections and debt paydown beat aggressive expansion right now.';
+      } else if (s.netMargin < 10) {
+        verdict = 'OPTIMIZE';
+        reason = 'Tighten margin and dealer terms before scaling.';
       }
-
-      return {
-        cap, leakage, activeWC, auditNW, isInsolvent, rawCycle, cycleDays,
-        rotations, roce, compRate, reqCagr, projYrN, closingCap, drawings5YCost,
-        ccCushion, personalNet, totalExposureDebt, verdict, verdictReason
-      };
-    }
-
-    function yearsToTarget(startNW, rate, target) {
-      if (startNW <= 0 || rate <= 0.0001 || target <= startNW) return null;
-      return Math.log(target / startNW) / Math.log(1 + rate);
+      return { cap, fixed, debt, leak, activeWC, auditNW, insolvent, cycle, rot, roce, rate, projYrN, reqCagr, ccCushion, closingCap, drawings5YCost, verdict, reason };
     }
 
     function render() {
-      const m = computeMetrics();
+      const m = compute();
       const s = state;
-      const isSix = s.seatMode !== '2';
+      const gap = s.targetCapital - m.projYrN;
 
-      // Verdict Banner
-      const banner = document.getElementById('verdictBanner');
-      const badge = document.getElementById('verdictBadge');
-      const isBreach = m.verdict.startsWith('POLICY');
-      const isDefend = m.verdict.startsWith('DEFEND');
-      banner.style.borderColor = isBreach ? 'var(--crimson)' : (isDefend ? 'var(--amber)' : 'var(--emerald)');
-      badge.className = `pill ${isBreach ? 'pill-crimson' : (isDefend ? 'pill-amber' : 'pill-emerald')}`;
-      badge.textContent = m.verdict;
-      document.getElementById('verdictReason').textContent = m.verdictReason;
-      document.getElementById('reqCagrText').textContent = m.reqCagr === null ? 'INSOLVENT' : `${(m.reqCagr * 100).toFixed(1)}%`;
+      document.getElementById('truthHeadline').textContent = m.insolvent
+        ? `Real net worth is ${fmtINR(m.auditNW)} today — pause drawings first.`
+        : (gap <= 0
+            ? `Real net worth is ${fmtINR(m.auditNW)} today; on track for ${fmtINR(s.targetCapital)}.`
+            : `Real net worth is ${fmtINR(m.auditNW)} today; on pace for ${fmtINR(m.projYrN)} in ${s.horizonYears} yrs (${fmtINR(gap)} short).`);
 
-      // Alerts
-      const alerts = [];
-      if (m.ccCushion < 200000) {
-        alerts.push(`<div class="card" style="padding:12px 16px;border-color:var(--crimson);background:var(--crimson-soft);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;"><span>CC/OD Cushion Alert: DP buffer is ${fmtINR(m.ccCushion)} after debt &amp; 50% leakage.</span><button class="info-btn" onclick="openInfo('ccodAlert')">i</button></div>`);
-      }
-      if (s.recDays > 180) {
-        alerts.push(`<div class="card" style="padding:12px 16px;border-color:var(--crimson);background:var(--crimson-soft);font-size:13px;font-weight:600;">Severe Credit Lock: Receivable days (${s.recDays}d) exceed 180 days—freeze credit to overdue accounts.</div>`);
-      }
-      if (s.netMargin < 0) {
-        alerts.push(`<div class="card" style="padding:12px 16px;border-color:var(--crimson);background:var(--crimson-soft);font-size:13px;font-weight:600;">Negative Margin (${s.netMargin}%): Personal drawings are compounding a cash deficit.</div>`);
-      }
-      if (isSix && s.spofStatus !== 'Covered') {
-        alerts.push(`<div class="card" style="padding:12px 16px;border-color:var(--amber);background:var(--amber-soft);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;"><span>SPOF Continuity: ${s.spofStatus} — verify bank/UPI/Tally backup &amp; dealer handover.</span><button class="info-btn" onclick="openInfo('spof')">i</button></div>`);
-      }
-      if (isSix && s.supplyStatus === 'Capped / Irregular') {
-        alerts.push(`<div class="card" style="padding:12px 16px;border-color:var(--amber);background:var(--amber-soft);font-size:13px;font-weight:600;">Supply Warning: Capped / Irregular supply — fix vendor capacity before scaling sales.</div>`);
-      }
-      document.getElementById('alertsBox').innerHTML = alerts.join('');
-
-      // Layman 5-Second Truth Headline & Gap
-      const gapAmt = s.targetCapital - m.projYrN;
-      document.getElementById('kpiGapVal').textContent = gapAmt <= 0 ? 'Goal Met' : fmtINR(gapAmt);
-      document.getElementById('truthHeadline').textContent = m.isInsolvent
-        ? `Real equity is ${fmtINR(m.auditNW)} today — pause drawings and stabilize debt first.`
-        : (gapAmt <= 0
-            ? `Real equity is ${fmtINR(m.auditNW)} today; on track to beat ${fmtINR(s.targetCapital)} in ${s.horizonYears} yrs.`
-            : `Real equity is ${fmtINR(m.auditNW)} today; at current speed you hit ${fmtINR(m.projYrN)} in ${s.horizonYears} yrs (${fmtINR(gapAmt)} short).`);
-
-      // Hero KPIs
-      document.getElementById('kpiActiveWC').textContent = fmtINR(m.activeWC);
-      document.getElementById('kpiDebt').textContent = fmtINR(s.totalDebt);
+      const vb = document.getElementById('verdictBadge');
+      vb.textContent = m.verdict;
+      vb.className = `pill ${m.verdict==='POLICY BREACH'?'pill-bad':(m.verdict==='DEFEND'||m.verdict==='OPTIMIZE'?'pill-warn':'pill-ok')}`;
+      document.getElementById('verdictReason').textContent = m.reason;
       document.getElementById('kpiAuditNW').textContent = fmtINR(m.auditNW);
-      document.getElementById('kpiProjLabel').textContent = `Proj. Yr ${s.horizonYears} Equity`;
+      document.getElementById('kpiProjLabel').textContent = `Projected Yr ${s.horizonYears}`;
       document.getElementById('kpiProjNW').textContent = fmtINR(m.projYrN);
-      const onTrack = !m.isInsolvent && m.projYrN >= s.targetCapital;
-      const paceBadge = document.getElementById('paceBadge');
-      paceBadge.textContent = m.isInsolvent ? 'INSOLVENT' : (onTrack ? 'ON TRACK' : 'BEHIND TARGET');
-      paceBadge.className = `pill ${m.isInsolvent ? 'pill-crimson' : (onTrack ? 'pill-emerald' : 'pill-amber')}`;
+      document.getElementById('kpiGapVal').textContent = gap <= 0 ? 'Met' : fmtINR(gap);
+      document.getElementById('reqCagrText').textContent = m.reqCagr === null ? 'INSOLVENT' : `${(m.reqCagr*100).toFixed(1)}% CAGR`;
 
-      // Capital Account & Drawings
-      document.getElementById('capClosing').textContent = fmtINR(m.closingCap);
-      document.getElementById('capFormulaLine').textContent = `Open ${fmtINR(s.openingCapital)} − Draws ${fmtINR(s.monthlyDrawings * 12)}/yr`;
-      document.getElementById('drawingsCostVal').textContent = fmtINR(m.drawings5YCost);
-      document.getElementById('drawingsNote').textContent = `At ${fmtINR(s.monthlyDrawings)}/mo personal draw`;
+      const onTrack = !m.insolvent && gap <= 0;
+      const pb = document.getElementById('paceBadge');
+      pb.textContent = onTrack ? 'On Track' : 'Behind Target';
+      pb.className = `pill ${onTrack ? 'pill-ok' : 'pill-warn'}`;
 
-      // Personal Vault
-      const pvCard = document.getElementById('personalVaultCard');
-      pvCard.classList.toggle('hidden', !s.ringFenceToggle);
-      document.getElementById('personalNetSummary').textContent = `Net ${fmtINR(m.personalNet)}`;
-      document.getElementById('personalExposureNote').textContent = `Ring-fenced from ROCE. Proprietorship unlimited-liability note: combined debt exposure is ${fmtINR(m.totalExposureDebt)}.`;
-
-      // Huddle & Leverage
-      const annualBurn = s.monthlyBurn * 12;
-      document.getElementById('huddleBreakEven').textContent = fmtINR(s.monthlyBurn);
-      document.getElementById('huddleDailyBill').textContent = fmtINR(annualBurn / 300);
-      document.getElementById('huddleDailyColl').textContent = fmtINR(annualBurn / 300);
-      document.getElementById('cfoCycle').textContent = `${m.cycleDays}d (${m.rotations.toFixed(1)}x/yr)`;
-      document.getElementById('cfoRoceVsDebt').textContent = `${(m.roce * 100).toFixed(1)}% vs ${s.debtInterest}%`;
-      document.getElementById('cooOtif').textContent = `${s.otifRate}%`;
-      document.getElementById('gapLabel').textContent = `Gap: ${fmtINR(s.targetCapital - m.projYrN)}`;
-
-      // Scorecard
-      const allSeats = [
-        { seat: 'CEO', label: 'Margin', ok: s.netMargin >= 10, core: true },
-        { seat: 'CFO', label: 'Cycle', ok: m.cycleDays <= 45, core: true },
-        { seat: 'CFO', label: 'Leakage', ok: (s.leakageAmount / Math.max(1, s.businessCapital)) < 0.15, core: true },
-        { seat: 'COO', label: 'OTIF', ok: s.otifRate >= 92, core: false },
-        { seat: 'HR', label: 'Payroll', ok: s.payrollRatio <= 35, core: false },
-        { seat: 'SPOF', label: 'Backup', ok: s.spofStatus === 'Covered', core: false }
-      ];
-      const shownSeats = isSix ? allSeats : allSeats.filter(x => x.core);
-      document.getElementById('scorecardGrid').innerHTML = shownSeats.map(x => `
-        <div class="sub-tile" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;">
-          <div>
-            <div class="micro-label">${x.seat}</div>
-            <div style="font-size:13.5px;font-weight:700;">${x.label}</div>
-          </div>
-          <span class="pill ${x.ok ? 'pill-emerald' : 'pill-amber'}">${x.ok ? 'SOLID' : 'CRACKED'}</span>
-        </div>
-      `).join('');
-
-      // Sensitivity Ranker
+      // Levers
       const levers = [
-        { name: 'Lift Net Margin +1.5%', gain: computeMetrics({ netMargin: s.netMargin + 1.5 }).projYrN - m.projYrN, steps: ['Trim low-margin dealer schemes', 'Re-price slow-moving SKUs', 'Audit freight & delivery leaks'] },
-        { name: 'Cut Cash Cycle -10 Days', gain: computeMetrics({ recDays: Math.max(0, s.recDays - 10) }).projYrN - m.projYrN, steps: ['Enforce 7-day invoice reminders', 'Offer 1% cash discount on >30d dues', 'Link dispatch release to collection'] },
-        { name: 'Recover 50% Stuck Leakage', gain: computeMetrics({ leakageAmount: s.leakageAmount * 0.5 }).projYrN - m.projYrN, steps: ['Freeze credit on >60d overdue dealers', 'Clear dead stock via combo offers', 'Settle stuck vendor advances'] },
-        { name: 'Lift Reinvestment +15%', gain: computeMetrics({ reinvestRate: Math.min(100, s.reinvestRate + 15) }).projYrN - m.projYrN, steps: ['Cap monthly household drawings', 'Sweep advance-tax reserve monthly', 'Retain surplus in active working capital'] },
-        { name: 'Prepay ₹3 L High-Cost Debt', gain: computeMetrics({ totalDebt: Math.max(0, s.totalDebt - 300000) }).projYrN - m.projYrN, steps: ['Direct recovered overdue cash to OD', 'Reduce highest-interest credit line first', 'Keep CC/OD cushion above ₹2 L'] }
-      ].sort((a, b) => b.gain - a.gain);
-
+        { name: 'Lift Net Margin +1.5%', gain: compute({netMargin:s.netMargin+1.5}).projYrN - m.projYrN, steps: ['Trim low-margin schemes','Re-price slow SKUs','Cut freight leaks'] },
+        { name: 'Cut Cash Cycle -10 Days', gain: compute({recDays:Math.max(0,s.recDays-10)}).projYrN - m.projYrN, steps: ['7-day overdue reminders','1% early-pay discount','Tie dispatch to cash'] },
+        { name: 'Recover 50% Leakage', gain: compute({leakageAmount:s.leakageAmount*0.5}).projYrN - m.projYrN, steps: ['Freeze >60d credit','Bundle dead stock','Settle advances'] },
+        { name: 'Prepay ₹3L Debt', gain: compute({totalDebt:Math.max(0,s.totalDebt-300000)}).projYrN - m.projYrN, steps: ['Sweep collections to OD','Cut highest rate first','Keep DP buffer'] }
+      ].sort((a,b)=>b.gain-a.gain);
       const top = levers[0];
       document.getElementById('topLeverTitle').textContent = top.name;
       document.getElementById('topLeverGain').textContent = `+${fmtINR(top.gain)} Yr ${s.horizonYears}`;
-      document.getElementById('topLeverSteps').innerHTML = top.steps.map(st => `<li>${st}</li>`).join('');
-      document.getElementById('leverRankList').innerHTML = levers.slice(0, 4).map((l, i) => `
-        <div class="hero-tile tabular" style="padding:9px 12px;display:flex;justify-content:space-between;font-size:12px;">
-          <span>#${i+1} ${l.name}</span>
-          <span style="font-weight:700;color:#E5C158;">${fmtINR(l.gain)}</span>
-        </div>
-      `).join('');
+      document.getElementById('topLeverSteps').innerHTML = top.steps.map(x=>`<li>${x}</li>`).join('');
+      document.getElementById('leverRankList').innerHTML = levers.map((l,i)=>`<div class="panel" style="padding:10px;background:var(--surface-tint);display:flex;justify-content:space-between;font-size:12px;"><span>#${i+1} ${l.name}</span><strong class="num">${fmtINR(l.gain)}</strong></div>`).join('');
 
-      // Simulator
-      const dMargin = parseFloat(document.getElementById('simMargin').value) || 0;
-      const dCycle = parseFloat(document.getElementById('simCycle').value) || 0;
-      const rLeak = parseFloat(document.getElementById('simLeak').value) || 0;
-      const dReinv = parseFloat(document.getElementById('simReinv').value) || 0;
-      const dDebtL = parseFloat(document.getElementById('simDebtPay').value) || 0;
+      // Details
+      document.getElementById('kpiActiveWC').textContent = fmtINR(m.activeWC);
+      document.getElementById('kpiDebt').textContent = fmtINR(s.totalDebt);
+      document.getElementById('capClosing').textContent = fmtINR(m.closingCap);
+      document.getElementById('capFormulaLine').textContent = `Open ${fmtINR(s.openingCapital)} − Draws ${fmtINR(s.monthlyDrawings*12)}/yr`;
+      document.getElementById('drawingsCostVal').textContent = fmtINR(m.drawings5YCost);
+      document.getElementById('drawingsNote').textContent = `${fmtINR(s.monthlyDrawings)}/mo draw`;
+      document.getElementById('personalVaultCard').classList.toggle('hidden', !s.ringFenceToggle);
+      document.getElementById('personalNetSummary').textContent = fmtINR(s.personalAssets - s.personalDebt);
+      document.getElementById('personalExposureNote').textContent = `Ring-fenced from ROCE. Combined debt exposure: ${fmtINR(s.totalDebt + (s.ringFenceToggle?0:s.personalDebt))}.`;
 
-      document.getElementById('simMarginVal').textContent = `${dMargin >= 0 ? '+' : ''}${dMargin}%`;
-      document.getElementById('simCycleVal').textContent = `${dCycle >= 0 ? '+' : ''}${dCycle}d`;
-      document.getElementById('simLeakVal').textContent = `${rLeak}%`;
-      document.getElementById('simReinvVal').textContent = `${dReinv >= 0 ? '+' : ''}${dReinv}%`;
-      document.getElementById('simDebtVal').textContent = `₹${dDebtL} L`;
+      const alerts = [];
+      if (m.ccCushion < 200000) alerts.push(`<div class="panel" style="padding:10px 12px;background:var(--red-soft);font-size:12.5px;font-weight:600;">CC/OD Cushion low: ${fmtINR(m.ccCushion)}</div>`);
+      if (s.seatMode==='6' && s.spofStatus!=='Covered') alerts.push(`<div class="panel" style="padding:10px 12px;background:var(--amber-soft);font-size:12.5px;font-weight:600;">SPOF: ${s.spofStatus}</div>`);
+      document.getElementById('alertsBox').innerHTML = alerts.join('');
 
-      const simM = computeMetrics({
-        netMargin: s.netMargin + dMargin,
-        recDays: Math.max(0, s.recDays + dCycle),
-        leakageAmount: s.leakageAmount * (1 - rLeak / 100),
-        reinvestRate: Math.max(0, Math.min(100, s.reinvestRate + dReinv)),
-        totalDebt: Math.max(0, s.totalDebt - dDebtL * 100000)
-      });
+      const seats = [
+        { s:'CEO', l:'Margin', ok:s.netMargin>=10 },
+        { s:'CFO', l:'Cycle', ok:m.cycle<=45 },
+        { s:'COO', l:'OTIF', ok:s.otifRate>=92 },
+        { s:'CA', l:'Leakage', ok:s.leakageAmount/Math.max(1,s.businessCapital)<0.15 },
+        { s:'HR', l:'Payroll', ok:s.payrollRatio<=35 },
+        { s:'SPOF', l:'Backup', ok:s.spofStatus==='Covered' }
+      ];
+      document.getElementById('scorecardGrid').innerHTML = seats.map(x=>`<div class="panel" style="padding:10px;background:var(--surface-tint);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:10px;color:var(--ink-muted);font-weight:700;">${x.s}</div><div style="font-size:13px;font-weight:700;">${x.l}</div></div><span class="pill ${x.ok?'pill-ok':'pill-warn'}">${x.ok?'Solid':'Watch'}</span></div>`).join('');
+      const burnYr = s.monthlyBurn * 12;
+      document.getElementById('huddleBreakEven').textContent = fmtINR(s.monthlyBurn);
+      document.getElementById('huddleDailyBill').textContent = fmtINR(burnYr/300);
+      document.getElementById('huddleDailyColl').textContent = fmtINR(burnYr/300);
+      document.getElementById('cfoCycle').textContent = `${m.cycle}d`;
+      document.getElementById('cfoRoceVsDebt').textContent = `${(m.roce*100).toFixed(1)}% vs ${s.debtInterest}%`;
+      document.getElementById('cooOtif').textContent = `${s.otifRate}%`;
 
+      // Sim
+      const dm = +document.getElementById('simMargin').value || 0;
+      const dc = +document.getElementById('simCycle').value || 0;
+      const rl = +document.getElementById('simLeak').value || 0;
+      const dr = +document.getElementById('simReinv').value || 0;
+      const dd = +document.getElementById('simDebtPay').value || 0;
+      document.getElementById('simMarginVal').textContent = `${dm>=0?'+':''}${dm}%`;
+      document.getElementById('simCycleVal').textContent = `${dc>=0?'+':''}${dc}d`;
+      document.getElementById('simLeakVal').textContent = `${rl}%`;
+      document.getElementById('simReinvVal').textContent = `${dr>=0?'+':''}${dr}%`;
+      document.getElementById('simDebtVal').textContent = `₹${dd} L`;
+      const sim = compute({ netMargin:s.netMargin+dm, recDays:Math.max(0,s.recDays+dc), leakageAmount:s.leakageAmount*(1-rl/100), reinvestRate:Math.max(0,Math.min(100,s.reinvestRate+dr)), totalDebt:Math.max(0,s.totalDebt-dd*1e5) });
       document.getElementById('simCurrYrN').textContent = fmtINR(m.projYrN);
-      document.getElementById('simNewYrN').textContent = fmtINR(simM.projYrN);
-      const delta = simM.projYrN - m.projYrN;
-      const deltaEl = document.getElementById('simDelta');
-      deltaEl.textContent = `${delta >= 0 ? '+' : ''}${fmtINR(delta)}`;
-      deltaEl.style.color = delta >= 0 ? 'var(--emerald)' : 'var(--crimson)';
-
-      const yCurr = yearsToTarget(m.auditNW, m.compRate, s.targetCapital);
-      const ySim = yearsToTarget(simM.auditNW, simM.compRate, s.targetCapital);
-      const monthsEl = document.getElementById('simMonths');
-      if (yCurr !== null && ySim !== null) {
-        const diffMo = Math.round((yCurr - ySim) * 12);
-        monthsEl.textContent = diffMo >= 0 ? `${diffMo} mo faster` : `${Math.abs(diffMo)} mo slower`;
-      } else {
-        monthsEl.textContent = '—';
-      }
+      document.getElementById('simNewYrN').textContent = fmtINR(sim.projYrN);
+      const d = sim.projYrN - m.projYrN;
+      document.getElementById('simDelta').textContent = `${d>=0?'+':''}${fmtINR(d)}`;
+      const y0 = (m.auditNW>0 && m.rate>0 && s.targetCapital>m.auditNW) ? Math.log(s.targetCapital/m.auditNW)/Math.log(1+m.rate) : null;
+      const y1 = (sim.auditNW>0 && sim.rate>0 && s.targetCapital>sim.auditNW) ? Math.log(s.targetCapital/sim.auditNW)/Math.log(1+sim.rate) : null;
+      document.getElementById('simMonths').textContent = (y0&&y1) ? `${Math.round((y0-y1)*12)} mo` : '—';
 
       // Chart
-      const labels = Array.from({ length: s.horizonYears + 1 }, (_, i) => `Yr ${i}`);
-      const baseStart = m.isInsolvent ? 0 : m.auditNW;
-      const targetSeries = labels.map((_, i) =>
-        m.isInsolvent
-          ? (s.targetCapital * (i / s.horizonYears))
-          : baseStart * Math.pow(Math.max(1, s.targetCapital) / Math.max(1, baseStart), i / s.horizonYears)
-      );
-      const paceSeries = labels.map((_, i) =>
-        m.isInsolvent
-          ? m.auditNW - (s.monthlyDrawings * 12 * i)
-          : m.auditNW * Math.pow(1 + m.compRate, i)
-      );
-      const simSeries = labels.map((_, i) =>
-        simM.isInsolvent
-          ? simM.auditNW - (s.monthlyDrawings * 12 * i)
-          : simM.auditNW * Math.pow(1 + simM.compRate, i)
-      );
-
-      if (chartInstance) chartInstance.destroy();
-      const targetColor = s.dark ? '#F7F4EC' : '#11241C';
-      const goldColor = s.dark ? '#DFBE6F' : '#9A7228';
-      const emeraldColor = s.dark ? '#34D399' : '#14533A';
-      const gridColor = s.dark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)';
-      const tickColor = s.dark ? '#94A3B8' : '#64748B';
-
-      chartInstance = new Chart(document.getElementById('trajectoryChart'), {
+      const labels = Array.from({length:s.horizonYears+1},(_,i)=>`Yr ${i}`);
+      const targetSeries = labels.map((_,i)=> m.insolvent ? s.targetCapital*(i/s.horizonYears) : m.auditNW*Math.pow(Math.max(1,s.targetCapital)/Math.max(1,m.auditNW),i/s.horizonYears));
+      const paceSeries = labels.map((_,i)=> m.insolvent ? m.auditNW - s.monthlyDrawings*12*i : m.auditNW*Math.pow(1+m.rate,i));
+      const simSeries = labels.map((_,i)=> sim.insolvent ? sim.auditNW - s.monthlyDrawings*12*i : sim.auditNW*Math.pow(1+sim.rate,i));
+      if (chart) chart.destroy();
+      chart = new Chart(document.getElementById('trajectoryChart'), {
         type: 'line',
         data: {
           labels,
           datasets: [
-            { label: 'Target', data: targetSeries, borderColor: targetColor, borderDash: [5, 5], borderWidth: 2, tension: 0.25, pointRadius: 2 },
-            { label: 'Current Pace', data: paceSeries, borderColor: goldColor, backgroundColor: s.dark ? 'rgba(212,175,55,0.14)' : 'rgba(154,114,40,0.10)', borderWidth: 2.5, tension: 0.25, fill: true, pointRadius: 3 },
-            { label: 'Simulated', data: simSeries, borderColor: emeraldColor, borderWidth: 2, tension: 0.25, pointRadius: 2 }
+            { label:'Target', data:targetSeries, borderColor:s.dark?'#F5F2EA':'#10241C', borderDash:[5,5], pointRadius:2 },
+            { label:'Current Pace', data:paceSeries, borderColor:s.dark?'#E0BE6D':'#8F6822', fill:true, backgroundColor:'rgba(143,104,34,0.12)', pointRadius:2 },
+            { label:'Simulated', data:simSeries, borderColor:s.dark?'#34D399':'#14533A', pointRadius:2 }
           ]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: tickColor, boxWidth: 12, font: { size: 11, family: 'Plus Jakarta Sans' } } } },
-          scales: {
-            x: { grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 11 } } },
-            y: { grid: { color: gridColor }, ticks: { color: tickColor, callback: v => fmtINR(v), font: { size: 10.5 } } }
-          }
-        }
+        options: { responsive:true, maintainAspectRatio:false, scales:{ y:{ ticks:{ callback:v=>fmtINR(v) } } } }
       });
 
       // Logs
-      document.getElementById('logTableBody').innerHTML = (s.logs || []).slice().reverse().map(row => `
-        <tr style="border-bottom:1px solid var(--border);">
-          <td style="padding:10px 8px;">${row.date}</td>
-          <td style="padding:10px 8px;font-weight:700;color:var(--gold);">${fmtINR(row.auditNW)}</td>
-          <td style="padding:10px 8px;">${fmtINR(row.debt)}</td>
-          <td style="padding:10px 8px;">${row.verdict}</td>
-        </tr>
-      `).join('') || '<tr><td colspan="4" style="padding:14px 8px;color:var(--text-muted);">No snapshots saved yet. Tap "+ Save Month" to record today.</td></tr>';
+      document.getElementById('logTableBody').innerHTML = (s.logs||[]).slice().reverse().map(r=>`<tr style="border-bottom:1px solid var(--line);"><td style="padding:8px;">${r.date}</td><td style="padding:8px;font-weight:700;">${fmtINR(r.auditNW)}</td><td style="padding:8px;">${fmtINR(r.debt)}</td><td style="padding:8px;">${r.verdict}</td></tr>`).join('') || '<tr><td colspan="4" style="padding:12px;color:var(--ink-muted);">No snapshots yet.</td></tr>';
     }
 
-    function saveAndRender() {
-      readInputsToState();
-      persistState();
-      render();
+    function switchTab(t) {
+      ['cockpit','numbers','sim','log'].forEach(x=>document.getElementById(`tab-${x}`).classList.toggle('hidden',x!==t));
+      document.querySelectorAll('.rail-btn,.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+      if (t==='cockpit') render();
     }
+    function openInfo(k){ const x=INFO[k]||{title:'Metric',meaning:'Boardroom metric.',formula:'Dynamic',why:'Supports decisions.'}; document.getElementById('infoTitle').textContent=x.title; document.getElementById('infoMeaning').textContent=x.meaning; document.getElementById('infoFormula').textContent=x.formula; document.getElementById('infoWhy').textContent=x.why; document.getElementById('infoModal').classList.add('open'); }
+    function closeInfo(){ document.getElementById('infoModal').classList.remove('open'); }
+    function loadSampleData(){ state={...DEFAULTS,dark:state.dark,shellMode:state.shellMode,seatMode:state.seatMode,pin:state.pin,logs:state.logs||[]}; persist(); syncInputs(); applyShell(); render(); toast('Sample data loaded.'); }
+    function resetSim(){ ['simMargin','simCycle','simLeak','simReinv','simDebtPay'].forEach(id=>document.getElementById(id).value=0); render(); }
+    function saveSnapshot(){ const m=compute(); const d=new Date().toISOString().slice(0,10); const entry={date:d,auditNW:m.auditNW,debt:state.totalDebt,ccCushion:m.ccCushion,verdict:m.verdict}; state.logs=(state.logs||[]).filter(r=>r.date!==d); state.logs.push(entry); persist(); saveSnapshotCloud(entry); render(); toast(`Saved ${d}`); }
+    function summaryText(){ const m=compute(); return `*V-CONTROL BOS ${APP_VERSION}*\nVerdict: ${m.verdict}\nReal Net Worth: ${fmtINR(m.auditNW)}\nProj Yr ${state.horizonYears}: ${fmtINR(m.projYrN)}\nDebt: ${fmtINR(state.totalDebt)}`; }
+    function copyBoardSummary(){ navigator.clipboard?.writeText(summaryText()).then(()=>toast('Copied')).catch(()=>toast('Copy failed')); }
+    function shareWhatsApp(){ window.open(`https://wa.me/?text=${encodeURIComponent(summaryText())}`,'_blank','noopener'); }
+    function exportJson(){ const {pin,...rest}=state; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(rest,null,2)],{type:'application/json'})); a.download='v-control-bos-v6.6.json'; a.click(); }
+    function downloadSampleTallyCsv(){ const csv='Particulars,Amount\nCapital Account,2800000\nCurrent Assets,4200000\nFixed Assets,950000\nBank OD,1350000\nDrawing Power,2000000\nDuties & Taxes,210000\nOverdue Receivables,480000\nMonthly Drawings,65000'; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='sample-tally.csv'; a.click(); }
 
-    function loadSampleData() {
-      state = {
-        ...DEFAULT_STATE,
-        dark: state.dark,
-        viewMode: state.viewMode,
-        seatMode: state.seatMode,
-        pin: state.pin,
-        soundMuted: state.soundMuted,
-        logs: state.logs || []
-      };
-      persistState();
-      syncInputsFromState();
-    syncBoardroomDetailsUI();
-      render();
-      playChime('success');
-      showToast('Sample proprietorship numbers loaded.');
-    }
-
-    function resetSim() {
-      ['simMargin','simCycle','simLeak','simReinv','simDebtPay'].forEach(id => document.getElementById(id).value = 0);
-      playChime('tap');
-      render();
-    }
-
-    function switchTab(name) {
-      ['cockpit','numbers','sim','log'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== name);
-      });
-      document.querySelectorAll('.rail-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === name);
-      });
-      document.querySelectorAll('.dock-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === name);
-      });
-      playChime('tap');
-    }
-
-    function openInfo(key) {
-      const item = INFO_MAP[key] || { title: 'Metric', meaning: 'Boardroom metric.', formula: 'Dynamic', why: 'Supports proprietorship governance.' };
-      document.getElementById('infoTitle').textContent = item.title;
-      document.getElementById('infoMeaning').textContent = item.meaning;
-      document.getElementById('infoFormula').textContent = item.formula;
-      document.getElementById('infoWhy').textContent = item.why;
-      document.getElementById('infoModal').classList.add('open');
-      playChime('tap');
-    }
-
-    function closeInfo() {
-      document.getElementById('infoModal').classList.remove('open');
-    }
-
-    function saveSnapshot() {
-      const m = computeMetrics();
-      const today = new Date().toISOString().slice(0, 10);
-      const entry = { date: today, auditNW: m.auditNW, debt: state.totalDebt, ccCushion: m.ccCushion, verdict: m.verdict };
-      state.logs = (state.logs || []).filter(r => r.date !== today);
-      state.logs.push(entry);
-      persistState();
-      saveSnapshotToCloud(entry);
-      render();
-      playChime('success');
-      showToast(`Snapshot saved for ${today}.`);
-    }
-
-    function buildSummaryText() {
-      const m = computeMetrics();
-      return `*V-CONTROL BOS ${APP_VERSION} (Proprietorship)*\nVerdict: ${m.verdict}\nAudit-Adj. Net Worth: ${fmtINR(m.auditNW)}\nActive WC: ${fmtINR(m.activeWC)} | Debt: ${fmtINR(state.totalDebt)}\nCC/OD Cushion: ${fmtINR(m.ccCushion)}\nProj. Yr ${state.horizonYears} Equity: ${fmtINR(m.projYrN)}\nDrawings 5Y Cost: ${fmtINR(m.drawings5YCost)}\nSPOF Continuity: ${state.spofStatus}`;
-    }
-
-    function copyBoardSummary() {
-      const text = buildSummaryText();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          playChime('success');
-          showToast('Board summary copied.');
-        }).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast('Board summary copied.'); } catch { showToast('Copy unavailable on this browser.'); }
-      document.body.removeChild(ta);
-    }
-
-    function shareWhatsApp() {
-      const url = `https://wa.me/?text=${encodeURIComponent(buildSummaryText())}`;
-      window.open(url, '_blank', 'noopener');
-    }
-
-    function printExecutiveReport() {
-      const stamp = document.getElementById('printDateStamp');
-      if (stamp) stamp.textContent = `Report Date: ${new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}`;
-      switchTab('cockpit');
-      setTimeout(() => window.print(), 150);
-    }
-
-    function exportJson() {
-      const { pin, ...exportable } = state;
-      const blob = new Blob([JSON.stringify(exportable, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `v-control-bos-${APP_VERSION}-backup.json`;
-      a.click();
-      playChime('success');
-      showToast('JSON backup exported.');
-    }
-
-    // Universal File Importer (Excel + CSV + JSON)
-    const TALLY_FIELD_MAP = [
-      { key: 'openingCapital', label: 'Opening Capital (₹)', patterns: [/capital\s*account/i, /opening\s*capital/i, /proprietor.*capital/i] },
-      { key: 'businessCapital', label: 'Business Working Capital (₹)', patterns: [/current\s*assets/i, /working\s*capital/i, /sundry\s*debtors/i, /closing\s*stock/i] },
-      { key: 'fixedAssets', label: 'Fixed Assets (₹)', patterns: [/fixed\s*assets/i, /machinery/i, /warehouse/i] },
-      { key: 'totalDebt', label: 'Loans & CC/OD Utilized (₹)', patterns: [/loans\s*\(liability\)/i, /bank\s*od/i, /cc\s*\/?\s*od/i, /secured\s*loans/i, /total\s*debt/i] },
-      { key: 'drawingPower', label: 'Bank CC/OD Drawing Power (₹)', patterns: [/drawing\s*power/i, /sanctioned\s*limit/i, /od\s*limit/i] },
-      { key: 'taxReserve', label: 'CA Statutory & Tax Reserves (₹)', patterns: [/duties\s*&\s*taxes/i, /gst\s*payable/i, /tax\s*reserve/i, /statutory/i] },
-      { key: 'leakageAmount', label: 'Stuck Leakage (>30d / Dead) (₹)', patterns: [/overdue/i, /dead\s*stock/i, /leakage/i, /doubtful/i] },
-      { key: 'monthlyDrawings', label: 'Monthly Owner Drawings (₹)', patterns: [/drawings/i, /personal\s*draw/i] }
+    const MAP=[
+      {k:'openingCapital',l:'Opening Capital',rx:/capital\s*account|opening\s*capital/i},
+      {k:'businessCapital',l:'Working Capital',rx:/current\s*assets|working\s*capital|debtors|stock/i},
+      {k:'fixedAssets',l:'Fixed Assets',rx:/fixed\s*assets/i},
+      {k:'totalDebt',l:'Debt / OD Used',rx:/loans|bank\s*od|cc\s*\/?\s*od|debt/i},
+      {k:'drawingPower',l:'Drawing Power',rx:/drawing\s*power|sanctioned/i},
+      {k:'taxReserve',l:'Tax Reserve',rx:/duties|taxes|gst/i},
+      {k:'leakageAmount',l:'Leakage',rx:/overdue|dead\s*stock|leakage/i},
+      {k:'monthlyDrawings',l:'Monthly Drawings',rx:/drawings/i}
     ];
-
-    function parseNumberCell(val) {
-      if (typeof val === 'number' && Number.isFinite(val)) return Math.abs(val);
-      if (typeof val !== 'string') return null;
-      const cleaned = val.replace(/[₹,\s]/g, '').replace(/(dr|cr)$/i, '');
-      const n = parseFloat(cleaned);
-      return Number.isFinite(n) ? Math.abs(n) : null;
+    function parseNum(v){ if(typeof v==='number'&&Number.isFinite(v))return Math.abs(v); if(typeof v!=='string')return null; const n=parseFloat(v.replace(/[₹,\s]|(dr|cr)$/gi,'')); return Number.isFinite(n)?Math.abs(n):null; }
+    function extractRows(rows){ const f={}; rows.forEach(r=>{ if(!Array.isArray(r)||r.length<2)return; const txt=r.join(' '); let val=null; for(let i=r.length-1;i>=1;i--){const p=parseNum(r[i]);if(p!==null&&p>0){val=p;break;}} if(val===null)return; MAP.forEach(d=>{if(f[d.k]===undefined&&d.rx.test(txt))f[d.k]=val;}); }); return f; }
+    function handleUniversalImport(ev){
+      const file=ev.target.files?.[0]; ev.target.value=''; if(!file)return;
+      const n=file.name.toLowerCase();
+      const rd=new FileReader();
+      if(n.endsWith('.json')){ rd.onload=()=>{ try{pendingImport={mode:'json',data:JSON.parse(rd.result)}; openImportPreview(file.name,pendingImport.data);}catch{toast('Bad JSON');}}; rd.readAsText(file); }
+      else if(n.endsWith('.csv')){ rd.onload=()=>{ const rows=rd.result.split(/\r?\n/).map(l=>l.split(',').map(c=>c.replace(/^"|"$/g,'').trim())); const f=extractRows(rows); if(!Object.keys(f).length)return toast('No matches'); pendingImport={mode:'tally',data:f}; openImportPreview(file.name,f); }; rd.readAsText(file); }
+      else if(n.endsWith('.xlsx')||n.endsWith('.xls')){ rd.onload=e=>{ try{const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'}); let f={}; wb.SheetNames.forEach(s=>f={...extractRows(XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1})),...f}); if(!Object.keys(f).length)return toast('No matches'); pendingImport={mode:'tally',data:f}; openImportPreview(file.name,f);}catch{toast('Bad Excel');}}; rd.readAsArrayBuffer(file); }
     }
-
-    function extractFromRows(rows) {
-      const found = {};
-      rows.forEach(row => {
-        if (!Array.isArray(row) || row.length < 2) return;
-        const labelText = row.map(c => String(c || '')).join(' ');
-        let numVal = null;
-        for (let i = row.length - 1; i >= 1; i--) {
-          const parsed = parseNumberCell(row[i]);
-          if (parsed !== null && parsed > 0) { numVal = parsed; break; }
-        }
-        if (numVal === null) return;
-        TALLY_FIELD_MAP.forEach(def => {
-          if (found[def.key] === undefined && def.patterns.some(rx => rx.test(labelText))) {
-            found[def.key] = numVal;
-          }
-        });
-      });
-      return found;
-    }
-
-    function parseCsvText(text) {
-      return text.split(/\r?\n/).map(line =>
-        line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(cell => cell.replace(/^"|"$/g, '').trim())
-      );
-    }
-
-    function handleUniversalImport(ev) {
-      const file = ev.target.files?.[0];
-      ev.target.value = '';
-      if (!file) return;
-      const name = file.name.toLowerCase();
-
-      if (name.endsWith('.json')) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            if (typeof parsed !== 'object' || !parsed) throw new Error('Invalid');
-            pendingImportPatch = { mode: 'json', data: parsed, fileName: file.name };
-            openImportPreviewModal(file.name, 'Full V-CONTROL JSON backup detected. Confirm to restore numbers and snapshots.', parsed);
-          } catch {
-            showToast('Could not read JSON file.');
-          }
-        };
-        reader.readAsText(file);
-        return;
-      }
-
-      if (name.endsWith('.csv')) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const rows = parseCsvText(String(reader.result || ''));
-          const extracted = extractFromRows(rows);
-          if (!Object.keys(extracted).length) {
-            showToast('No matching Tally rows found in CSV.');
-            return;
-          }
-          pendingImportPatch = { mode: 'tally', data: extracted, fileName: file.name };
-          openImportPreviewModal(file.name, 'Matched Tally/CSV rows. Review or tweak before applying.', extracted);
-        };
-        reader.readAsText(file);
-        return;
-      }
-
-      if (name.endsWith('.xlsx') || name.endsWith('.xls')) {
-        if (typeof XLSX === 'undefined') {
-          showToast('Excel reader unavailable offline. Use CSV or JSON.');
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          try {
-            const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
-            let extracted = {};
-            wb.SheetNames.forEach(sheetName => {
-              const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1 });
-              extracted = { ...extractFromRows(rows), ...extracted };
-            });
-            if (!Object.keys(extracted).length) {
-              showToast('No matching Tally headings found in Excel workbook.');
-              return;
-            }
-            pendingImportPatch = { mode: 'tally', data: extracted, fileName: file.name };
-            openImportPreviewModal(file.name, 'Matched Tally Excel rows. Review or edit before applying.', extracted);
-          } catch {
-            showToast('Could not read Excel file.');
-          }
-        };
-        reader.readAsArrayBuffer(file);
-        return;
-      }
-
-      showToast('Please select an .xlsx, .xls, .csv, or .json file.');
-    }
-
-    function openImportPreviewModal(fileName, desc, dataObj) {
-      document.getElementById('importModalTitle').textContent = `Import: ${fileName}`;
-      document.getElementById('importModalDesc').textContent = desc;
-      const listEl = document.getElementById('importPreviewList');
-
-      if (pendingImportPatch.mode === 'json') {
-        const keys = ['businessCapital','fixedAssets','totalDebt','openingCapital','taxReserve','leakageAmount'];
-        listEl.innerHTML = keys.filter(k => dataObj[k] !== undefined).map(k => `
-          <div class="sub-tile" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;font-size:13px;">
-            <span style="font-weight:600;">${k}</span>
-            <span class="tabular" style="font-weight:700;">${fmtINR(dataObj[k])}</span>
-          </div>
-        `).join('') + `<div style="font-size:11.5px;color:var(--text-muted);padding-top:4px;">Snapshots included: ${(dataObj.logs || []).length}</div>`;
-      } else {
-        listEl.innerHTML = Object.entries(dataObj).map(([k, v]) => {
-          const def = TALLY_FIELD_MAP.find(f => f.key === k);
-          return `
-            <div class="sub-tile" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;font-size:13px;">
-              <label style="font-weight:600;">${def ? def.label : k}</label>
-              <input data-import-key="${k}" type="number" value="${v}" class="input" style="width:136px;min-height:38px;text-align:right;" />
-            </div>
-          `;
-        }).join('');
-      }
-
+    function openImportPreview(name,obj){
+      document.getElementById('importModalTitle').textContent=`Import: ${name}`;
+      document.getElementById('importModalDesc').textContent=pendingImport.mode==='json'?'Restore backup?':'Verify matched values:';
+      const list=document.getElementById('importPreviewList');
+      if(pendingImport.mode==='json'){ list.innerHTML=`<div style="font-size:13px;">Snapshots: ${(obj.logs||[]).length}</div>`; }
+      else { list.innerHTML=Object.entries(obj).map(([k,v])=>{const d=MAP.find(x=>x.k===k);return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font-size:13px;">${d?d.l:k}</span><input data-ik="${k}" type="number" value="${v}" class="inp num" style="width:130px;" /></div>`;}).join(''); }
       document.getElementById('importModal').classList.add('open');
-      playChime('tap');
+    }
+    function closeImportModal(){ document.getElementById('importModal').classList.remove('open'); pendingImport=null; }
+    function applyImportedData(){
+      if(!pendingImport)return;
+      if(pendingImport.mode==='json') state={...DEFAULTS,...pendingImport.data,pin:state.pin,shellMode:state.shellMode};
+      else document.querySelectorAll('[data-ik]').forEach(i=>{const v=parseFloat(i.value);if(Number.isFinite(v))state[i.dataset.ik]=v;});
+      persist(); syncInputs(); applyShell(); render(); closeImportModal(); toast('Imported.');
     }
 
-    function closeImportModal() {
-      document.getElementById('importModal').classList.remove('open');
-      pendingImportPatch = null;
+    function setupPin(){ if(state.pin){state.pin='';persist(false);toast('PIN cleared');}else{const p=prompt('4-digit PIN:');if(p&&/^\d{4}$/.test(p)){state.pin=p;persist(false);toast('PIN set');}}}
+    function gatePin(){ if(!state.pin)return; const m=document.getElementById('pinModal'); m.classList.add('open'); document.getElementById('pinSubmitBtn').onclick=()=>{if(document.getElementById('pinInput').value===state.pin)m.classList.remove('open');}; }
+
+    function loadCfg(){ try{return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY)||'{}');}catch{return{};} }
+    function saveCloudConfig(){ const url=document.getElementById('sbUrlInput').value.trim(); const key=document.getElementById('sbKeyInput').value.trim(); localStorage.setItem(CLOUD_CFG_KEY,JSON.stringify({url,key})); initSb(); toast('Keys saved'); }
+    function initSb(){
+      const cfg=loadCfg(); document.getElementById('sbUrlInput').value=cfg.url||''; document.getElementById('sbKeyInput').value=cfg.key||'';
+      if(!cfg.url||!cfg.key||!window.supabase){sb=null;return;}
+      sb=window.supabase.createClient(cfg.url,cfg.key);
+      sb.auth.getSession().then(({data})=>refreshAuth(data?.session?.user||null));
+      sb.auth.onAuthStateChange((_,s)=>refreshAuth(s?.user||null));
     }
+    function refreshAuth(u){ document.getElementById('loggedOutControls').classList.toggle('hidden',!!u); document.getElementById('loggedInControls').classList.toggle('hidden',!u); if(u)document.getElementById('authUserEmail').textContent=u.email; }
+    async function sendMagicLink(){ if(!sb)return toast('Save keys first'); const email=document.getElementById('authEmail').value.trim(); const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}}); toast(error?error.message:'Login link sent'); }
+    async function signOutCloud(){ if(sb)await sb.auth.signOut(); refreshAuth(null); }
+    function scheduleCloudPush(){ if(!sb)return; clearTimeout(pushTimer); pushTimer=setTimeout(()=>pushCloud(),800); }
+    async function pushCloud(){ if(!sb)return; const {data}=await sb.auth.getUser(); if(!data?.user)return; const {pin,...safe}=state; const ts=safe.clientUpdatedAt||new Date().toISOString(); const {error}=await sb.from('boardroom_state').upsert({owner_id:data.user.id,version:APP_VERSION,ring_fenced:!!state.ringFenceToggle,state_json:safe,client_updated_at:ts},{onConflict:'owner_id'}); if(error||!navigator.onLine)localStorage.setItem(QUEUE_KEY,JSON.stringify({safe,ts})); }
+    async function manualSyncNow(){ if(!sb)return toast('Save keys & sign in'); const q=localStorage.getItem(QUEUE_KEY); if(q&&navigator.onLine){await pushCloud();localStorage.removeItem(QUEUE_KEY);} const {data}=await sb.auth.getUser(); if(!data?.user)return; const {data:r}=await sb.from('boardroom_state').select('state_json,client_updated_at,ring_fenced').eq('owner_id',data.user.id).maybeSingle(); if(r&&Date.parse(r.client_updated_at)>Date.parse(state.clientUpdatedAt||0)){state={...DEFAULTS,...r.state_json,ringFenceToggle:r.ring_fenced,pin:state.pin};localStorage.setItem(STORAGE_KEY,JSON.stringify(state));syncInputs();applyShell();render();} toast('Synced'); }
+    async function saveSnapshotCloud(entry){ if(!sb)return; const {data}=await sb.auth.getUser(); if(!data?.user)return; await sb.from('boardroom_snapshots').upsert({owner_id:data.user.id,snapshot_date:entry.date,audit_net_worth:entry.auditNW,total_debt:entry.debt,cc_od_cushion:entry.ccCushion||0,verdict:entry.verdict,payload_json:entry},{onConflict:'owner_id,snapshot_date'}); }
+    window.addEventListener('online',()=>{if(localStorage.getItem(QUEUE_KEY))pushCloud();});
+    if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
-    function applyImportedData() {
-      if (!pendingImportPatch) return;
-      if (pendingImportPatch.mode === 'json') {
-        const keepPin = state.pin;
-        const keepView = state.viewMode;
-        state = { ...DEFAULT_STATE, ...pendingImportPatch.data, pin: keepPin, viewMode: keepView };
-      } else {
-        document.querySelectorAll('[data-import-key]').forEach(inp => {
-          const k = inp.getAttribute('data-import-key');
-          const v = parseFloat(inp.value);
-          if (Number.isFinite(v)) state[k] = v;
-        });
-      }
-      persistState();
-      syncInputsFromState();
-      render();
-      closeImportModal();
-      playChime('success');
-      showToast('File imported into V-CONTROL BOS v6.3.');
-    }
-
-    function downloadSampleTallyCsv() {
-      const csv = [
-        'Particulars,Amount (INR)',
-        'Capital Account,2800000',
-        'Current Assets,4200000',
-        'Fixed Assets,950000',
-        'Bank OD / CC Loans (Liability),1350000',
-        'CC/OD Drawing Power,2000000',
-        'Duties & Taxes,210000',
-        'Overdue Receivables (>30d),480000',
-        'Monthly Drawings,65000'
-      ].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'sample-tally-balance-sheet.csv';
-      a.click();
-      playChime('tap');
-      showToast('Sample Tally CSV downloaded.');
-    }
-
-    function setupPin() {
-      if (state.pin) {
-        state.pin = '';
-        persistState(false);
-        showToast('Director PIN cleared.');
-      } else {
-        const p = prompt('Enter a 4-digit Privacy PIN (stored only on this device):');
-        if (p && /^\d{4}$/.test(p)) {
-          state.pin = p;
-          persistState(false);
-          playChime('success');
-          showToast('4-digit PIN enabled on this device.');
-        } else if (p !== null) {
-          showToast('PIN must be exactly 4 digits.');
-        }
-      }
-    }
-
-    function gatePinIfNeeded() {
-      if (!state.pin) return;
-      const modal = document.getElementById('pinModal');
-      modal.classList.add('open');
-      document.getElementById('pinSubmitBtn').onclick = () => {
-        if (document.getElementById('pinInput').value === state.pin) {
-          modal.classList.remove('open');
-          document.getElementById('pinError').classList.add('hidden');
-          playChime('success');
-        } else {
-          document.getElementById('pinError').classList.remove('hidden');
-        }
-      };
-    }
-
-    // Multi-Device Cloud Sync (Supabase)
-    function loadCloudConfig() {
-      try { return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || '{}'); } catch { return {}; }
-    }
-
-    function setSyncLabel(text) {
-      const el = document.getElementById('syncStatusLabel');
-      if (el) el.textContent = text;
-    }
-
-    function initSupabaseFromConfig() {
-      const cfg = loadCloudConfig();
-      const urlEl = document.getElementById('sbUrlInput');
-      const keyEl = document.getElementById('sbKeyInput');
-      if (urlEl && cfg.url) urlEl.value = cfg.url;
-      if (keyEl && cfg.key) keyEl.value = cfg.key;
-
-      if (!cfg.url || !cfg.key || typeof window.supabase === 'undefined') {
-        sbClient = null;
-        setSyncLabel('Local only');
-        return;
-      }
-
-      sbClient = window.supabase.createClient(cfg.url, cfg.key);
-      sbClient.auth.getSession().then(({ data }) => {
-        refreshAuthUI(data?.session?.user || null);
-        if (data?.session?.user) syncNow();
-      });
-
-      sbClient.auth.onAuthStateChange((_ev, sess) => {
-        refreshAuthUI(sess?.user || null);
-        if (sess?.user) syncNow();
-      });
-    }
-
-    function saveCloudConfig() {
-      const url = (document.getElementById('sbUrlInput').value || '').trim();
-      const key = (document.getElementById('sbKeyInput').value || '').trim();
-      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url, key }));
-      initSupabaseFromConfig();
-      playChime('success');
-      showToast(url && key ? 'Cloud keys saved.' : 'Cloud sync cleared (Local only).');
-    }
-
-    function refreshAuthUI(user) {
-      const outEl = document.getElementById('loggedOutControls');
-      const inEl = document.getElementById('loggedInControls');
-      const emailEl = document.getElementById('authUserEmail');
-      if (!outEl || !inEl) return;
-      outEl.classList.toggle('hidden', !!user);
-      inEl.classList.toggle('hidden', !user);
-      if (emailEl) emailEl.textContent = user?.email || '';
-      setSyncLabel(user ? 'Synced' : (sbClient ? 'Signed out' : 'Local only'));
-    }
-
-    async function sendMagicLink() {
-      if (!sbClient) return showToast('Save your Supabase URL and Anon Key first.');
-      const email = (document.getElementById('authEmail').value || '').trim();
-      if (!email) return showToast('Enter your email address.');
-      const { error } = await sbClient.auth.signInWithOtp({
-        email,
-        options: { emailRedirectTo: window.location.href }
-      });
-      showToast(error ? error.message : 'Magic login link sent to your email.');
-    }
-
-    async function signOutCloud() {
-      if (!sbClient) return;
-      await sbClient.auth.signOut();
-      refreshAuthUI(null);
-      showToast('Signed out of cloud sync.');
-    }
-
-    async function pushStateToCloud(stateObj, ts) {
-      if (!sbClient) return;
-      const { data } = await sbClient.auth.getUser();
-      const user = data?.user;
-      if (!user) return;
-      const { pin, ...safeState } = stateObj;
-      const row = {
-        owner_id: user.id,
-        version: 'bos-v6.3',
-        ring_fenced: !!stateObj.ringFenceToggle,
-        state_json: { ...safeState, clientUpdatedAt: ts },
-        client_updated_at: ts
-      };
-      const { error } = await sbClient.from('boardroom_state').upsert(row, { onConflict: 'owner_id' });
-      if (error || !navigator.onLine) {
-        localStorage.setItem(QUEUE_KEY, JSON.stringify({ state: safeState, clientUpdatedAt: ts }));
-        setSyncLabel('Queued offline');
-      } else {
-        setSyncLabel('Synced');
-      }
-    }
-
-    function scheduleCloudPush() {
-      if (!sbClient) return;
-      setSyncLabel('Saving…');
-      clearTimeout(pushTimer);
-      pushTimer = setTimeout(() => pushStateToCloud(state, state.clientUpdatedAt), 800);
-    }
-
-    async function flushOfflineQueue() {
-      const raw = localStorage.getItem(QUEUE_KEY);
-      if (!raw || !navigator.onLine || !sbClient) return;
-      try {
-        const queued = JSON.parse(raw);
-        await pushStateToCloud(queued.state, queued.clientUpdatedAt);
-        localStorage.removeItem(QUEUE_KEY);
-      } catch {}
-    }
-
-    async function syncNow() {
-      if (!sbClient) return;
-      const { data } = await sbClient.auth.getUser();
-      const user = data?.user;
-      if (!user) return;
-      await flushOfflineQueue();
-
-      const { data: remote } = await sbClient
-        .from('boardroom_state')
-        .select('state_json, client_updated_at, ring_fenced')
-        .eq('owner_id', user.id)
-        .maybeSingle();
-
-      if (!remote) {
-        await pushStateToCloud(state, state.clientUpdatedAt || new Date().toISOString());
-        return;
-      }
-
-      const localTs = Date.parse(state.clientUpdatedAt || 0);
-      const remoteTs = Date.parse(remote.client_updated_at || 0);
-      if (remoteTs > localTs) {
-        const keepPin = state.pin;
-        const keepView = state.viewMode;
-        state = {
-          ...DEFAULT_STATE,
-          ...remote.state_json,
-          ringFenceToggle: remote.ring_fenced,
-          clientUpdatedAt: remote.client_updated_at,
-          pin: keepPin,
-          viewMode: keepView
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        syncInputsFromState();
-        render();
-      } else if (localTs > remoteTs) {
-        await pushStateToCloud(state, state.clientUpdatedAt);
-      }
-      setSyncLabel('Synced');
-    }
-
-    function manualSyncNow() {
-      if (!sbClient) return showToast('Save your Supabase keys and sign in first.');
-      syncNow().then(() => showToast('Cloud sync complete.'));
-    }
-
-    async function saveSnapshotToCloud(snapshot) {
-      if (!sbClient) return;
-      const { data } = await sbClient.auth.getUser();
-      const user = data?.user;
-      if (!user) return;
-      await sbClient.from('boardroom_snapshots').upsert({
-        owner_id: user.id,
-        snapshot_date: snapshot.date,
-        audit_net_worth: snapshot.auditNW,
-        total_debt: snapshot.debt,
-        cc_od_cushion: snapshot.ccCushion || 0,
-        verdict: snapshot.verdict,
-        payload_json: snapshot
-      }, { onConflict: 'owner_id,snapshot_date' });
-    }
-
-    window.addEventListener('online', () => flushOfflineQueue());
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-
-    syncInputsFromState();
-    render();
-    gatePinIfNeeded();
-    initSupabaseFromConfig();
+    syncInputs(); applyShell(); render(); gatePin(); initSb();
   </script>
 </body>
 </html>

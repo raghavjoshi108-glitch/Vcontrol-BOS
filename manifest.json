@@ -1,18 +1,13 @@
 {
-  "name": "V-CONTROL BOS v6.5 \u2014 Cream & Emerald Glass",
+  "name": "V-CONTROL BOS v6.6",
   "short_name": "V-CONTROL BOS",
-  "description": "Pro Luxury Glass (Cream & Emerald) 3-card True Mirror cockpit with guided Tally checklist, optional 6-Seat governance, and offline-first sync.",
+  "description": "Clean Proprietorship True Mirror cockpit with guided Tally checklist and optional 6-Seat boardroom.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0C1E17",
-  "theme_color": "#112A20",
-  "categories": [
-    "finance",
-    "business",
-    "productivity"
-  ],
+  "background_color": "#0F291F",
+  "theme_color": "#102B21",
   "icons": [
     {
       "src": "./icon/icon-192.png",
