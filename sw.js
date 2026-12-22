@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'vcontrol-bos-v6.6-2026-12-clean';
+const CACHE_VERSION = 'vcontrol-bos-v6.7-2026-12-guiding';
 const STATIC_ASSETS = ['./','./index.html','./manifest.json','./icon/icon-192.png','./icon/icon-512.png','./icon/maskable-512.png'];
 const CDN_HOSTS = ['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
 

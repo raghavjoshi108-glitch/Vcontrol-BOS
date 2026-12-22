@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>V-CONTROL BOS v6.6 — Proprietorship True Mirror</title>
-  <meta name="description" content="Clean, high-trust Proprietorship Boardroom OS for B2B distributors. Real Net Worth mirror, Tally Excel/CSV/JSON import, What-If simulator, and optional 6-Seat boardroom." />
+  <title>V-CONTROL BOS v6.7 — Guiding Light &amp; True Mirror</title>
+  <meta name="description" content="Audit-verified Proprietorship Boardroom OS & Guiding Light Projection Cockpit for B2B distributors. Tax-adjusted True Net Worth, Tally Excel/CSV/JSON import, What-If simulator, and 6-Seat governance." />
   <meta name="theme-color" content="#102B21" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon/icon-192.png" />
@@ -72,6 +72,9 @@
     .num { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
+    /* PIN Lock Overlay */
+    #appRoot.locked { filter: blur(12px); pointer-events: none; user-select: none; }
+
     /* Shell Layout */
     .shell { display: flex; min-height: 100vh; }
     .rail {
@@ -115,7 +118,7 @@
     }
     .controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .btn {
-      min-height: 40px; padding: 0 12px; border-radius: 11px;
+      min-height: 42px; padding: 0 12px; border-radius: 11px;
       border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
       font: 600 12.5px/1 inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
       white-space: nowrap;
@@ -158,30 +161,30 @@
     .pill-warn { background: var(--amber-soft); color: var(--amber); }
     .pill-bad { background: var(--red-soft); color: var(--red); }
     .pill-gold { background: var(--gold-soft); color: var(--gold); }
+    .pill-muted { background: var(--surface-tint); color: var(--ink-muted); }
 
     .info-btn {
-      width: 20px; height: 20px; border-radius: 999px; border: 1px solid var(--line-strong);
+      width: 22px; height: 22px; border-radius: 999px; border: 1px solid var(--line-strong);
       background: var(--surface-tint); color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
     /* Clean Form Inputs */
-    .lbl { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-bottom: 5px; }
+    .lbl { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-bottom: 5px; }
     .inp {
-      width: 100%; min-height: 42px; padding: 8px 11px; border-radius: 10px;
+      width: 100%; min-height: 44px; padding: 8px 11px; border-radius: 10px;
       border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);
       font: 600 14px/1.2 inherit;
     }
     .step-row { display: flex; gap: 6px; align-items: center; }
-    .step-btn { min-width: 40px; min-height: 42px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-tint); color: var(--ink); font-weight: 700; cursor: pointer; }
+    .step-btn { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-tint); color: var(--ink); font-weight: 700; cursor: pointer; }
 
-    /* Compact Checklist */
     .chk-row {
       display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
       border-radius: 12px; background: var(--surface-tint); border: 1px solid var(--line); cursor: pointer;
     }
-    .chk-row input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--emerald); flex-shrink: 0; }
+    .chk-row input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--emerald); flex-shrink: 0; }
 
-    /* Bottom Nav for Mobile */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
       background: var(--surface); border-top: 1px solid var(--line);
@@ -193,8 +196,7 @@
     }
     .nav-btn.active { background: var(--emerald-soft); color: var(--emerald); font-weight: 700; }
 
-    /* Modal */
-    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal.open { display: flex; }
     .modal-box { width: 100%; max-width: 500px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 18px; padding: 20px; max-height: 86vh; overflow-y: auto; }
 
@@ -248,30 +250,31 @@
   <div id="pinModal" class="modal">
     <div class="modal-box" style="max-width:360px;text-align:center;">
       <h3 class="font-serif" style="margin:0 0 6px;">Director PIN Lock</h3>
-      <p style="margin:0 0 12px;font-size:13px;color:var(--ink-muted);">Enter 4-digit PIN</p>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" class="inp num" style="text-align:center;font-size:22px;letter-spacing:0.4em;margin-bottom:10px;" />
-      <button id="pinSubmitBtn" class="btn btn-primary" style="width:100%;">Unlock</button>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--ink-muted);">Enter your 4-digit privacy PIN to unlock</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" class="inp num" style="text-align:center;font-size:22px;letter-spacing:0.4em;margin-bottom:8px;" onkeydown="if(event.key==='Enter')verifyPin()" />
+      <div id="pinError" class="hidden" style="color:var(--red);font-size:12.5px;font-weight:600;margin-bottom:8px;">Incorrect PIN. Please try again.</div>
+      <button id="pinSubmitBtn" class="btn btn-primary" style="width:100%;" onclick="verifyPin()">Unlock</button>
     </div>
   </div>
 
-  <div class="shell">
+  <div id="appRoot" class="shell">
     <!-- Desktop Left Rail -->
     <aside class="rail">
       <div>
         <div class="rail-brand">
           <div class="font-serif" style="font-size:17px;font-weight:700;">V-CONTROL BOS</div>
-          <div style="font-size:11px;color:var(--gold);font-weight:700;margin-top:2px;">v6.6 · PROPRIETORSHIP</div>
+          <div style="font-size:11px;color:var(--gold);font-weight:700;margin-top:2px;">v6.7 · GUIDING LIGHT</div>
         </div>
         <nav class="rail-nav">
-          <button data-tab="cockpit" class="rail-btn active" onclick="switchTab('cockpit')">1. Cockpit</button>
+          <button data-tab="cockpit" class="rail-btn active" onclick="switchTab('cockpit')">1. Guiding Cockpit</button>
           <button data-tab="numbers" class="rail-btn" onclick="switchTab('numbers')">2. My Numbers &amp; Tally</button>
-          <button data-tab="sim" class="rail-btn" onclick="switchTab('sim')">3. What-If</button>
+          <button data-tab="sim" class="rail-btn" onclick="switchTab('sim')">3. What-If Projection</button>
           <button data-tab="log" class="rail-btn" onclick="switchTab('log')">4. Board Pack</button>
         </nav>
       </div>
       <div class="rail-meta">
-        <div style="font-weight:700;color:var(--rail-ink);margin-bottom:2px;">True Mirror Flow</div>
-        <div>Today → Target → #1 Fix</div>
+        <div style="font-weight:700;color:var(--rail-ink);margin-bottom:2px;">True Mirror Beacon</div>
+        <div>Today → Corridor → #1 Fix</div>
       </div>
     </aside>
 
@@ -281,24 +284,34 @@
         <div class="topbar-inner">
           <div style="display:flex;align-items:center;gap:8px;min-width:0;">
             <span class="font-serif" style="font-weight:700;font-size:17px;white-space:nowrap;">V-CONTROL BOS</span>
-            <span class="badge-ver">v6.6</span>
+            <span class="badge-ver">v6.7</span>
           </div>
           <div class="controls">
             <button id="shellModeBtn" class="btn" onclick="toggleShellMode()">Auto</button>
             <button id="seatModeBtn" class="btn" onclick="toggleSeatMode()">2-Seat</button>
+            <button id="soundBtn" class="btn" onclick="toggleSound()" title="Toggle Chimes">Sound</button>
             <button class="btn" onclick="toggleTheme()" aria-label="Toggle Theme">Theme</button>
           </div>
         </div>
       </header>
 
       <main class="container stack">
-        <!-- TAB 1: COCKPIT (3-Card Layman Flow) -->
+        <!-- TAB 1: COCKPIT -->
         <section id="tab-cockpit" class="stack">
-          <!-- Card 1: Today vs Target -->
+          <!-- First-Time Empty Banner -->
+          <div id="emptyStateBanner" class="panel hidden" style="background:var(--gold-soft);border-color:var(--gold);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <strong>Welcome to V-CONTROL BOS v6.7</strong>
+              <div style="font-size:13px;color:var(--ink-muted);">Enter your real numbers in Tab 2, import a Tally sheet, or load sample distribution data to test the Guiding Light corridor.</div>
+            </div>
+            <button class="btn btn-primary" onclick="loadSampleData()">Load Sample Data</button>
+          </div>
+
+          <!-- Card 1: Guiding Light Beacon & True Mirror -->
           <div class="hero">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;">
               <div>
-                <div class="kpi-lbl" style="color:var(--gold);">Card 1 · Where You Stand Today</div>
+                <div class="kpi-lbl" style="color:var(--gold);">Guiding Light Beacon · True Mirror</div>
                 <h1 id="truthHeadline" class="font-serif" style="margin:4px 0 0;font-size:20px;line-height:1.3;"></h1>
               </div>
               <div style="display:flex;align-items:center;gap:6px;">
@@ -309,7 +322,7 @@
 
             <div class="kpi-row num">
               <div class="kpi-box">
-                <div class="kpi-lbl">Real Net Worth</div>
+                <div class="kpi-lbl">Audit Net Worth</div>
                 <div id="kpiAuditNW" class="kpi-val" style="color:var(--gold);"></div>
               </div>
               <div class="kpi-box">
@@ -317,49 +330,78 @@
                 <div id="kpiProjNW" class="kpi-val"></div>
               </div>
               <div class="kpi-box">
-                <div class="kpi-lbl">Gap to Target</div>
+                <div class="kpi-lbl">Gap &amp; Horizon Pace</div>
                 <div id="kpiGapVal" class="kpi-val"></div>
               </div>
               <div class="kpi-box">
-                <div class="kpi-lbl">Req. CAGR</div>
+                <div class="kpi-lbl">Req. vs Actual CAGR</div>
                 <div id="reqCagrText" class="kpi-val"></div>
               </div>
             </div>
             <p id="verdictReason" style="margin:12px 0 0;font-size:13px;color:var(--rail-muted);"></p>
           </div>
 
-          <!-- Card 2: #1 Fix This Month -->
+          <!-- Card 2: #1 Highest-Leverage Fix This Month -->
           <div class="panel">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
               <div>
-                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold);">Card 2 · #1 Move This Month</div>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold);">Guiding Action · #1 Move This Month</div>
                 <h2 id="topLeverTitle" class="font-serif" style="margin:2px 0 0;font-size:18px;"></h2>
               </div>
               <span id="topLeverGain" class="pill pill-gold num"></span>
             </div>
             <ol id="topLeverSteps" style="margin:0;padding-left:18px;font-size:13.5px;"></ol>
+            <div id="capCeilingNote" class="hidden" style="margin-top:8px;font-size:12px;color:var(--amber);font-weight:600;">Note: Compounding is at the 150%/yr safety ceiling, so incremental lever gains show ₹0 above cap.</div>
           </div>
 
-          <!-- Card 3: Trend Chart -->
+          <!-- Card 3: Guiding Light Corridor Chart -->
           <div class="panel">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
               <div style="display:flex;align-items:center;gap:6px;">
-                <h2 class="font-serif" style="margin:0;font-size:17px;">Card 3 · Target vs. Current Pace</h2>
+                <h2 id="chartCardTitle" class="font-serif" style="margin:0;font-size:17px;">Guiding Light Trajectory (Yr 0–5)</h2>
                 <button class="info-btn" onclick="openInfo('trajectory')">i</button>
               </div>
               <span id="paceBadge" class="pill pill-warn"></span>
             </div>
-            <div style="position:relative;height:240px;">
+            <div id="chartFallback" class="hidden" style="padding:18px;text-align:center;font-size:13px;color:var(--ink-muted);background:var(--surface-tint);border-radius:12px;">Chart offline (Chart.js unavailable). All numbers and projections below remain active.</div>
+            <div id="chartWrap" style="position:relative;height:245px;">
               <canvas id="trajectoryChart"></canvas>
+            </div>
+            <div id="milestoneStrip" class="kpi-row num" style="margin-top:12px;"></div>
+          </div>
+
+          <!-- Card 4: Pro Intelligent B2B Growth Playbook -->
+          <div class="panel stack">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h2 class="font-serif" style="margin:0;font-size:17px;">Pro B2B Distribution Growth Playbook</h2>
+              <span class="pill pill-ok">Applicable Methods</span>
+            </div>
+            <div class="grid-2" style="font-size:13px;">
+              <div class="panel" style="padding:12px;background:var(--surface-tint);">
+                <strong>1. Cash-Collected Commissions</strong>
+                <div style="color:var(--ink-muted);margin-top:3px;">Pay rep incentives on realized collections inside credit terms, not raw invoice volume—stops phantom sales via overdue dealer credit.</div>
+              </div>
+              <div class="panel" style="padding:12px;background:var(--surface-tint);">
+                <strong>2. Anchor + Focus Margin Ladder</strong>
+                <div style="color:var(--ink-muted);margin-top:3px;">Pair high-turn commodity SKUs with 15–25% higher-margin spares, attachments, or AMC kits to lift blended Net Margin without added warehouse rent.</div>
+              </div>
+              <div class="panel" style="padding:12px;background:var(--surface-tint);">
+                <strong>3. Credit-Tiered Dispatch Gates</strong>
+                <div style="color:var(--ink-muted);margin-top:3px;">Auto-hold new dispatches for &gt;60-day overdue dealers behind advance or OD clearance while rewarding &le;15-day payers with priority stock.</div>
+              </div>
+              <div class="panel" style="padding:12px;background:var(--surface-tint);">
+                <strong>4. Owner Drawings Compounding Lock</strong>
+                <div style="color:var(--ink-muted);margin-top:3px;">Cap monthly personal drawings inside realized after-tax profit so household withdrawals do not quietly cap your multi-year CAGR.</div>
+              </div>
             </div>
           </div>
 
-          <!-- Collapsible Boardroom Details (Hidden by default) -->
+          <!-- Collapsible Boardroom Details -->
           <div class="panel">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
               <div>
                 <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--ink-muted);">Optional Boardroom View</div>
-                <div class="font-serif" style="font-weight:700;font-size:16px;">6-Seat Scorecard, Drawings &amp; Personal Vault</div>
+                <div class="font-serif" style="font-weight:700;font-size:16px;">6-Seat Scorecard, Drawings Cost &amp; Personal Vault</div>
               </div>
               <button id="detailsToggleBtn" class="btn" onclick="toggleDetails()">Show boardroom details</button>
             </div>
@@ -370,7 +412,7 @@
                 <div class="panel" style="padding:12px;background:var(--surface-tint);">
                   <div class="lbl">Active Working Cap</div>
                   <div id="kpiActiveWC" style="font-size:16px;font-weight:800;"></div>
-                  <div class="lbl" style="margin-top:6px;">Total Debt</div>
+                  <div class="lbl" style="margin-top:6px;">Total Liabilities</div>
                   <div id="kpiDebt" style="font-size:15px;font-weight:700;color:var(--red);"></div>
                 </div>
                 <div class="panel" style="padding:12px;background:var(--surface-tint);">
@@ -394,13 +436,13 @@
               <div id="scorecardGrid" class="grid-2"></div>
               <div class="grid-2 num" style="font-size:13px;">
                 <div class="panel" style="padding:12px;background:var(--surface-tint);">
-                  <div style="display:flex;justify-content:space-between;"><span>Monthly Burn</span><strong id="huddleBreakEven"></strong></div>
+                  <div style="display:flex;justify-content:space-between;"><span>Monthly Fixed Burn</span><strong id="huddleBreakEven"></strong></div>
                   <div style="display:flex;justify-content:space-between;margin-top:4px;"><span>Daily Billing (300d)</span><strong id="huddleDailyBill"></strong></div>
                   <div style="display:flex;justify-content:space-between;margin-top:4px;"><span>Daily Collection</span><strong id="huddleDailyColl"></strong></div>
                 </div>
                 <div class="panel" style="padding:12px;background:var(--surface-tint);">
-                  <div style="display:flex;justify-content:space-between;"><span>Cash Cycle</span><strong id="cfoCycle"></strong></div>
-                  <div style="display:flex;justify-content:space-between;margin-top:4px;"><span>ROCE vs Debt</span><strong id="cfoRoceVsDebt"></strong></div>
+                  <div style="display:flex;justify-content:space-between;"><span>Cash Cycle (min 7d)</span><strong id="cfoCycle"></strong></div>
+                  <div style="display:flex;justify-content:space-between;margin-top:4px;"><span>ROCE vs Debt Cost</span><strong id="cfoRoceVsDebt"></strong></div>
                   <div class="seat6-only" style="display:flex;justify-content:space-between;margin-top:4px;"><span>COO OTIF</span><strong id="cooOtif"></strong></div>
                 </div>
               </div>
@@ -416,13 +458,13 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <div>
                 <h2 class="font-serif" style="margin:0;font-size:17px;">Guided Tally Checklist</h2>
-                <div style="font-size:12.5px;color:var(--ink-muted);">Pull from Balance Sheet (Alt+E → Excel) or verify manually.</div>
+                <div style="font-size:12.5px;color:var(--ink-muted);">Pull from Balance Sheet (Alt+E &rarr; Excel) or verify manually.</div>
               </div>
               <span id="tallyChecklistProgress" class="pill pill-ok num">0 / 5</span>
             </div>
             <div class="stack">
-              <label class="chk-row"><input type="checkbox" data-tally-chk="0" onchange="toggleTallyCheck(0)" /><div><strong>1. Capital Account</strong><div style="font-size:12px;color:var(--ink-muted);">Liabilities → Capital Account (opening &amp; closing).</div></div></label>
-              <label class="chk-row"><input type="checkbox" data-tally-chk="1" onchange="toggleTallyCheck(1)" /><div><strong>2. Current Assets</strong><div style="font-size:12px;color:var(--ink-muted);">Stock + Debtors + Cash/Bank → Working Capital.</div></div></label>
+              <label class="chk-row"><input type="checkbox" data-tally-chk="0" onchange="toggleTallyCheck(0)" /><div><strong>1. Capital Account</strong><div style="font-size:12px;color:var(--ink-muted);">Liabilities &rarr; Capital Account (opening &amp; closing).</div></div></label>
+              <label class="chk-row"><input type="checkbox" data-tally-chk="1" onchange="toggleTallyCheck(1)" /><div><strong>2. Current Assets</strong><div style="font-size:12px;color:var(--ink-muted);">Stock + Debtors + Cash/Bank &rarr; Working Capital.</div></div></label>
               <label class="chk-row"><input type="checkbox" data-tally-chk="2" onchange="toggleTallyCheck(2)" /><div><strong>3. Loans / CC-OD &amp; Fixed Assets</strong><div style="font-size:12px;color:var(--ink-muted);">Bank OD/CC utilized, drawing power, and fixed assets.</div></div></label>
               <label class="chk-row"><input type="checkbox" data-tally-chk="3" onchange="toggleTallyCheck(3)" /><div><strong>4. Duties &amp; Taxes</strong><div style="font-size:12px;color:var(--ink-muted);">GST, TDS, and advance-tax reserve.</div></div></label>
               <label class="chk-row"><input type="checkbox" data-tally-chk="4" onchange="toggleTallyCheck(4)" /><div><strong>5. Overdue Credit (&gt;30d) &amp; Drawings</strong><div style="font-size:12px;color:var(--ink-muted);">Stuck receivables + monthly household draw.</div></div></label>
@@ -434,7 +476,7 @@
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
               <div>
                 <h2 class="font-serif" style="margin:0;font-size:17px;">Import Excel / CSV / JSON</h2>
-                <div style="font-size:12.5px;color:var(--ink-muted);">Parsed privately in your browser.</div>
+                <div style="font-size:12.5px;color:var(--ink-muted);">Parsed &amp; sanitized locally in your browser.</div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
                 <label class="btn btn-primary" style="cursor:pointer;">Import File<input type="file" accept=".xlsx,.xls,.csv,.json" class="hidden" onchange="handleUniversalImport(event)" /></label>
@@ -444,10 +486,10 @@
             </div>
           </div>
 
-          <!-- Core Goal -->
+          <!-- Core Goal & Tax -->
           <div class="panel stack">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <h2 class="font-serif" style="margin:0;font-size:17px;">Goal &amp; Ring-Fence</h2>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <h2 class="font-serif" style="margin:0;font-size:17px;">Goal, Tax Drag &amp; Ring-Fence</h2>
               <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;">
                 <input id="ringFenceToggle" type="checkbox" onchange="saveAndRender()" /> Ring-Fence Personal Vault
               </label>
@@ -482,7 +524,10 @@
 
           <!-- Owner & Balance Sheet -->
           <div class="panel stack">
-            <h2 class="font-serif" style="margin:0;font-size:17px;">Capital, Debt &amp; Operations</h2>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <h2 class="font-serif" style="margin:0;font-size:17px;">Capital, Debt &amp; Operations</h2>
+              <span style="font-size:12px;color:var(--ink-muted);">Untick "Tracked" to flag a Blind Spot</span>
+            </div>
             <div class="grid-2">
               <div><div class="lbl"><span>Opening Capital (₹)</span><button class="info-btn" onclick="openInfo('capitalAccount')">i</button></div><input id="openingCapital" type="number" class="inp num" onchange="saveAndRender()" /></div>
               <div><div class="lbl"><span>Monthly Drawings (₹)</span><button class="info-btn" onclick="openInfo('drawingsCost')">i</button></div><input id="monthlyDrawings" type="number" class="inp num" onchange="saveAndRender()" /></div>
@@ -493,11 +538,32 @@
               <div><div class="lbl"><span>Loans &amp; CC/OD Used (₹)</span><button class="info-btn" onclick="openInfo('ccodAlert')">i</button></div><input id="totalDebt" type="number" class="inp num" onchange="saveAndRender()" /></div>
               <div><div class="lbl"><span>CC/OD Drawing Power (₹)</span></div><input id="drawingPower" type="number" class="inp num" onchange="saveAndRender()" /></div>
               <div><div class="lbl"><span>Debt Interest (%)</span></div><input id="debtInterest" type="number" step="0.5" class="inp num" onchange="saveAndRender()" /></div>
-              <div><div class="lbl"><span>Stuck Leakage (₹)</span><button class="info-btn" onclick="openInfo('leakage')">i</button></div><input id="leakageAmount" type="number" class="inp num" onchange="saveAndRender()" /></div>
-              <div><div class="lbl"><span>Net Margin (%)</span><button class="info-btn" onclick="openInfo('margin')">i</button></div><input id="netMargin" type="number" step="0.5" class="inp num" onchange="saveAndRender()" /></div>
-              <div><div class="lbl"><span>Reinvestment (%)</span></div><input id="reinvestRate" type="number" step="5" class="inp num" onchange="saveAndRender()" /></div>
               <div>
-                <div class="lbl"><span>Inv / Rec / Pay Days</span></div>
+                <div class="lbl">
+                  <span>Stuck Leakage (₹)</span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;"><label style="font-size:11px;cursor:pointer;"><input id="trackLeak" type="checkbox" onchange="saveAndRender()" /> Tracked</label><button class="info-btn" onclick="openInfo('leakage')">i</button></span>
+                </div>
+                <input id="leakageAmount" type="number" class="inp num" onchange="saveAndRender()" />
+              </div>
+              <div>
+                <div class="lbl">
+                  <span>Net Margin (%)</span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;"><label style="font-size:11px;cursor:pointer;"><input id="trackMargin" type="checkbox" onchange="saveAndRender()" /> Tracked</label><button class="info-btn" onclick="openInfo('margin')">i</button></span>
+                </div>
+                <input id="netMargin" type="number" step="0.5" class="inp num" onchange="saveAndRender()" />
+              </div>
+              <div>
+                <div class="lbl">
+                  <span>Reinvestment (%)</span>
+                  <label style="font-size:11px;cursor:pointer;"><input id="trackReinvest" type="checkbox" onchange="saveAndRender()" /> Tracked</label>
+                </div>
+                <input id="reinvestRate" type="number" step="5" class="inp num" onchange="saveAndRender()" />
+              </div>
+              <div>
+                <div class="lbl">
+                  <span>Inv / Rec / Pay Days (min 7d cycle)</span>
+                  <label style="font-size:11px;cursor:pointer;"><input id="trackCycle" type="checkbox" onchange="saveAndRender()" /> Tracked</label>
+                </div>
                 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
                   <input id="invDays" type="number" class="inp num" onchange="saveAndRender()" />
                   <input id="recDays" type="number" class="inp num" onchange="saveAndRender()" />
@@ -505,6 +571,8 @@
                 </div>
               </div>
               <div><div class="lbl"><span>Monthly Burn + EMI (₹)</span></div><input id="monthlyBurn" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Tax &amp; Statutory Reserve (₹)</span></div><input id="taxReserve" type="number" class="inp num" onchange="saveAndRender()" /></div>
+              <div><div class="lbl"><span>Supply Reliability</span></div><select id="supplyStatus" class="inp" onchange="saveAndRender()"><option>Ready to Scale</option><option>Occasional Stockouts</option><option>Capped / Irregular</option></select></div>
             </div>
           </div>
 
@@ -512,9 +580,7 @@
           <div class="panel stack seat6-only">
             <h2 class="font-serif" style="margin:0;font-size:17px;">COO · CA · HR Continuity</h2>
             <div class="grid-2">
-              <div><div class="lbl"><span>Tax Reserve (₹)</span></div><input id="taxReserve" type="number" class="inp num" onchange="saveAndRender()" /></div>
               <div><div class="lbl"><span>COO OTIF (%)</span></div><input id="otifRate" type="number" class="inp num" onchange="saveAndRender()" /></div>
-              <div><div class="lbl"><span>Supply Status</span></div><select id="supplyStatus" class="inp" onchange="saveAndRender()"><option>Ready to Scale</option><option>Occasional Stockouts</option><option>Capped / Irregular</option></select></div>
               <div><div class="lbl"><span>Top-5 Dealer Share (%)</span></div><input id="top5DealerShare" type="number" class="inp num" onchange="saveAndRender()" /></div>
               <div><div class="lbl"><span>Payroll % of GP</span></div><input id="payrollRatio" type="number" class="inp num" onchange="saveAndRender()" /></div>
               <div><div class="lbl"><span>SPOF Backup</span></div><select id="spofStatus" class="inp" onchange="saveAndRender()"><option value="Covered">Covered</option><option value="Partial">Partial</option><option value="Single-Point">Single-Point</option></select></div>
@@ -526,21 +592,21 @@
         <section id="tab-sim" class="hidden stack">
           <div class="panel stack">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <h2 class="font-serif" style="margin:0;font-size:18px;">What-If Simulator</h2>
+              <h2 class="font-serif" style="margin:0;font-size:18px;">What-If Projection Simulator</h2>
               <button class="btn" onclick="resetSim()">Reset</button>
             </div>
             <div class="stack" style="font-size:13px;">
               <div><div style="display:flex;justify-content:space-between;"><span>Net Margin Delta (%)</span><strong id="simMarginVal" class="num"></strong></div><input id="simMargin" type="range" min="-3" max="6" step="0.5" value="0" style="width:100%;" oninput="render()" /></div>
-              <div><div style="display:flex;justify-content:space-between;"><span>Cash Cycle Shift (Days)</span><strong id="simCycleVal" class="num"></strong></div><input id="simCycle" type="range" min="-30" max="20" step="2" value="0" style="width:100%;" oninput="render()" /></div>
+              <div><div style="display:flex;justify-content:space-between;"><span>Cash Cycle Shift (Days, min 7d floor)</span><strong id="simCycleVal" class="num"></strong></div><input id="simCycle" type="range" min="-30" max="20" step="2" value="0" style="width:100%;" oninput="render()" /></div>
               <div><div style="display:flex;justify-content:space-between;"><span>Leakage Recovery (%)</span><strong id="simLeakVal" class="num"></strong></div><input id="simLeak" type="range" min="0" max="100" step="5" value="0" style="width:100%;" oninput="render()" /></div>
-              <div><div style="display:flex;justify-content:space-between;"><span>Reinvestment Delta (%)</span><strong id="simReinvVal" class="num"></strong></div><input id="simReinv" type="range" min="-20" max="30" step="5" value="0" style="width:100%;" oninput="render()" /></div>
+              <div><div style="display:flex;justify-content:space-between;"><span>Reinvestment Delta (%)</span><strong id="simReinvVal" class="num"></strong></div><input id="simReinv" type="range" min="-20" max="25" step="5" value="0" style="width:100%;" oninput="render()" /></div>
               <div><div style="display:flex;justify-content:space-between;"><span>Debt Prepayment (₹ Lakh)</span><strong id="simDebtVal" class="num"></strong></div><input id="simDebtPay" type="range" min="0" max="25" step="1" value="0" style="width:100%;" oninput="render()" /></div>
             </div>
             <div class="kpi-row num">
-              <div class="panel" style="padding:12px;background:var(--surface-tint);"><div class="lbl">Current Yr N</div><div id="simCurrYrN" style="font-size:17px;font-weight:800;"></div></div>
-              <div class="panel" style="padding:12px;background:var(--surface-tint);"><div class="lbl">Simulated Yr N</div><div id="simNewYrN" style="font-size:17px;font-weight:800;color:var(--emerald);"></div></div>
+              <div class="panel" style="padding:12px;background:var(--surface-tint);"><div id="simCurrLbl" class="lbl">Current Yr 5</div><div id="simCurrYrN" style="font-size:17px;font-weight:800;"></div></div>
+              <div class="panel" style="padding:12px;background:var(--surface-tint);"><div id="simNewLbl" class="lbl">Simulated Yr 5</div><div id="simNewYrN" style="font-size:17px;font-weight:800;color:var(--emerald);"></div></div>
               <div class="panel" style="padding:12px;background:var(--surface-tint);"><div class="lbl">Net Gain</div><div id="simDelta" style="font-size:17px;font-weight:800;"></div></div>
-              <div class="panel" style="padding:12px;background:var(--surface-tint);"><div class="lbl">Timeline</div><div id="simMonths" style="font-size:17px;font-weight:800;"></div></div>
+              <div class="panel" style="padding:12px;background:var(--surface-tint);"><div class="lbl">Goal Timeline</div><div id="simMonths" style="font-size:17px;font-weight:800;"></div></div>
             </div>
           </div>
         </section>
@@ -589,7 +655,7 @@
           </div>
         </section>
 
-        <footer style="text-align:center;font-size:11.5px;color:var(--ink-muted);">V-CONTROL BOS · v6.6 · Proprietorship True Mirror</footer>
+        <footer style="text-align:center;font-size:11.5px;color:var(--ink-muted);">V-CONTROL BOS · v6.7 · Guiding Light &amp; True Mirror</footer>
       </main>
     </div>
   </div>
@@ -602,37 +668,49 @@
   </nav>
 
   <script>
-    const APP_VERSION = 'v6.6';
-    const STORAGE_KEY = 'vcontrol_bos_v66_state';
-    const CLOUD_CFG_KEY = 'vcontrol_bos_v66_cloud';
-    const QUEUE_KEY = 'vcontrol_bos_v66_queue';
+    const APP_VERSION = 'v6.7';
+    const STORAGE_KEY = 'vcontrol_bos_v67_state';
+    const CLOUD_CFG_KEY = 'vcontrol_bos_v67_cloud';
+    const QUEUE_KEY = 'vcontrol_bos_v67_queue';
 
     const INFO = {
-      verdict: { title: 'Board Verdict', meaning: 'Monthly command based on solvency, CC/OD buffer, and continuity.', formula: 'POLICY BREACH if insolvent/OD negative; DEFEND if ROCE < Debt Cost; else ATTACK.', why: 'Prevents scaling into a cash or bank-limit trap.' },
-      trajectory: { title: 'Compounding Trajectory', meaning: 'Compares your required target path against your current compounding speed.', formula: 'Target(t) = Start × (Target/Start)^(t/N)', why: 'Shows early whether you will hit your goal on time.' },
+      verdict: { title: 'Guiding Light Verdict', meaning: 'Monthly command based on solvency, CC/OD buffer, tax-adjusted compounding, and continuity.', formula: 'POLICY BREACH if insolvent/OD negative; DEFEND if ROCE < Debt Cost; OPTIMIZE if Margin < 10%; else ATTACK.', why: 'Prevents scaling into a cash or bank-limit trap.' },
+      trajectory: { title: 'Guiding Light Trajectory', meaning: 'Compares your required milestone corridor against your tax-adjusted compounding speed.', formula: 'Target(t) = Start × (Target/Start)^(t/N); Pace(t) = Start × (1 + r)^t', why: 'Shows early whether you will hit your target on time.' },
       capitalAccount: { title: 'Capital Account', meaning: 'Opening capital plus retained profit minus personal drawings.', formula: 'Opening + Retained − Drawings', why: 'Shows how household draws affect ownership.' },
       drawingsCost: { title: 'Drawings 5Y Cost', meaning: 'Compounded value foregone by taking monthly personal draws.', formula: 'Annual Draws × [((1+r)^5 − 1) / r]', why: 'Makes personal draw discipline visible.' },
       targetCap: { title: 'Target Capital', meaning: 'Your multi-year business net worth target.', formula: 'Default ₹2.00 Cr', why: 'Anchors required CAGR.' },
       horizon: { title: 'Horizon (Years)', meaning: 'Years to reach your target.', formula: 'Default 5 years', why: 'Sets pace pressure.' },
-      taxRate: { title: 'Effective Tax Rate', meaning: 'Income/advance tax drag on retained earnings.', formula: 'Retention × (1 − Tax%)', why: 'Avoids inflated 5-year projections.' },
-      trueNetWorth: { title: 'Real Net Worth', meaning: 'Business working capital + fixed assets minus debt, tax reserve, and 50% leakage.', formula: '(WC + Fixed) − Debt − Tax − 0.5×Leakage', why: 'Separates real equity from bank OD.' },
+      taxRate: { title: 'Effective Tax Rate', meaning: 'Income/advance tax drag on retained earnings.', formula: 'After-Tax Retention = Reinvest% × (1 − Tax%)', why: 'Avoids inflated multi-year projections.' },
+      trueNetWorth: { title: 'Audit Net Worth', meaning: 'Business working capital + fixed assets minus debt, tax reserve, and 50% leakage.', formula: '(WC + Fixed) − Debt − Tax − 0.5×Leakage', why: 'Separates real equity from bank OD.' },
       ccodAlert: { title: 'CC/OD Cushion', meaning: 'Remaining bank drawing power after debt and leakage.', formula: 'DP − (Debt + 0.5×Leakage)', why: 'Warns before bank DP cuts.' },
       leakage: { title: 'Stuck Leakage', meaning: 'Overdue receivables (>30d), dead stock, or stuck advances.', formula: 'Active WC = WC − Leakage', why: 'Freeing stuck cash is the fastest funding.' },
       margin: { title: 'Net Margin (%)', meaning: 'Net profit per rupee of billing.', formula: 'Net Profit / Sales', why: 'Primary compounding multiplier.' }
     };
 
+    // Clean initial state (no fake data pre-filled; sample data requires confirmation)
     const DEFAULTS = {
-      dark: false, shellMode: 'auto', seatMode: '2', showDetails: false,
+      dark: false, shellMode: 'auto', seatMode: '2', showDetails: false, soundOn: true,
       tallyChecklist: [false,false,false,false,false],
+      trackMargin: true, trackCycle: true, trackLeak: true, trackReinvest: true,
       pin: '', ringFenceToggle: true,
+      targetCapital: 20000000, horizonYears: 5, taxRate: 25,
+      openingCapital: 0, monthlyDrawings: 0, personalAssets: 0, personalDebt: 0,
+      businessCapital: 0, fixedAssets: 0, totalDebt: 0, drawingPower: 0,
+      debtInterest: 10.5, leakageAmount: 0, netMargin: 0, reinvestRate: 75,
+      invDays: 30, recDays: 45, payDays: 15, monthlyBurn: 0,
+      taxReserve: 0, otifRate: 95, supplyStatus: 'Ready to Scale',
+      top5DealerShare: 40, payrollRatio: 25, spofStatus: 'Covered',
+      clientUpdatedAt: '', logs: []
+    };
+
+    const SAMPLE_DATA = {
       targetCapital: 20000000, horizonYears: 5, taxRate: 25,
       openingCapital: 2500000, monthlyDrawings: 60000, personalAssets: 4500000, personalDebt: 1200000,
       businessCapital: 3500000, fixedAssets: 800000, totalDebt: 1400000, drawingPower: 1800000,
       debtInterest: 10.5, leakageAmount: 550000, netMargin: 11, reinvestRate: 75,
       invDays: 28, recDays: 42, payDays: 18, monthlyBurn: 220000,
       taxReserve: 180000, otifRate: 93, supplyStatus: 'Ready to Scale',
-      top5DealerShare: 44, payrollRatio: 28, spofStatus: 'Partial',
-      clientUpdatedAt: '', logs: []
+      top5DealerShare: 44, payrollRatio: 28, spofStatus: 'Partial'
     };
 
     let state = loadState();
@@ -641,20 +719,62 @@
     let sb = null;
     let pushTimer = null;
 
-    function loadState() {
-      try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
-      catch { return { ...DEFAULTS }; }
+    function deepMergeDefaults(raw) {
+      const merged = { ...DEFAULTS };
+      if (!raw || typeof raw !== 'object') return merged;
+      Object.keys(DEFAULTS).forEach(k => {
+        const defVal = DEFAULTS[k];
+        const val = raw[k];
+        if (typeof defVal === 'number') {
+          merged[k] = (typeof val === 'number' && Number.isFinite(val)) ? val : defVal;
+        } else if (typeof defVal === 'boolean') {
+          merged[k] = typeof val === 'boolean' ? val : defVal;
+        } else if (typeof defVal === 'string') {
+          merged[k] = typeof val === 'string' ? val : defVal;
+        } else if (Array.isArray(defVal)) {
+          merged[k] = Array.isArray(val) ? val : [...defVal];
+        }
+      });
+      return merged;
     }
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        return deepMergeDefaults(raw);
+      } catch {
+        return { ...DEFAULTS };
+      }
+    }
+
     function persist(cloud = true) {
       state.clientUpdatedAt = new Date().toISOString();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
       if (cloud) scheduleCloudPush();
     }
+
     function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg; el.classList.add('show');
-      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2400);
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2500);
     }
+
+    function chime(freq = 540, ms = 70) {
+      if (!state.soundOn) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const c = new Ctx();
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.04, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + ms / 1000);
+        o.connect(g); g.connect(c.destination);
+        o.start(); o.stop(c.currentTime + ms / 1000);
+      } catch {}
+    }
+
     function fmtINR(v) {
       const n = Number.isFinite(v) ? v : 0;
       const sign = n < 0 ? '-' : '';
@@ -664,12 +784,17 @@
       return `${sign}₹${Math.round(a).toLocaleString('en-IN')}`;
     }
 
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
     function applyShell() {
       document.documentElement.setAttribute('data-theme', state.dark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-shell', state.shellMode || 'auto');
       document.getElementById('shellModeBtn').textContent = (state.shellMode || 'auto').charAt(0).toUpperCase() + (state.shellMode || 'auto').slice(1);
       const isSix = state.seatMode === '6';
       document.getElementById('seatModeBtn').textContent = isSix ? '6-Seat' : '2-Seat';
+      document.getElementById('soundBtn').textContent = state.soundOn ? 'Sound: On' : 'Sound: Off';
       document.querySelectorAll('.seat6-only').forEach(e => e.classList.toggle('hidden', !isSix));
       document.getElementById('detailsPanel').classList.toggle('hidden', !state.showDetails);
       document.getElementById('detailsToggleBtn').textContent = state.showDetails ? 'Hide details' : 'Show boardroom details';
@@ -683,15 +808,16 @@
       document.getElementById('tallyChecklistProgress').textContent = `${done} / 5`;
     }
 
-    function toggleTheme() { state.dark = !state.dark; persist(false); applyShell(); render(); }
+    function toggleTheme() { state.dark = !state.dark; persist(false); applyShell(); render(); chime(480); }
+    function toggleSound() { state.soundOn = !state.soundOn; persist(false); applyShell(); if (state.soundOn) chime(620); }
     function toggleShellMode() {
       const order = ['auto','mobile','desktop'];
       state.shellMode = order[(order.indexOf(state.shellMode||'auto')+1)%3];
       persist(false); applyShell(); render(); toast(`View: ${state.shellMode}`);
     }
-    function toggleSeatMode() { state.seatMode = state.seatMode === '6' ? '2' : '6'; persist(); applyShell(); render(); }
+    function toggleSeatMode() { state.seatMode = state.seatMode === '6' ? '2' : '6'; persist(); applyShell(); render(); chime(520); }
     function toggleDetails() { state.showDetails = !state.showDetails; persist(false); applyShell(); }
-    function toggleTallyCheck(i) { state.tallyChecklist[i] = !state.tallyChecklist[i]; persist(false); applyShell(); }
+    function toggleTallyCheck(i) { state.tallyChecklist[i] = !state.tallyChecklist[i]; persist(false); applyShell(); chime(600, 45); }
 
     function syncInputs() {
       ['targetCapital','horizonYears','taxRate','openingCapital','monthlyDrawings','personalAssets','personalDebt',
@@ -701,7 +827,10 @@
         const el = document.getElementById(id);
         if (el) el.value = state[id];
       });
-      document.getElementById('ringFenceToggle').checked = !!state.ringFenceToggle;
+      ['ringFenceToggle','trackMargin','trackCycle','trackLeak','trackReinvest'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = !!state[id];
+      });
     }
 
     function readInputs() {
@@ -715,7 +844,9 @@
       state.horizonYears = Math.max(1, Math.min(15, state.horizonYears || 5));
       state.supplyStatus = document.getElementById('supplyStatus').value;
       state.spofStatus = document.getElementById('spofStatus').value;
-      state.ringFenceToggle = document.getElementById('ringFenceToggle').checked;
+      ['ringFenceToggle','trackMargin','trackCycle','trackLeak','trackReinvest'].forEach(id => {
+        state[id] = document.getElementById(id).checked;
+      });
     }
 
     function saveAndRender() { readInputs(); persist(); render(); }
@@ -731,18 +862,24 @@
       const cap = Math.max(0, s.businessCapital || 0);
       const fixed = Math.max(0, s.fixedAssets || 0);
       const debt = Math.max(0, s.totalDebt || 0);
-      const tax = Math.max(0, s.taxReserve || 0);
+      const taxRes = Math.max(0, s.taxReserve || 0);
       const leak = Math.max(0, Math.min(s.leakageAmount || 0, cap + fixed));
       const activeWC = Math.max(0, cap - leak);
-      const auditNW = (cap + fixed) - debt - tax - 0.5 * leak;
+      const auditNW = (cap + fixed) - debt - taxRes - 0.5 * leak;
       const insolvent = auditNW <= 0;
+      // 7-day floor matching BOS v6.2
       const cycle = Math.max(7, (s.invDays||0) + (s.recDays||0) - (s.payDays||0));
       const rot = 365 / cycle;
       const roce = (s.netMargin / 100) * rot * (activeWC / Math.max(1, cap));
-      const ret = Math.max(0, Math.min(1, (s.reinvestRate||0)/100)) * (1 - Math.min(0.5, Math.max(0, (s.taxRate||0)/100)));
-      const rate = s.reinvestRate <= 0 ? 0 : Math.max(-0.35, Math.min(1.5, roce * ret));
-      const projYrN = insolvent ? auditNW - s.monthlyDrawings * 12 * s.horizonYears : auditNW * Math.pow(1 + rate, s.horizonYears);
-      const reqCagr = insolvent ? null : Math.pow(Math.max(1, s.targetCapital) / auditNW, 1 / s.horizonYears) - 1;
+      // Tax drag multiplier (1 - taxRate%)
+      const taxFactor = 1 - Math.min(0.5, Math.max(0, (s.taxRate||0)/100));
+      const ret = Math.max(0, Math.min(1, (s.reinvestRate||0)/100)) * taxFactor;
+      const rawRate = s.reinvestRate <= 0 ? 0 : roce * ret;
+      const hitCap = rawRate > 1.5;
+      const rate = s.reinvestRate <= 0 ? 0 : Math.max(-0.35, Math.min(1.5, rawRate));
+      const yrs = Math.max(1, s.horizonYears || 5);
+      const projYrN = insolvent ? auditNW - s.monthlyDrawings * 12 * yrs : auditNW * Math.pow(1 + rate, yrs);
+      const reqCagr = insolvent ? null : Math.pow(Math.max(1, s.targetCapital) / auditNW, 1 / yrs) - 1;
       const ccCushion = (s.drawingPower||0) - (debt + 0.5 * leak);
       const annualDraws = (s.monthlyDrawings||0) * 12;
       const closingCap = (s.openingCapital||0) + Math.max(0, auditNW * (s.netMargin/100) * ((s.reinvestRate||0)/100)) - annualDraws;
@@ -750,58 +887,88 @@
       const drawings5YCost = annualDraws * ((Math.pow(1+rDraw, 5)-1)/rDraw);
 
       let verdict = 'ATTACK';
-      let reason = 'Margin, cash flow, and bank buffer support steady compounding.';
-      if (insolvent || ccCushion < 0 || (s.seatMode === '6' && s.spofStatus === 'Single-Point')) {
+      let reason = 'Tax-adjusted margin, cash velocity, and bank buffer support steady compounding.';
+      if (cap === 0 && fixed === 0 && debt === 0) {
+        verdict = 'SETUP NEEDED';
+        reason = 'Add your balance-sheet numbers in Tab 2 or load sample data to activate your Guiding Light.';
+      } else if (insolvent || ccCushion < 0 || (s.seatMode === '6' && s.spofStatus === 'Single-Point')) {
         verdict = 'POLICY BREACH';
-        reason = ccCushion < 0 ? 'Bank CC/OD cushion is negative—stabilize DP first.' : 'Critical risk detected—pause drawings and fix continuity.';
+        reason = ccCushion < 0 ? 'Bank CC/OD cushion is negative—stabilize drawing power first.' : 'Critical risk detected—pause drawings and fix continuity.';
       } else if (roce * 100 < s.debtInterest || leak / Math.max(1, cap) >= 0.25) {
         verdict = 'DEFEND';
-        reason = 'Collections and debt paydown beat aggressive expansion right now.';
+        reason = 'Collections and OD debt paydown beat aggressive sales expansion right now.';
       } else if (s.netMargin < 10) {
         verdict = 'OPTIMIZE';
-        reason = 'Tighten margin and dealer terms before scaling.';
+        reason = 'Tighten blended margin and dealer terms before scaling.';
       }
-      return { cap, fixed, debt, leak, activeWC, auditNW, insolvent, cycle, rot, roce, rate, projYrN, reqCagr, ccCushion, closingCap, drawings5YCost, verdict, reason };
+      return { cap, fixed, debt, leak, activeWC, auditNW, insolvent, cycle, rot, roce, rate, hitCap, yrs, projYrN, reqCagr, ccCushion, closingCap, drawings5YCost, verdict, reason };
+    }
+
+    function timelineText(baseM, simM, target) {
+      if (baseM.insolvent || simM.insolvent || baseM.rate <= 0 || simM.rate <= 0 || target <= baseM.auditNW) return '—';
+      const y0 = Math.log(target / baseM.auditNW) / Math.log(1 + baseM.rate);
+      const y1 = Math.log(target / simM.auditNW) / Math.log(1 + simM.rate);
+      const diffMo = Math.round((y0 - y1) * 12);
+      if (diffMo === 0) return 'Same timeline';
+      return diffMo > 0 ? `${diffMo} mo earlier` : `${Math.abs(diffMo)} mo later`;
     }
 
     function render() {
       const m = compute();
       const s = state;
+      const yrs = m.yrs;
       const gap = s.targetCapital - m.projYrN;
+      const isEmpty = (s.businessCapital === 0 && s.fixedAssets === 0 && s.totalDebt === 0);
 
-      document.getElementById('truthHeadline').textContent = m.insolvent
-        ? `Real net worth is ${fmtINR(m.auditNW)} today — pause drawings first.`
-        : (gap <= 0
-            ? `Real net worth is ${fmtINR(m.auditNW)} today; on track for ${fmtINR(s.targetCapital)}.`
-            : `Real net worth is ${fmtINR(m.auditNW)} today; on pace for ${fmtINR(m.projYrN)} in ${s.horizonYears} yrs (${fmtINR(gap)} short).`);
+      document.getElementById('emptyStateBanner').classList.toggle('hidden', !isEmpty);
+      document.getElementById('kpiProjLabel').textContent = `Projected Yr ${yrs}`;
+      document.getElementById('chartCardTitle').textContent = `Guiding Light Trajectory (Yr 0–${yrs})`;
+      document.getElementById('simCurrLbl').textContent = `Current Yr ${yrs}`;
+      document.getElementById('simNewLbl').textContent = `Simulated Yr ${yrs}`;
+
+      document.getElementById('truthHeadline').textContent = isEmpty
+        ? 'Your Guiding Light is ready — enter your numbers or load sample data.'
+        : (m.insolvent
+            ? `Audit net worth is ${fmtINR(m.auditNW)} today — pause drawings and stabilize debt first.`
+            : (gap <= 0
+                ? `Audit net worth is ${fmtINR(m.auditNW)} today; on track for ${fmtINR(s.targetCapital)} in ${yrs} yrs.`
+                : `Audit net worth is ${fmtINR(m.auditNW)} today; on pace for ${fmtINR(m.projYrN)} in ${yrs} yrs (${fmtINR(gap)} behind target).`));
 
       const vb = document.getElementById('verdictBadge');
       vb.textContent = m.verdict;
-      vb.className = `pill ${m.verdict==='POLICY BREACH'?'pill-bad':(m.verdict==='DEFEND'||m.verdict==='OPTIMIZE'?'pill-warn':'pill-ok')}`;
+      vb.className = `pill ${m.verdict==='POLICY BREACH'?'pill-bad':(m.verdict==='SETUP NEEDED'?'pill-muted':(m.verdict==='DEFEND'||m.verdict==='OPTIMIZE'?'pill-warn':'pill-ok'))}`;
       document.getElementById('verdictReason').textContent = m.reason;
       document.getElementById('kpiAuditNW').textContent = fmtINR(m.auditNW);
-      document.getElementById('kpiProjLabel').textContent = `Projected Yr ${s.horizonYears}`;
       document.getElementById('kpiProjNW').textContent = fmtINR(m.projYrN);
-      document.getElementById('kpiGapVal').textContent = gap <= 0 ? 'Met' : fmtINR(gap);
-      document.getElementById('reqCagrText').textContent = m.reqCagr === null ? 'INSOLVENT' : `${(m.reqCagr*100).toFixed(1)}% CAGR`;
+      document.getElementById('kpiGapVal').textContent = isEmpty ? '—' : (gap <= 0 ? 'Goal Met' : fmtINR(gap));
+      document.getElementById('reqCagrText').textContent = m.reqCagr === null ? 'INSOLVENT' : `${(m.reqCagr*100).toFixed(1)}% vs ${(m.rate*100).toFixed(1)}%`;
 
-      const onTrack = !m.insolvent && gap <= 0;
+      const onTrack = !isEmpty && !m.insolvent && gap <= 0;
       const pb = document.getElementById('paceBadge');
-      pb.textContent = onTrack ? 'On Track' : 'Behind Target';
-      pb.className = `pill ${onTrack ? 'pill-ok' : 'pill-warn'}`;
+      pb.textContent = isEmpty ? 'Awaiting Data' : (onTrack ? 'On Track' : 'Behind Target');
+      pb.className = `pill ${isEmpty ? 'pill-muted' : (onTrack ? 'pill-ok' : 'pill-warn')}`;
 
       // Levers
       const levers = [
-        { name: 'Lift Net Margin +1.5%', gain: compute({netMargin:s.netMargin+1.5}).projYrN - m.projYrN, steps: ['Trim low-margin schemes','Re-price slow SKUs','Cut freight leaks'] },
-        { name: 'Cut Cash Cycle -10 Days', gain: compute({recDays:Math.max(0,s.recDays-10)}).projYrN - m.projYrN, steps: ['7-day overdue reminders','1% early-pay discount','Tie dispatch to cash'] },
-        { name: 'Recover 50% Leakage', gain: compute({leakageAmount:s.leakageAmount*0.5}).projYrN - m.projYrN, steps: ['Freeze >60d credit','Bundle dead stock','Settle advances'] },
-        { name: 'Prepay ₹3L Debt', gain: compute({totalDebt:Math.max(0,s.totalDebt-300000)}).projYrN - m.projYrN, steps: ['Sweep collections to OD','Cut highest rate first','Keep DP buffer'] }
+        { name: 'Lift Net Margin +1.5%', gain: compute({netMargin:s.netMargin+1.5}).projYrN - m.projYrN, steps: ['Trim low-margin dealer schemes','Push focus spares & attachments','Audit freight & delivery leaks'] },
+        { name: 'Cut Cash Cycle -10 Days', gain: compute({recDays:Math.max(0,s.recDays-10)}).projYrN - m.projYrN, steps: ['Enforce 7-day overdue reminders','Tie rep payout to collected cash','Gate >60d overdue dispatches'] },
+        { name: 'Recover 50% Leakage', gain: compute({leakageAmount:s.leakageAmount*0.5}).projYrN - m.projYrN, steps: ['Freeze >60d credit limits','Bundle slow-moving stock','Reclaim stuck vendor advances'] },
+        { name: 'Prepay ₹3 L Debt', gain: compute({totalDebt:Math.max(0,s.totalDebt-300000)}).projYrN - m.projYrN, steps: ['Sweep overdue collections to OD','Pay down highest-rate line first','Maintain DP cushion'] }
       ].sort((a,b)=>b.gain-a.gain);
       const top = levers[0];
       document.getElementById('topLeverTitle').textContent = top.name;
-      document.getElementById('topLeverGain').textContent = `+${fmtINR(top.gain)} Yr ${s.horizonYears}`;
-      document.getElementById('topLeverSteps').innerHTML = top.steps.map(x=>`<li>${x}</li>`).join('');
-      document.getElementById('leverRankList').innerHTML = levers.map((l,i)=>`<div class="panel" style="padding:10px;background:var(--surface-tint);display:flex;justify-content:space-between;font-size:12px;"><span>#${i+1} ${l.name}</span><strong class="num">${fmtINR(l.gain)}</strong></div>`).join('');
+      document.getElementById('topLeverGain').textContent = `+${fmtINR(top.gain)} Yr ${yrs}`;
+      document.getElementById('topLeverSteps').innerHTML = top.steps.map(x=>`<li>${esc(x)}</li>`).join('');
+      document.getElementById('capCeilingNote').classList.toggle('hidden', !(m.hitCap || top.gain <= 0 && !isEmpty));
+      document.getElementById('leverRankList').innerHTML = levers.map((l,i)=>`<div class="panel" style="padding:10px;background:var(--surface-tint);display:flex;justify-content:space-between;font-size:12px;"><span>#${i+1} ${esc(l.name)}</span><strong class="num">+${fmtINR(l.gain)}</strong></div>`).join('');
+
+      // Annual Guiding Light Milestone Strip
+      const milestones = Array.from({length: yrs}, (_, idx) => {
+        const y = idx + 1;
+        const tgt = m.insolvent ? s.targetCapital * (y / yrs) : m.auditNW * Math.pow(Math.max(1, s.targetCapital) / Math.max(1, m.auditNW), y / yrs);
+        return `<div class="panel" style="padding:10px;background:var(--surface-tint);"><div class="lbl">Yr ${y} Beacon</div><div style="font-size:14px;font-weight:800;">${fmtINR(tgt)}</div></div>`;
+      });
+      document.getElementById('milestoneStrip').innerHTML = milestones.slice(0, 4).join('');
 
       // Details
       document.getElementById('kpiActiveWC').textContent = fmtINR(m.activeWC);
@@ -815,19 +982,24 @@
       document.getElementById('personalExposureNote').textContent = `Ring-fenced from ROCE. Combined debt exposure: ${fmtINR(s.totalDebt + (s.ringFenceToggle?0:s.personalDebt))}.`;
 
       const alerts = [];
-      if (m.ccCushion < 200000) alerts.push(`<div class="panel" style="padding:10px 12px;background:var(--red-soft);font-size:12.5px;font-weight:600;">CC/OD Cushion low: ${fmtINR(m.ccCushion)}</div>`);
-      if (s.seatMode==='6' && s.spofStatus!=='Covered') alerts.push(`<div class="panel" style="padding:10px 12px;background:var(--amber-soft);font-size:12.5px;font-weight:600;">SPOF: ${s.spofStatus}</div>`);
+      if (!isEmpty && m.ccCushion < 200000) alerts.push(`<div class="panel" style="padding:10px 12px;background:var(--red-soft);font-size:12.5px;font-weight:600;">CC/OD Cushion low: ${fmtINR(m.ccCushion)}</div>`);
+      if (s.supplyStatus === 'Capped / Irregular') alerts.push(`<div class="panel" style="padding:10px 12px;background:var(--amber-soft);font-size:12.5px;font-weight:600;">Supply Capped / Irregular: Fix vendor fill rate before scaling sales.</div>`);
+      if (s.seatMode==='6' && s.spofStatus!=='Covered') alerts.push(`<div class="panel" style="padding:10px 12px;background:var(--amber-soft);font-size:12.5px;font-weight:600;">SPOF Continuity: ${esc(s.spofStatus)}</div>`);
       document.getElementById('alertsBox').innerHTML = alerts.join('');
 
       const seats = [
-        { s:'CEO', l:'Margin', ok:s.netMargin>=10 },
-        { s:'CFO', l:'Cycle', ok:m.cycle<=45 },
-        { s:'COO', l:'OTIF', ok:s.otifRate>=92 },
-        { s:'CA', l:'Leakage', ok:s.leakageAmount/Math.max(1,s.businessCapital)<0.15 },
-        { s:'HR', l:'Payroll', ok:s.payrollRatio<=35 },
-        { s:'SPOF', l:'Backup', ok:s.spofStatus==='Covered' }
+        { s:'CEO', l:'Margin', st: !s.trackMargin ? 'Blind Spot' : (s.netMargin>=10 ? 'Solid' : 'Watch') },
+        { s:'CFO', l:'Cycle', st: !s.trackCycle ? 'Blind Spot' : (m.cycle<=45 ? 'Solid' : 'Watch') },
+        { s:'CA', l:'Leakage', st: !s.trackLeak ? 'Blind Spot' : (s.leakageAmount/Math.max(1,s.businessCapital)<0.15 ? 'Solid' : 'Watch') },
+        { s:'OWNER', l:'Retention', st: !s.trackReinvest ? 'Blind Spot' : (s.reinvestRate>=75 && s.supplyStatus==='Ready to Scale' ? 'Solid' : 'Watch') },
+        { s:'COO', l:'OTIF', st: s.otifRate>=92 ? 'Solid' : 'Watch' },
+        { s:'HR', l:'Payroll', st: s.payrollRatio<=35 ? 'Solid' : 'Watch' }
       ];
-      document.getElementById('scorecardGrid').innerHTML = seats.map(x=>`<div class="panel" style="padding:10px;background:var(--surface-tint);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:10px;color:var(--ink-muted);font-weight:700;">${x.s}</div><div style="font-size:13px;font-weight:700;">${x.l}</div></div><span class="pill ${x.ok?'pill-ok':'pill-warn'}">${x.ok?'Solid':'Watch'}</span></div>`).join('');
+      document.getElementById('scorecardGrid').innerHTML = seats.map(x => {
+        const cls = x.st==='Solid' ? 'pill-ok' : (x.st==='Blind Spot' ? 'pill-muted' : 'pill-warn');
+        return `<div class="panel" style="padding:10px;background:var(--surface-tint);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:10px;color:var(--ink-muted);font-weight:700;">${x.s}</div><div style="font-size:13px;font-weight:700;">${x.l}</div></div><span class="pill ${cls}">${x.st}</span></div>`;
+      }).join('');
+
       const burnYr = s.monthlyBurn * 12;
       document.getElementById('huddleBreakEven').textContent = fmtINR(s.monthlyBurn);
       document.getElementById('huddleDailyBill').textContent = fmtINR(burnYr/300);
@@ -836,7 +1008,7 @@
       document.getElementById('cfoRoceVsDebt').textContent = `${(m.roce*100).toFixed(1)}% vs ${s.debtInterest}%`;
       document.getElementById('cooOtif').textContent = `${s.otifRate}%`;
 
-      // Sim
+      // Simulator
       const dm = +document.getElementById('simMargin').value || 0;
       const dc = +document.getElementById('simCycle').value || 0;
       const rl = +document.getElementById('simLeak').value || 0;
@@ -847,111 +1019,317 @@
       document.getElementById('simLeakVal').textContent = `${rl}%`;
       document.getElementById('simReinvVal').textContent = `${dr>=0?'+':''}${dr}%`;
       document.getElementById('simDebtVal').textContent = `₹${dd} L`;
-      const sim = compute({ netMargin:s.netMargin+dm, recDays:Math.max(0,s.recDays+dc), leakageAmount:s.leakageAmount*(1-rl/100), reinvestRate:Math.max(0,Math.min(100,s.reinvestRate+dr)), totalDebt:Math.max(0,s.totalDebt-dd*1e5) });
+      const sim = compute({
+        netMargin: s.netMargin + dm,
+        recDays: Math.max(0, s.recDays + dc),
+        leakageAmount: s.leakageAmount * (1 - rl / 100),
+        reinvestRate: Math.max(0, Math.min(100, s.reinvestRate + dr)),
+        totalDebt: Math.max(0, s.totalDebt - dd * 1e5)
+      });
       document.getElementById('simCurrYrN').textContent = fmtINR(m.projYrN);
       document.getElementById('simNewYrN').textContent = fmtINR(sim.projYrN);
       const d = sim.projYrN - m.projYrN;
       document.getElementById('simDelta').textContent = `${d>=0?'+':''}${fmtINR(d)}`;
-      const y0 = (m.auditNW>0 && m.rate>0 && s.targetCapital>m.auditNW) ? Math.log(s.targetCapital/m.auditNW)/Math.log(1+m.rate) : null;
-      const y1 = (sim.auditNW>0 && sim.rate>0 && s.targetCapital>sim.auditNW) ? Math.log(s.targetCapital/sim.auditNW)/Math.log(1+sim.rate) : null;
-      document.getElementById('simMonths').textContent = (y0&&y1) ? `${Math.round((y0-y1)*12)} mo` : '—';
+      document.getElementById('simMonths').textContent = timelineText(m, sim, s.targetCapital);
 
-      // Chart
-      const labels = Array.from({length:s.horizonYears+1},(_,i)=>`Yr ${i}`);
-      const targetSeries = labels.map((_,i)=> m.insolvent ? s.targetCapital*(i/s.horizonYears) : m.auditNW*Math.pow(Math.max(1,s.targetCapital)/Math.max(1,m.auditNW),i/s.horizonYears));
-      const paceSeries = labels.map((_,i)=> m.insolvent ? m.auditNW - s.monthlyDrawings*12*i : m.auditNW*Math.pow(1+m.rate,i));
-      const simSeries = labels.map((_,i)=> sim.insolvent ? sim.auditNW - s.monthlyDrawings*12*i : sim.auditNW*Math.pow(1+sim.rate,i));
-      if (chart) chart.destroy();
-      chart = new Chart(document.getElementById('trajectoryChart'), {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [
-            { label:'Target', data:targetSeries, borderColor:s.dark?'#F5F2EA':'#10241C', borderDash:[5,5], pointRadius:2 },
-            { label:'Current Pace', data:paceSeries, borderColor:s.dark?'#E0BE6D':'#8F6822', fill:true, backgroundColor:'rgba(143,104,34,0.12)', pointRadius:2 },
-            { label:'Simulated', data:simSeries, borderColor:s.dark?'#34D399':'#14533A', pointRadius:2 }
-          ]
-        },
-        options: { responsive:true, maintainAspectRatio:false, scales:{ y:{ ticks:{ callback:v=>fmtINR(v) } } } }
-      });
+      // Chart (Safe guard if Chart.js CDN failed + smooth in-place update without flicker)
+      if (typeof Chart === 'undefined') {
+        document.getElementById('chartWrap').classList.add('hidden');
+        document.getElementById('chartFallback').classList.remove('hidden');
+      } else {
+        document.getElementById('chartWrap').classList.remove('hidden');
+        document.getElementById('chartFallback').classList.add('hidden');
+        const labels = Array.from({length: yrs + 1}, (_, i) => `Yr ${i}`);
+        const targetSeries = labels.map((_, i) => m.insolvent ? s.targetCapital * (i / yrs) : m.auditNW * Math.pow(Math.max(1, s.targetCapital) / Math.max(1, m.auditNW), i / yrs));
+        const paceSeries = labels.map((_, i) => m.insolvent ? m.auditNW - s.monthlyDrawings * 12 * i : m.auditNW * Math.pow(1 + m.rate, i));
+        const simSeries = labels.map((_, i) => sim.insolvent ? sim.auditNW - s.monthlyDrawings * 12 * i : sim.auditNW * Math.pow(1 + sim.rate, i));
 
-      // Logs
-      document.getElementById('logTableBody').innerHTML = (s.logs||[]).slice().reverse().map(r=>`<tr style="border-bottom:1px solid var(--line);"><td style="padding:8px;">${r.date}</td><td style="padding:8px;font-weight:700;">${fmtINR(r.auditNW)}</td><td style="padding:8px;">${fmtINR(r.debt)}</td><td style="padding:8px;">${r.verdict}</td></tr>`).join('') || '<tr><td colspan="4" style="padding:12px;color:var(--ink-muted);">No snapshots yet.</td></tr>';
+        const cTarget = s.dark ? '#F5F2EA' : '#10241C';
+        const cPace = s.dark ? '#E0BE6D' : '#8F6822';
+        const cSim = s.dark ? '#34D399' : '#14533A';
+        const cGrid = s.dark ? 'rgba(245,242,234,0.12)' : 'rgba(16,36,28,0.10)';
+        const cTick = s.dark ? '#C6DDD1' : '#536A60';
+
+        if (chart) {
+          chart.data.labels = labels;
+          chart.data.datasets[0].data = targetSeries;
+          chart.data.datasets[0].borderColor = cTarget;
+          chart.data.datasets[1].data = paceSeries;
+          chart.data.datasets[1].borderColor = cPace;
+          chart.data.datasets[2].data = simSeries;
+          chart.data.datasets[2].borderColor = cSim;
+          chart.options.plugins.legend.labels.color = cTick;
+          chart.options.scales.x.grid.color = cGrid;
+          chart.options.scales.x.ticks.color = cTick;
+          chart.options.scales.y.grid.color = cGrid;
+          chart.options.scales.y.ticks.color = cTick;
+          chart.update('none');
+        } else {
+          chart = new Chart(document.getElementById('trajectoryChart'), {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [
+                { label: 'Guiding Light Target', data: targetSeries, borderColor: cTarget, borderDash: [6, 5], tension: 0.25, pointRadius: 2 },
+                { label: 'Current Pace', data: paceSeries, borderColor: cPace, fill: true, backgroundColor: 'rgba(143,104,34,0.14)', tension: 0.25, pointRadius: 2 },
+                { label: 'Simulated Pace', data: simSeries, borderColor: cSim, tension: 0.25, pointRadius: 2 }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { labels: { color: cTick } } },
+              scales: {
+                x: { grid: { color: cGrid }, ticks: { color: cTick } },
+                y: { grid: { color: cGrid }, ticks: { color: cTick, callback: v => fmtINR(v) } }
+              }
+            }
+          });
+        }
+      }
+
+      // Escaped Logs Table
+      document.getElementById('logTableBody').innerHTML = (s.logs || []).slice().reverse().map(r => `
+        <tr style="border-bottom:1px solid var(--line);">
+          <td style="padding:8px;">${esc(r.date)}</td>
+          <td style="padding:8px;font-weight:700;">${fmtINR(Number(r.auditNW) || 0)}</td>
+          <td style="padding:8px;">${fmtINR(Number(r.debt) || 0)}</td>
+          <td style="padding:8px;">${esc(r.verdict)}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" style="padding:12px;color:var(--ink-muted);">No snapshots yet.</td></tr>';
     }
 
     function switchTab(t) {
-      ['cockpit','numbers','sim','log'].forEach(x=>document.getElementById(`tab-${x}`).classList.toggle('hidden',x!==t));
-      document.querySelectorAll('.rail-btn,.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
-      if (t==='cockpit') render();
+      ['cockpit','numbers','sim','log'].forEach(x => document.getElementById(`tab-${x}`).classList.toggle('hidden', x !== t));
+      document.querySelectorAll('.rail-btn,.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      if (t === 'cockpit') render();
+      chime(500, 40);
     }
-    function openInfo(k){ const x=INFO[k]||{title:'Metric',meaning:'Boardroom metric.',formula:'Dynamic',why:'Supports decisions.'}; document.getElementById('infoTitle').textContent=x.title; document.getElementById('infoMeaning').textContent=x.meaning; document.getElementById('infoFormula').textContent=x.formula; document.getElementById('infoWhy').textContent=x.why; document.getElementById('infoModal').classList.add('open'); }
-    function closeInfo(){ document.getElementById('infoModal').classList.remove('open'); }
-    function loadSampleData(){ state={...DEFAULTS,dark:state.dark,shellMode:state.shellMode,seatMode:state.seatMode,pin:state.pin,logs:state.logs||[]}; persist(); syncInputs(); applyShell(); render(); toast('Sample data loaded.'); }
-    function resetSim(){ ['simMargin','simCycle','simLeak','simReinv','simDebtPay'].forEach(id=>document.getElementById(id).value=0); render(); }
-    function saveSnapshot(){ const m=compute(); const d=new Date().toISOString().slice(0,10); const entry={date:d,auditNW:m.auditNW,debt:state.totalDebt,ccCushion:m.ccCushion,verdict:m.verdict}; state.logs=(state.logs||[]).filter(r=>r.date!==d); state.logs.push(entry); persist(); saveSnapshotCloud(entry); render(); toast(`Saved ${d}`); }
-    function summaryText(){ const m=compute(); return `*V-CONTROL BOS ${APP_VERSION}*\nVerdict: ${m.verdict}\nReal Net Worth: ${fmtINR(m.auditNW)}\nProj Yr ${state.horizonYears}: ${fmtINR(m.projYrN)}\nDebt: ${fmtINR(state.totalDebt)}`; }
-    function copyBoardSummary(){ navigator.clipboard?.writeText(summaryText()).then(()=>toast('Copied')).catch(()=>toast('Copy failed')); }
-    function shareWhatsApp(){ window.open(`https://wa.me/?text=${encodeURIComponent(summaryText())}`,'_blank','noopener'); }
-    function exportJson(){ const {pin,...rest}=state; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(rest,null,2)],{type:'application/json'})); a.download='v-control-bos-v6.6.json'; a.click(); }
-    function downloadSampleTallyCsv(){ const csv='Particulars,Amount\nCapital Account,2800000\nCurrent Assets,4200000\nFixed Assets,950000\nBank OD,1350000\nDrawing Power,2000000\nDuties & Taxes,210000\nOverdue Receivables,480000\nMonthly Drawings,65000'; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='sample-tally.csv'; a.click(); }
 
-    const MAP=[
-      {k:'openingCapital',l:'Opening Capital',rx:/capital\s*account|opening\s*capital/i},
-      {k:'businessCapital',l:'Working Capital',rx:/current\s*assets|working\s*capital|debtors|stock/i},
-      {k:'fixedAssets',l:'Fixed Assets',rx:/fixed\s*assets/i},
-      {k:'totalDebt',l:'Debt / OD Used',rx:/loans|bank\s*od|cc\s*\/?\s*od|debt/i},
-      {k:'drawingPower',l:'Drawing Power',rx:/drawing\s*power|sanctioned/i},
-      {k:'taxReserve',l:'Tax Reserve',rx:/duties|taxes|gst/i},
-      {k:'leakageAmount',l:'Leakage',rx:/overdue|dead\s*stock|leakage/i},
-      {k:'monthlyDrawings',l:'Monthly Drawings',rx:/drawings/i}
-    ];
-    function parseNum(v){ if(typeof v==='number'&&Number.isFinite(v))return Math.abs(v); if(typeof v!=='string')return null; const n=parseFloat(v.replace(/[₹,\s]|(dr|cr)$/gi,'')); return Number.isFinite(n)?Math.abs(n):null; }
-    function extractRows(rows){ const f={}; rows.forEach(r=>{ if(!Array.isArray(r)||r.length<2)return; const txt=r.join(' '); let val=null; for(let i=r.length-1;i>=1;i--){const p=parseNum(r[i]);if(p!==null&&p>0){val=p;break;}} if(val===null)return; MAP.forEach(d=>{if(f[d.k]===undefined&&d.rx.test(txt))f[d.k]=val;}); }); return f; }
-    function handleUniversalImport(ev){
-      const file=ev.target.files?.[0]; ev.target.value=''; if(!file)return;
-      const n=file.name.toLowerCase();
-      const rd=new FileReader();
-      if(n.endsWith('.json')){ rd.onload=()=>{ try{pendingImport={mode:'json',data:JSON.parse(rd.result)}; openImportPreview(file.name,pendingImport.data);}catch{toast('Bad JSON');}}; rd.readAsText(file); }
-      else if(n.endsWith('.csv')){ rd.onload=()=>{ const rows=rd.result.split(/\r?\n/).map(l=>l.split(',').map(c=>c.replace(/^"|"$/g,'').trim())); const f=extractRows(rows); if(!Object.keys(f).length)return toast('No matches'); pendingImport={mode:'tally',data:f}; openImportPreview(file.name,f); }; rd.readAsText(file); }
-      else if(n.endsWith('.xlsx')||n.endsWith('.xls')){ rd.onload=e=>{ try{const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'}); let f={}; wb.SheetNames.forEach(s=>f={...extractRows(XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1})),...f}); if(!Object.keys(f).length)return toast('No matches'); pendingImport={mode:'tally',data:f}; openImportPreview(file.name,f);}catch{toast('Bad Excel');}}; rd.readAsArrayBuffer(file); }
+    function openInfo(k) {
+      const x = INFO[k] || { title: 'Metric', meaning: 'Boardroom metric.', formula: 'Dynamic', why: 'Supports decisions.' };
+      document.getElementById('infoTitle').textContent = x.title;
+      document.getElementById('infoMeaning').textContent = x.meaning;
+      document.getElementById('infoFormula').textContent = x.formula;
+      document.getElementById('infoWhy').textContent = x.why;
+      document.getElementById('infoModal').classList.add('open');
     }
-    function openImportPreview(name,obj){
-      document.getElementById('importModalTitle').textContent=`Import: ${name}`;
-      document.getElementById('importModalDesc').textContent=pendingImport.mode==='json'?'Restore backup?':'Verify matched values:';
-      const list=document.getElementById('importPreviewList');
-      if(pendingImport.mode==='json'){ list.innerHTML=`<div style="font-size:13px;">Snapshots: ${(obj.logs||[]).length}</div>`; }
-      else { list.innerHTML=Object.entries(obj).map(([k,v])=>{const d=MAP.find(x=>x.k===k);return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font-size:13px;">${d?d.l:k}</span><input data-ik="${k}" type="number" value="${v}" class="inp num" style="width:130px;" /></div>`;}).join(''); }
+    function closeInfo() { document.getElementById('infoModal').classList.remove('open'); }
+
+    function loadSampleData() {
+      const hasRealData = (state.businessCapital > 0 || state.fixedAssets > 0 || state.totalDebt > 0 || (state.logs && state.logs.length > 0));
+      if (hasRealData && !confirm('Overwrite your current numbers with sample distribution data? (Your PIN, theme, and saved snapshots will be kept.)')) {
+        return;
+      }
+      state = {
+        ...state,
+        ...SAMPLE_DATA,
+        dark: state.dark,
+        shellMode: state.shellMode,
+        seatMode: state.seatMode,
+        soundOn: state.soundOn,
+        pin: state.pin,
+        logs: state.logs || []
+      };
+      persist(); syncInputs(); applyShell(); render(); chime(660, 80); toast('Sample distribution data loaded.');
+    }
+
+    function resetSim() { ['simMargin','simCycle','simLeak','simReinv','simDebtPay'].forEach(id => document.getElementById(id).value = 0); render(); }
+
+    function saveSnapshot() {
+      const m = compute();
+      const d = new Date().toISOString().slice(0, 10);
+      const entry = { date: d, auditNW: m.auditNW, debt: state.totalDebt, ccCushion: m.ccCushion, verdict: m.verdict };
+      state.logs = (state.logs || []).filter(r => r.date !== d);
+      state.logs.push(entry);
+      persist(); saveSnapshotCloud(entry); render(); chime(660, 80); toast(`Saved ${d}`);
+    }
+
+    function summaryText() {
+      const m = compute();
+      return `*V-CONTROL BOS ${APP_VERSION} — Guiding Light*\nVerdict: ${m.verdict}\nAudit Net Worth: ${fmtINR(m.auditNW)}\nProjected Yr ${m.yrs}: ${fmtINR(m.projYrN)} (Target: ${fmtINR(state.targetCapital)})\nDebt: ${fmtINR(state.totalDebt)}`;
+    }
+    function copyBoardSummary() { navigator.clipboard?.writeText(summaryText()).then(() => toast('Copied')).catch(() => toast('Copy failed')); }
+    function shareWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(summaryText())}`, '_blank', 'noopener'); }
+
+    // Strip PIN before exporting JSON backup
+    function exportJson() {
+      const { pin, ...safeExport } = state;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(safeExport, null, 2)], { type: 'application/json' }));
+      a.download = 'v-control-bos-v6.7-backup.json';
+      a.click();
+      toast('Backup exported (PIN excluded).');
+    }
+
+    function downloadSampleTallyCsv() {
+      const csv = 'Particulars,Amount\nCapital Account,2800000\nCurrent Assets,4200000\nFixed Assets,950000\nBank OD,1350000\nDrawing Power,2000000\nDuties & Taxes,210000\nOverdue Receivables,480000\nMonthly Drawings,65000';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'sample-tally.csv';
+      a.click();
+    }
+
+    const MAP = [
+      { k: 'openingCapital', l: 'Opening Capital', rx: /capital\s*account|opening\s*capital/i },
+      { k: 'businessCapital', l: 'Working Capital', rx: /current\s*assets|working\s*capital|debtors|stock/i },
+      { k: 'fixedAssets', l: 'Fixed Assets', rx: /fixed\s*assets/i },
+      { k: 'totalDebt', l: 'Debt / OD Used', rx: /loans|bank\s*od|cc\s*\/?\s*od|debt/i },
+      { k: 'drawingPower', l: 'Drawing Power', rx: /drawing\s*power|sanctioned/i },
+      { k: 'taxReserve', l: 'Tax Reserve', rx: /duties|taxes|gst/i },
+      { k: 'leakageAmount', l: 'Leakage', rx: /overdue|dead\s*stock|leakage/i },
+      { k: 'monthlyDrawings', l: 'Monthly Drawings', rx: /drawings/i }
+    ];
+
+    function parseNum(v) {
+      if (typeof v === 'number' && Number.isFinite(v)) return Math.abs(v);
+      if (typeof v !== 'string') return null;
+      const n = parseFloat(v.replace(/[₹,\s]|(dr|cr)$/gi, ''));
+      return Number.isFinite(n) ? Math.abs(n) : null;
+    }
+
+    function extractRows(rows) {
+      const f = {};
+      rows.forEach(r => {
+        if (!Array.isArray(r) || r.length < 2) return;
+        const txt = r.join(' ');
+        let val = null;
+        for (let i = r.length - 1; i >= 1; i--) {
+          const p = parseNum(r[i]);
+          if (p !== null && p > 0) { val = p; break; }
+        }
+        if (val === null) return;
+        MAP.forEach(d => { if (f[d.k] === undefined && d.rx.test(txt)) f[d.k] = val; });
+      });
+      return f;
+    }
+
+    function handleUniversalImport(ev) {
+      const file = ev.target.files?.[0]; ev.target.value = ''; if (!file) return;
+      const n = file.name.toLowerCase();
+      const rd = new FileReader();
+      if (n.endsWith('.json')) {
+        rd.onload = () => {
+          try {
+            const parsed = JSON.parse(rd.result);
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid');
+            const sanitized = deepMergeDefaults(parsed);
+            if (Array.isArray(parsed.logs)) {
+              sanitized.logs = parsed.logs.slice(0, 120).map(r => ({
+                date: String(r?.date || '').slice(0, 20),
+                auditNW: Number.isFinite(Number(r?.auditNW)) ? Number(r.auditNW) : 0,
+                debt: Number.isFinite(Number(r?.debt)) ? Number(r.debt) : 0,
+                verdict: String(r?.verdict || 'SAVED').slice(0, 24)
+              }));
+            }
+            pendingImport = { mode: 'json', data: sanitized };
+            openImportPreview(file.name, sanitized);
+          } catch { toast('Invalid JSON backup file.'); }
+        };
+        rd.readAsText(file);
+      } else if (n.endsWith('.csv')) {
+        rd.onload = () => {
+          const rows = String(rd.result || '').split(/\r?\n/).map(l => l.split(',').map(c => c.replace(/^"|"$/g, '').trim()));
+          const f = extractRows(rows);
+          if (!Object.keys(f).length) return toast('No matching Tally rows found.');
+          pendingImport = { mode: 'tally', data: f };
+          openImportPreview(file.name, f);
+        };
+        rd.readAsText(file);
+      } else if (n.endsWith('.xlsx') || n.endsWith('.xls')) {
+        if (typeof XLSX === 'undefined') return toast('Excel parser unavailable offline. Use CSV or JSON.');
+        rd.onload = e => {
+          try {
+            const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+            let f = {};
+            wb.SheetNames.forEach(s => f = { ...extractRows(XLSX.utils.sheet_to_json(wb.Sheets[s], { header: 1 })), ...f });
+            if (!Object.keys(f).length) return toast('No matching Tally rows found.');
+            pendingImport = { mode: 'tally', data: f };
+            openImportPreview(file.name, f);
+          } catch { toast('Could not read Excel file.'); }
+        };
+        rd.readAsArrayBuffer(file);
+      }
+    }
+
+    function openImportPreview(name, obj) {
+      document.getElementById('importModalTitle').textContent = `Import: ${name}`;
+      document.getElementById('importModalDesc').textContent = pendingImport.mode === 'json' ? 'Restore validated backup?' : 'Verify matched values:';
+      const list = document.getElementById('importPreviewList');
+      if (pendingImport.mode === 'json') {
+        list.innerHTML = `<div style="font-size:13px;">Audit Net Worth: <strong>${fmtINR((obj.businessCapital + obj.fixedAssets) - obj.totalDebt - obj.taxReserve - 0.5 * obj.leakageAmount)}</strong> &middot; Snapshots: ${(obj.logs || []).length}</div>`;
+      } else {
+        list.innerHTML = Object.entries(obj).map(([k, v]) => {
+          const d = MAP.find(x => x.k === k);
+          const safeNum = Number.isFinite(Number(v)) ? Number(v) : 0;
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font-size:13px;">${esc(d ? d.l : k)}</span><input data-ik="${esc(k)}" type="number" value="${safeNum}" class="inp num" style="width:130px;" /></div>`;
+        }).join('');
+      }
       document.getElementById('importModal').classList.add('open');
     }
-    function closeImportModal(){ document.getElementById('importModal').classList.remove('open'); pendingImport=null; }
-    function applyImportedData(){
-      if(!pendingImport)return;
-      if(pendingImport.mode==='json') state={...DEFAULTS,...pendingImport.data,pin:state.pin,shellMode:state.shellMode};
-      else document.querySelectorAll('[data-ik]').forEach(i=>{const v=parseFloat(i.value);if(Number.isFinite(v))state[i.dataset.ik]=v;});
-      persist(); syncInputs(); applyShell(); render(); closeImportModal(); toast('Imported.');
+    function closeImportModal() { document.getElementById('importModal').classList.remove('open'); pendingImport = null; }
+    function applyImportedData() {
+      if (!pendingImport) return;
+      if (pendingImport.mode === 'json') {
+        state = { ...pendingImport.data, pin: state.pin, shellMode: state.shellMode, dark: state.dark, soundOn: state.soundOn };
+      } else {
+        document.querySelectorAll('[data-ik]').forEach(i => {
+          const k = i.dataset.ik;
+          const v = parseFloat(i.value);
+          if (Object.prototype.hasOwnProperty.call(DEFAULTS, k) && Number.isFinite(v)) state[k] = v;
+        });
+      }
+      persist(); syncInputs(); applyShell(); render(); closeImportModal(); chime(660, 80); toast('Imported safely.');
     }
 
-    function setupPin(){ if(state.pin){state.pin='';persist(false);toast('PIN cleared');}else{const p=prompt('4-digit PIN:');if(p&&/^\d{4}$/.test(p)){state.pin=p;persist(false);toast('PIN set');}}}
-    function gatePin(){ if(!state.pin)return; const m=document.getElementById('pinModal'); m.classList.add('open'); document.getElementById('pinSubmitBtn').onclick=()=>{if(document.getElementById('pinInput').value===state.pin)m.classList.remove('open');}; }
-
-    function loadCfg(){ try{return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY)||'{}');}catch{return{};} }
-    function saveCloudConfig(){ const url=document.getElementById('sbUrlInput').value.trim(); const key=document.getElementById('sbKeyInput').value.trim(); localStorage.setItem(CLOUD_CFG_KEY,JSON.stringify({url,key})); initSb(); toast('Keys saved'); }
-    function initSb(){
-      const cfg=loadCfg(); document.getElementById('sbUrlInput').value=cfg.url||''; document.getElementById('sbKeyInput').value=cfg.key||'';
-      if(!cfg.url||!cfg.key||!window.supabase){sb=null;return;}
-      sb=window.supabase.createClient(cfg.url,cfg.key);
-      sb.auth.getSession().then(({data})=>refreshAuth(data?.session?.user||null));
-      sb.auth.onAuthStateChange((_,s)=>refreshAuth(s?.user||null));
+    function setupPin() {
+      if (state.pin) {
+        state.pin = ''; persist(false); toast('PIN cleared');
+      } else {
+        const p = prompt('Set 4-digit PIN:');
+        if (p && /^\d{4}$/.test(p)) { state.pin = p; persist(false); toast('PIN set'); }
+        else if (p !== null) { toast('PIN must be 4 digits.'); }
+      }
     }
-    function refreshAuth(u){ document.getElementById('loggedOutControls').classList.toggle('hidden',!!u); document.getElementById('loggedInControls').classList.toggle('hidden',!u); if(u)document.getElementById('authUserEmail').textContent=u.email; }
-    async function sendMagicLink(){ if(!sb)return toast('Save keys first'); const email=document.getElementById('authEmail').value.trim(); const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}}); toast(error?error.message:'Login link sent'); }
-    async function signOutCloud(){ if(sb)await sb.auth.signOut(); refreshAuth(null); }
-    function scheduleCloudPush(){ if(!sb)return; clearTimeout(pushTimer); pushTimer=setTimeout(()=>pushCloud(),800); }
-    async function pushCloud(){ if(!sb)return; const {data}=await sb.auth.getUser(); if(!data?.user)return; const {pin,...safe}=state; const ts=safe.clientUpdatedAt||new Date().toISOString(); const {error}=await sb.from('boardroom_state').upsert({owner_id:data.user.id,version:APP_VERSION,ring_fenced:!!state.ringFenceToggle,state_json:safe,client_updated_at:ts},{onConflict:'owner_id'}); if(error||!navigator.onLine)localStorage.setItem(QUEUE_KEY,JSON.stringify({safe,ts})); }
-    async function manualSyncNow(){ if(!sb)return toast('Save keys & sign in'); const q=localStorage.getItem(QUEUE_KEY); if(q&&navigator.onLine){await pushCloud();localStorage.removeItem(QUEUE_KEY);} const {data}=await sb.auth.getUser(); if(!data?.user)return; const {data:r}=await sb.from('boardroom_state').select('state_json,client_updated_at,ring_fenced').eq('owner_id',data.user.id).maybeSingle(); if(r&&Date.parse(r.client_updated_at)>Date.parse(state.clientUpdatedAt||0)){state={...DEFAULTS,...r.state_json,ringFenceToggle:r.ring_fenced,pin:state.pin};localStorage.setItem(STORAGE_KEY,JSON.stringify(state));syncInputs();applyShell();render();} toast('Synced'); }
-    async function saveSnapshotCloud(entry){ if(!sb)return; const {data}=await sb.auth.getUser(); if(!data?.user)return; await sb.from('boardroom_snapshots').upsert({owner_id:data.user.id,snapshot_date:entry.date,audit_net_worth:entry.auditNW,total_debt:entry.debt,cc_od_cushion:entry.ccCushion||0,verdict:entry.verdict,payload_json:entry},{onConflict:'owner_id,snapshot_date'}); }
-    window.addEventListener('online',()=>{if(localStorage.getItem(QUEUE_KEY))pushCloud();});
-    if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+    function verifyPin() {
+      const val = document.getElementById('pinInput').value;
+      if (val === state.pin) {
+        document.getElementById('pinModal').classList.remove('open');
+        document.getElementById('appRoot').classList.remove('locked');
+        document.getElementById('pinError').classList.add('hidden');
+        chime(660, 70);
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+        document.getElementById('pinInput').value = '';
+        chime(240, 120);
+      }
+    }
+
+    function gatePin() {
+      if (!state.pin) return;
+      document.getElementById('appRoot').classList.add('locked');
+      document.getElementById('pinModal').classList.add('open');
+    }
+
+    function loadCfg() { try { return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || '{}'); } catch { return {}; } }
+    function saveCloudConfig() { const url = document.getElementById('sbUrlInput').value.trim(); const key = document.getElementById('sbKeyInput').value.trim(); localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url, key })); initSb(); toast('Keys saved'); }
+    function initSb() {
+      const cfg = loadCfg(); document.getElementById('sbUrlInput').value = cfg.url || ''; document.getElementById('sbKeyInput').value = cfg.key || '';
+      if (!cfg.url || !cfg.key || !window.supabase) { sb = null; return; }
+      sb = window.supabase.createClient(cfg.url, cfg.key);
+      sb.auth.getSession().then(({ data }) => refreshAuth(data?.session?.user || null));
+      sb.auth.onAuthStateChange((_, s) => refreshAuth(s?.user || null));
+    }
+    function refreshAuth(u) { document.getElementById('loggedOutControls').classList.toggle('hidden', !!u); document.getElementById('loggedInControls').classList.toggle('hidden', !u); if (u) document.getElementById('authUserEmail').textContent = u.email; }
+    async function sendMagicLink() { if (!sb) return toast('Save keys first'); const email = document.getElementById('authEmail').value.trim(); const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.href } }); toast(error ? error.message : 'Login link sent'); }
+    async function signOutCloud() { if (sb) await sb.auth.signOut(); refreshAuth(null); }
+    function scheduleCloudPush() { if (!sb) return; clearTimeout(pushTimer); pushTimer = setTimeout(() => pushCloud(), 800); }
+    async function pushCloud() { if (!sb) return; const { data } = await sb.auth.getUser(); if (!data?.user) return; const { pin, ...safe } = state; const ts = safe.clientUpdatedAt || new Date().toISOString(); const { error } = await sb.from('boardroom_state').upsert({ owner_id: data.user.id, version: APP_VERSION, ring_fenced: !!state.ringFenceToggle, state_json: safe, client_updated_at: ts }, { onConflict: 'owner_id' }); if (error || !navigator.onLine) localStorage.setItem(QUEUE_KEY, JSON.stringify({ safe, ts })); }
+    async function manualSyncNow() { if (!sb) return toast('Save keys & sign in'); const q = localStorage.getItem(QUEUE_KEY); if (q && navigator.onLine) { await pushCloud(); localStorage.removeItem(QUEUE_KEY); } const { data } = await sb.auth.getUser(); if (!data?.user) return; const { data: r } = await sb.from('boardroom_state').select('state_json,client_updated_at,ring_fenced').eq('owner_id', data.user.id).maybeSingle(); if (r && Date.parse(r.client_updated_at) > Date.parse(state.clientUpdatedAt || 0)) { state = { ...deepMergeDefaults(r.state_json), ringFenceToggle: r.ring_fenced, pin: state.pin }; persist(false); syncInputs(); applyShell(); render(); } toast('Synced'); }
+    async function saveSnapshotCloud(entry) { if (!sb) return; const { data } = await sb.auth.getUser(); if (!data?.user) return; await sb.from('boardroom_snapshots').upsert({ owner_id: data.user.id, snapshot_date: entry.date, audit_net_worth: entry.auditNW, total_debt: entry.debt, cc_od_cushion: entry.ccCushion || 0, verdict: entry.verdict, payload_json: entry }, { onConflict: 'owner_id,snapshot_date' }); }
+    window.addEventListener('online', () => { if (localStorage.getItem(QUEUE_KEY)) pushCloud(); });
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 
     syncInputs(); applyShell(); render(); gatePin(); initSb();
   </script>
