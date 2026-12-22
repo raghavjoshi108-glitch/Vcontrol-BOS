@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>V-CONTROL BOS v6.3 — Pro Display Executive Cockpit</title>
+  <title>V-CONTROL BOS v6.5 — Pro Luxury Glass (Cream & Emerald)</title>
   <meta name="description" content="Private-wealth Pro Display Boardroom OS for B2B Proprietorships. Audit-Adjusted True Net Worth, Tally Excel/CSV/JSON import, 6-Seat Governance, and What-If Simulator." />
-  <meta name="theme-color" content="#0B0E14" />
+  <meta name="theme-color" content="#112A20" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
@@ -14,12 +14,12 @@
 
   <!-- Rich Social & WhatsApp Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="V-CONTROL BOS v6.3 — Pro Display Executive Cockpit" />
+  <meta property="og:title" content="V-CONTROL BOS v6.5 — Pro Luxury Glass (Cream & Emerald)" />
   <meta property="og:description" content="Audit-Adjusted True Net Worth, Tally Excel/CSV/JSON Importer, 6-Seat Governance, CC/OD Alerts, and Offline-First Compounding Trajectory." />
   <meta property="og:image" content="./icon/og-card.png" />
   <meta property="og:url" content="https://bos.vcontrol.in/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="V-CONTROL BOS v6.3 — Pro Display Executive Cockpit" />
+  <meta name="twitter:title" content="V-CONTROL BOS v6.5 — Pro Luxury Glass (Cream & Emerald)" />
   <meta name="twitter:description" content="Audit-Adjusted True Net Worth, Tally Excel/CSV/JSON Importer, and 6-Seat B2B Governance." />
   <meta name="twitter:image" content="./icon/og-card.png" />
 
@@ -32,73 +32,89 @@
 
   <style>
     :root {
-      --bg: #F7F5F0;
-      --surface: #FFFFFF;
-      --surface-subtle: #F1EEE7;
-      --rail-bg: #0F172A;
-      --rail-surface: rgba(255, 255, 255, 0.06);
-      --rail-text: #F8FAFC;
-      --rail-muted: #94A3B8;
-      --hero-bg: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-      --hero-text: #F8FAFC;
-      --hero-muted: #94A3B8;
-      --text: #0F172A;
-      --text-muted: #64748B;
-      --border: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(15, 23, 42, 0.16);
-      --gold: #9A7228;
-      --gold-bright: #B48A3E;
-      --gold-soft: rgba(180, 138, 62, 0.12);
-      --gold-border: rgba(180, 138, 62, 0.34);
-      --emerald: #059669;
-      --emerald-soft: rgba(5, 150, 105, 0.11);
-      --crimson: #DC2626;
-      --crimson-soft: rgba(220, 38, 38, 0.10);
-      --amber: #D97706;
-      --amber-soft: rgba(217, 119, 6, 0.12);
-      --glass: rgba(247, 245, 240, 0.86);
-      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
-      --shadow-hero: 0 18px 40px -16px rgba(15, 23, 42, 0.45);
-      --radius-card: 18px;
+      /* Light Mode: Warm Cream Alabaster & Deep Forest Emerald Glass */
+      --bg: #F6F3EB;
+      --bg-mesh: radial-gradient(circle at 12% 8%, rgba(20, 83, 58, 0.08), transparent 42%),
+                 radial-gradient(circle at 88% 18%, rgba(184, 137, 46, 0.10), transparent 45%),
+                 #F6F3EB;
+      --surface: rgba(255, 253, 248, 0.84);
+      --surface-solid: #FFFDF8;
+      --surface-subtle: rgba(238, 233, 220, 0.72);
+      --rail-bg: linear-gradient(180deg, #0E261D 0%, #143629 100%);
+      --rail-surface: rgba(255, 253, 248, 0.07);
+      --rail-text: #FAF7F0;
+      --rail-muted: #A7C4B5;
+      --hero-bg: linear-gradient(135deg, #102B21 0%, #183E30 58%, #1E4B3B 100%);
+      --hero-text: #FAF7F0;
+      --hero-muted: #B6D1C4;
+      --text: #11241C;
+      --text-muted: #526B60;
+      --border: rgba(17, 42, 32, 0.10);
+      --border-strong: rgba(17, 42, 32, 0.18);
+      --accent-green: #14533A;
+      --accent-green-bright: #1B6B4B;
+      --accent-green-soft: rgba(20, 83, 58, 0.10);
+      --gold: #8F6822;
+      --gold-bright: #B8892E;
+      --gold-soft: rgba(184, 137, 46, 0.13);
+      --gold-border: rgba(184, 137, 46, 0.36);
+      --emerald: #0F764A;
+      --emerald-soft: rgba(15, 118, 74, 0.12);
+      --crimson: #C53030;
+      --crimson-soft: rgba(197, 48, 48, 0.10);
+      --amber: #C27803;
+      --amber-soft: rgba(194, 120, 3, 0.12);
+      --glass: rgba(246, 243, 235, 0.80);
+      --shadow-card: 0 2px 6px rgba(16, 43, 33, 0.04), 0 12px 28px -14px rgba(16, 43, 33, 0.12);
+      --shadow-hero: 0 20px 44px -16px rgba(14, 38, 29, 0.48);
+      --radius-card: 20px;
       --radius-ctrl: 12px;
       --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     [data-theme="dark"] {
-      --bg: #0B0E14;
-      --surface: #131822;
-      --surface-subtle: #1A2130;
-      --rail-bg: #080A0F;
-      --rail-surface: rgba(255, 255, 255, 0.05);
-      --rail-text: #F8FAFC;
-      --rail-muted: #94A3B8;
-      --hero-bg: linear-gradient(135deg, #131822 0%, #1C2434 100%);
-      --hero-text: #F8FAFC;
-      --hero-muted: #94A3B8;
-      --text: #F8FAFC;
-      --text-muted: #94A3B8;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --gold: #D4AF37;
-      --gold-bright: #E5C158;
-      --gold-soft: rgba(212, 175, 55, 0.14);
-      --gold-border: rgba(212, 175, 55, 0.36);
+      /* Dark Mode: Deep Botanical Obsidian & Warm Cream Glass */
+      --bg: #0A1712;
+      --bg-mesh: radial-gradient(circle at 15% 10%, rgba(27, 107, 75, 0.18), transparent 44%),
+                 radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.10), transparent 46%),
+                 #0A1712;
+      --surface: rgba(17, 36, 29, 0.82);
+      --surface-solid: #11241D;
+      --surface-subtle: rgba(24, 50, 40, 0.78);
+      --rail-bg: linear-gradient(180deg, #07110D 0%, #0D1F18 100%);
+      --rail-surface: rgba(247, 244, 236, 0.06);
+      --rail-text: #F7F4EC;
+      --rail-muted: #98B8A8;
+      --hero-bg: linear-gradient(135deg, #0E231B 0%, #16372B 60%, #1C4536 100%);
+      --hero-text: #F7F4EC;
+      --hero-muted: #A7C4B5;
+      --text: #F7F4EC;
+      --text-muted: #9BB9AA;
+      --border: rgba(247, 244, 236, 0.10);
+      --border-strong: rgba(247, 244, 236, 0.18);
+      --accent-green: #2BB673;
+      --accent-green-bright: #34D399;
+      --accent-green-soft: rgba(52, 211, 153, 0.14);
+      --gold: #DFBE6F;
+      --gold-bright: #E8CA7E;
+      --gold-soft: rgba(223, 190, 111, 0.14);
+      --gold-border: rgba(223, 190, 111, 0.36);
       --emerald: #34D399;
-      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --emerald-soft: rgba(52, 211, 153, 0.15);
       --crimson: #F87171;
-      --crimson-soft: rgba(248, 113, 113, 0.14);
+      --crimson-soft: rgba(248, 113, 113, 0.15);
       --amber: #FBBF24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
-      --glass: rgba(11, 14, 20, 0.86);
-      --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28), 0 12px 28px -12px rgba(0, 0, 0, 0.5);
-      --shadow-hero: 0 20px 44px -16px rgba(0, 0, 0, 0.7);
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --glass: rgba(10, 23, 18, 0.82);
+      --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.32), 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+      --shadow-hero: 0 22px 48px -16px rgba(0, 0, 0, 0.72);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0;
       max-width: 100vw; overflow-x: hidden;
-      background: var(--bg); color: var(--text);
+      background: var(--bg-mesh); color: var(--text);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 15px; line-height: 1.5;
       -webkit-font-smoothing: antialiased;
@@ -206,18 +222,18 @@
     .btn:hover { border-color: var(--gold-border); }
     .btn:active { transform: scale(0.98); }
     .btn-gold {
-      background: linear-gradient(135deg, #B48A3E 0%, #9A7228 100%);
-      border-color: rgba(212, 175, 55, 0.5);
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px -6px rgba(154, 114, 40, 0.55);
+      background: linear-gradient(135deg, #14533A 0%, #1B6B4B 100%);
+      border-color: rgba(223, 190, 111, 0.45);
+      color: #FAF7F0;
+      box-shadow: 0 8px 18px -6px rgba(20, 83, 58, 0.52);
     }
     [data-theme="dark"] .btn-gold {
-      background: linear-gradient(135deg, #D4AF37 0%, #B48A3E 100%);
-      color: #0B0E14;
+      background: linear-gradient(135deg, #2BB673 0%, #1B6B4B 100%);
+      color: #0A1712;
     }
     .btn-obsidian {
-      background: #0F172A; color: #F8FAFC;
-      border-color: rgba(212, 175, 55, 0.35);
+      background: #102B21; color: #FAF7F0;
+      border-color: rgba(223, 190, 111, 0.38);
     }
     [data-theme="dark"] .btn-obsidian {
       background: var(--surface-subtle); color: #F8FAFC;
@@ -233,6 +249,7 @@
     /* Elevated Cards & Hero */
     .card {
       background: var(--surface);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: var(--radius-card);
       padding: 20px;
@@ -377,6 +394,7 @@
     /* Details Accordion */
     details.drawer {
       background: var(--surface);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: var(--radius-card);
       padding: 18px 20px;
@@ -435,7 +453,7 @@
     }
     .modal-sheet {
       width: 100%; max-width: 520px;
-      background: var(--surface); color: var(--text);
+      background: var(--surface-solid); color: var(--text);
       border: 1px solid var(--border-strong);
       border-radius: 24px 24px 0 0;
       padding: 24px;
@@ -455,7 +473,7 @@
     .toast {
       position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
       z-index: 60; display: none;
-      background: #0F172A; color: #F8FAFC;
+      background: #102B21; color: #FAF7F0;
       border: 1px solid rgba(212, 175, 55, 0.45);
       padding: 10px 18px; border-radius: 999px;
       font-size: 12px; font-weight: 600;
@@ -568,7 +586,7 @@
           </div>
           <div>
             <div class="font-display" style="font-size:16px;font-weight:700;line-height:1.2;">V-CONTROL BOS</div>
-            <div style="font-size:11px;color:#D4AF37;font-weight:600;letter-spacing:0.06em;">PRO DISPLAY v6.3</div>
+            <div style="font-size:11px;color:#D4AF37;font-weight:600;letter-spacing:0.06em;">PRO LUXURY v6.5</div>
           </div>
         </div>
 
@@ -607,7 +625,7 @@
           <div style="min-width:0;">
             <div style="display:flex;align-items:center;gap:8px;">
               <span class="font-display" style="font-size:18px;font-weight:700;white-space:nowrap;">V-CONTROL BOS</span>
-              <span class="version-pill">v6.3 PRO</span>
+              <span class="version-pill">v6.5</span>
             </div>
             <div id="headerSubtitle" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Proprietorship · 6-Seat · Auto Layout</div>
           </div>
@@ -638,166 +656,229 @@
       <!-- Content Area -->
       <main class="main-container space-y">
 
-        <!-- TAB 1: COCKPIT -->
+        <!-- TAB 1: COCKPIT (3-Card Layman Flow) -->
         <section id="tab-cockpit" class="space-y">
-          <!-- Executive Board Verdict Banner -->
-          <div id="verdictBanner" class="card" style="padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-            <div style="min-width:220px;flex:1;">
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <!-- CARD 1: Today vs. Target (The 5-Second Truth) -->
+          <div class="hero-card space-y">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#D4AF37;font-weight:600;">Card 1 · Today vs. Target</div>
+                <h2 id="truthHeadline" class="font-display" style="margin:4px 0 0;font-size:21px;line-height:1.3;"></h2>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
                 <span id="verdictBadge" class="pill"></span>
                 <button class="info-btn" onclick="openInfo('verdict')">i</button>
               </div>
-              <p id="verdictReason" style="margin:0;font-size:13.5px;font-weight:500;"></p>
             </div>
-            <div style="text-align:right;flex-shrink:0;">
-              <div class="micro-label">Required CAGR</div>
-              <div id="reqCagrText" class="font-display tabular" style="font-size:22px;font-weight:700;color:var(--gold);"></div>
+
+            <div class="kpi-grid-4">
+              <div class="hero-tile" style="border-color:rgba(212,175,55,0.42);background:rgba(212,175,55,0.10);">
+                <div style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#E5C158;">Real Net Worth Today</div>
+                <div id="kpiAuditNW" class="tabular" style="font-size:19px;font-weight:700;margin-top:4px;color:#D4AF37;"></div>
+              </div>
+              <div class="hero-tile">
+                <div id="kpiProjLabel" style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--hero-muted);">At Current Speed (Yr 5)</div>
+                <div id="kpiProjNW" class="tabular" style="font-size:19px;font-weight:700;margin-top:4px;"></div>
+              </div>
+              <div class="hero-tile">
+                <div style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--hero-muted);">Gap to Target</div>
+                <div id="kpiGapVal" class="tabular" style="font-size:19px;font-weight:700;margin-top:4px;"></div>
+              </div>
+              <div class="hero-tile">
+                <div style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--hero-muted);">Pace Status</div>
+                <div style="margin-top:6px;"><span id="paceBadge" class="pill"></span></div>
+              </div>
+            </div>
+
+            <p id="verdictReason" style="margin:0;font-size:13.5px;color:#E2E8F0;"></p>
+          </div>
+
+          <!-- CARD 2: Your #1 Move This Month -->
+          <div class="card space-y-sm" style="border-color:var(--gold-border);">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <div class="micro-label" style="color:var(--gold);">Card 2 · What To Do This Month</div>
+                <h3 id="topLeverTitle" class="font-display" style="margin:4px 0 0;font-size:19px;"></h3>
+              </div>
+              <span id="topLeverGain" class="pill pill-gold tabular"></span>
+            </div>
+            <ol id="topLeverSteps" style="margin:0;padding-left:20px;font-size:14px;line-height:1.6;"></ol>
+          </div>
+
+          <!-- CARD 3: Trend Chart (Target vs. Current Pace) -->
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div>
+                  <div class="micro-label">Card 3 · Trend Chart</div>
+                  <h3 class="font-display" style="margin:2px 0 0;font-size:17px;">Target Curve vs. Current Pace</h3>
+                </div>
+                <button class="info-btn" onclick="openInfo('trajectory')">i</button>
+              </div>
+              <span id="reqCagrText" class="pill pill-gold tabular"></span>
+            </div>
+            <div style="position:relative;height:250px;width:100%;">
+              <canvas id="trajectoryChart"></canvas>
             </div>
           </div>
 
-          <!-- High-Clarity Risk & Continuity Alerts -->
-          <div id="alertsBox" class="space-y-sm"></div>
-
-          <!-- Pro Display Bento Cockpit Grid -->
-          <div class="bento-cockpit">
-            <!-- Left Primary 7-Col Stack -->
-            <div class="span-7 space-y">
-              <!-- Obsidian Hero True Mirror Card -->
-              <div class="hero-card space-y">
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-                  <div style="display:flex;align-items:center;gap:10px;">
-                    <div class="brand-emblem" style="width:36px;height:36px;">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                    </div>
-                    <div>
-                      <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#D4AF37;font-weight:600;">Proprietorship Balance Sheet</div>
-                      <h2 class="font-display" style="margin:0;font-size:19px;">True Mirror Equity</h2>
-                    </div>
-                    <button class="info-btn" onclick="openInfo('trueNetWorth')">i</button>
-                  </div>
-                  <span id="paceBadge" class="pill"></span>
-                </div>
-
-                <div class="kpi-grid-4">
-                  <div class="hero-tile">
-                    <div style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--hero-muted);">Active Working Cap</div>
-                    <div id="kpiActiveWC" class="tabular" style="font-size:18px;font-weight:700;margin-top:4px;"></div>
-                  </div>
-                  <div class="hero-tile">
-                    <div style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--hero-muted);">Total Liabilities</div>
-                    <div id="kpiDebt" class="tabular" style="font-size:18px;font-weight:700;margin-top:4px;color:#F87171;"></div>
-                  </div>
-                  <div class="hero-tile" style="border-color:rgba(212,175,55,0.42);background:rgba(212,175,55,0.10);">
-                    <div style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#E5C158;">Audit-Adj. Net Worth</div>
-                    <div id="kpiAuditNW" class="tabular" style="font-size:18px;font-weight:700;margin-top:4px;color:#D4AF37;"></div>
-                  </div>
-                  <div class="hero-tile">
-                    <div id="kpiProjLabel" style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--hero-muted);">Proj. Yr 5 Equity</div>
-                    <div id="kpiProjNW" class="tabular" style="font-size:18px;font-weight:700;margin-top:4px;"></div>
-                  </div>
-                </div>
-
-                <!-- Capital Account Split & Drawings Opportunity Cost -->
-                <div class="grid-2">
-                  <div class="hero-tile">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                      <span style="font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;">Capital Account Split <button class="info-btn" onclick="openInfo('capitalAccount')">i</button></span>
-                      <span id="capClosing" class="tabular" style="font-size:13px;font-weight:700;color:#D4AF37;"></span>
-                    </div>
-                    <p id="capFormulaLine" class="tabular" style="margin:6px 0 0;font-size:12px;color:var(--hero-muted);"></p>
-                  </div>
-                  <div class="hero-tile">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                      <span style="font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;">Drawings 5Y Cost <button class="info-btn" onclick="openInfo('drawingsCost')">i</button></span>
-                      <span id="drawingsCostVal" class="tabular" style="font-size:13px;font-weight:700;color:#F87171;"></span>
-                    </div>
-                    <p id="drawingsNote" class="tabular" style="margin:6px 0 0;font-size:12px;color:var(--hero-muted);"></p>
-                  </div>
-                </div>
-
-                <!-- Ring-Fenced Personal Vault -->
-                <div id="personalVaultCard" class="hero-tile" style="border-color:rgba(212,175,55,0.3);">
-                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-                    <span style="font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;">Ring-Fenced Personal / Family Vault <button class="info-btn" onclick="openInfo('ringFence')">i</button></span>
-                    <span id="personalNetSummary" class="tabular" style="font-size:13px;font-weight:700;color:#E5C158;"></span>
-                  </div>
-                  <p id="personalExposureNote" style="margin:6px 0 0;font-size:12px;color:var(--hero-muted);"></p>
-                </div>
+          <!-- Optional Expandable Boardroom Details (Hidden Behind Toggle by Default) -->
+          <div class="card space-y-sm">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <div class="micro-label">Optional Depth</div>
+                <h3 class="font-display" style="margin:2px 0 0;font-size:16px;">Full Boardroom Details (6 Seats, Drawings &amp; Vault)</h3>
               </div>
-
-              <!-- Compounding Trajectory Chart Card -->
-              <div class="card">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <h3 class="font-display" style="margin:0;font-size:17px;">Compounding Trajectory</h3>
-                    <button class="info-btn" onclick="openInfo('trajectory')">i</button>
-                  </div>
-                  <span id="gapLabel" class="tabular" style="font-size:12px;font-weight:600;color:var(--text-muted);"></span>
-                </div>
-                <div style="position:relative;height:240px;width:100%;">
-                  <canvas id="trajectoryChart"></canvas>
-                </div>
-              </div>
+              <button id="boardroomDetailsBtn" onclick="toggleBoardroomDetails()" class="btn btn-sm">Show full boardroom details</button>
             </div>
 
-            <!-- Right Secondary 5-Col Stack -->
-            <div class="span-5 space-y">
-              <!-- Scorecard Strip -->
-              <div class="card">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <h3 id="scorecardHeading" class="font-display" style="margin:0;font-size:17px;">6-Seat Governance Scorecard</h3>
-                    <button class="info-btn" onclick="openInfo('scorecard')">i</button>
+            <div id="boardroomDetailsPanel" class="hidden space-y" style="padding-top:8px;">
+              <!-- Alerts -->
+              <div id="alertsBox" class="space-y-sm"></div>
+
+              <!-- Working Capital, Capital Split, Drawings & Ring-Fenced Vault -->
+              <div class="grid-3">
+                <div class="sub-tile">
+                  <div class="micro-label">Active Working Cap</div>
+                  <div id="kpiActiveWC" class="tabular" style="font-size:16px;font-weight:700;margin-top:4px;"></div>
+                  <div class="micro-label" style="margin-top:6px;">Total Liabilities</div>
+                  <div id="kpiDebt" class="tabular" style="font-size:15px;font-weight:700;color:var(--crimson);"></div>
+                </div>
+                <div class="sub-tile">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="micro-label">Capital Account</span>
+                    <button class="info-btn" onclick="openInfo('capitalAccount')">i</button>
                   </div>
+                  <div id="capClosing" class="tabular" style="font-size:16px;font-weight:700;color:var(--gold);margin-top:4px;"></div>
+                  <div id="capFormulaLine" class="tabular" style="font-size:11.5px;color:var(--text-muted);margin-top:4px;"></div>
+                </div>
+                <div class="sub-tile">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="micro-label">Drawings 5Y Cost</span>
+                    <button class="info-btn" onclick="openInfo('drawingsCost')">i</button>
+                  </div>
+                  <div id="drawingsCostVal" class="tabular" style="font-size:16px;font-weight:700;color:var(--crimson);margin-top:4px;"></div>
+                  <div id="drawingsNote" class="tabular" style="font-size:11.5px;color:var(--text-muted);margin-top:4px;"></div>
+                </div>
+              </div>
+
+              <div id="personalVaultCard" class="sub-tile" style="border-color:var(--gold-border);">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <span style="font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;">Ring-Fenced Personal / Family Vault <button class="info-btn" onclick="openInfo('ringFence')">i</button></span>
+                  <span id="personalNetSummary" class="tabular" style="font-size:13px;font-weight:700;color:var(--gold);"></span>
+                </div>
+                <p id="personalExposureNote" style="margin:6px 0 0;font-size:12px;color:var(--text-muted);"></p>
+              </div>
+
+              <!-- Scorecard Grid -->
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <span id="scorecardHeading" class="font-display" style="font-size:15.5px;font-weight:700;">6-Seat Governance Scorecard</span>
                   <span id="seatBadge" class="pill pill-gold"></span>
                 </div>
                 <div id="scorecardGrid" class="grid-2"></div>
               </div>
 
-              <!-- Morning Huddle & CFO Leverage -->
-              <div class="card space-y-sm">
-                <div style="display:flex;align-items:center;justify-content:space-between;">
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <h3 class="font-display" style="margin:0;font-size:16px;">CEO Daily Run-Rates</h3>
-                    <button class="info-btn" onclick="openInfo('huddle')">i</button>
-                  </div>
-                  <span class="micro-label">300 Days/Yr</span>
+              <!-- Huddle & CFO Checks -->
+              <div class="grid-2">
+                <div class="sub-tile space-y-sm tabular" style="font-size:13px;">
+                  <div class="micro-label" style="color:var(--gold);">Daily Run-Rates (300d/yr)</div>
+                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Monthly Burn</span><span id="huddleBreakEven" style="font-weight:700;"></span></div>
+                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Daily Billing</span><span id="huddleDailyBill" style="font-weight:700;"></span></div>
+                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Daily Collection</span><span id="huddleDailyColl" style="font-weight:700;"></span></div>
                 </div>
                 <div class="sub-tile space-y-sm tabular" style="font-size:13px;">
-                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Break-Even Monthly Sales</span><span id="huddleBreakEven" style="font-weight:700;"></span></div>
-                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Required Daily Billing</span><span id="huddleDailyBill" style="font-weight:700;color:var(--gold);"></span></div>
-                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Required Daily Collection</span><span id="huddleDailyColl" style="font-weight:700;"></span></div>
+                  <div class="micro-label" style="color:var(--gold);">Cash &amp; Leverage Checks</div>
+                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Cash Cycle</span><span id="cfoCycle" style="font-weight:700;"></span></div>
+                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">ROCE vs. Debt Cost</span><span id="cfoRoceVsDebt" style="font-weight:700;"></span></div>
+                  <div class="seat6-only" style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">COO OTIF</span><span id="cooOtif" style="font-weight:700;"></span></div>
                 </div>
               </div>
 
-              <div class="card space-y-sm">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <h3 class="font-display" style="margin:0;font-size:16px;">CFO &amp; COO Leverage Checks</h3>
-                  <button class="info-btn" onclick="openInfo('roce')">i</button>
-                </div>
-                <div class="sub-tile space-y-sm tabular" style="font-size:13px;">
-                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">3-Clock Cash Cycle</span><span id="cfoCycle" style="font-weight:700;"></span></div>
-                  <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Effective ROCE vs. Debt Cost</span><span id="cfoRoceVsDebt" style="font-weight:700;"></span></div>
-                  <div class="seat6-only" style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">COO OTIF Fulfillment</span><span id="cooOtif" style="font-weight:700;"></span></div>
-                </div>
-              </div>
-
-              <!-- #1 Highest-Leverage Fix -->
-              <div class="hero-card space-y-sm">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                  <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#D4AF37;">#1 Highest-Leverage Fix</span>
-                  <span id="topLeverGain" class="pill pill-gold tabular"></span>
-                </div>
-                <h3 id="topLeverTitle" class="font-display" style="margin:0;font-size:19px;"></h3>
-                <ol id="topLeverSteps" style="margin:0;padding-left:18px;font-size:13px;color:#E2E8F0;line-height:1.55;"></ol>
-                <div id="leverRankList" class="space-y-sm" style="padding-top:6px;"></div>
-              </div>
+              <div id="leverRankList" class="grid-2"></div>
             </div>
           </div>
         </section>
 
         <!-- TAB 2: MY NUMBERS & IMPORT -->
         <section id="tab-numbers" class="hidden space-y">
+          <!-- Guided 5-Line Tally Checklist (Interactive Layman Helper) -->
+          <div class="card space-y-sm" style="border-color:var(--gold-border);background:var(--accent-green-soft);">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="squircle" style="background:var(--surface-solid);color:var(--accent-green);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <div>
+                  <div class="micro-label" style="color:var(--accent-green);">Guided Tally Checklist · 5-Minute Routine</div>
+                  <h2 class="font-display" style="margin:2px 0 0;font-size:17px;">Exact Tally Figures to Pull Before Importing</h2>
+                </div>
+              </div>
+              <span id="tallyChecklistProgress" class="pill pill-emerald tabular">0 / 5 Ready</span>
+            </div>
+
+            <p style="margin:0;font-size:12.5px;color:var(--text-muted);">
+              In TallyPrime, open <strong>Gateway of Tally → Balance Sheet</strong> (or Trial Balance) and press <strong>Alt + E / Ctrl + E → Excel</strong>, or tick off these 5 summary totals as you verify them:
+            </p>
+
+            <div class="space-y-sm" id="tallyChecklistItems">
+              <label class="sub-tile" style="display:flex;align-items:flex-start;gap:10px;padding:11px 13px;cursor:pointer;">
+                <input type="checkbox" data-tally-chk="0" onchange="toggleTallyCheck(0)" style="width:18px;height:18px;margin-top:2px;accent-color:var(--accent-green);flex-shrink:0;" />
+                <div style="flex:1;font-size:13px;">
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
+                    <strong>1. Capital Account (Opening / Closing Balance)</strong>
+                    <span class="pill pill-gold" style="font-size:10px;">From Tally BS</span>
+                  </div>
+                  <span style="color:var(--text-muted);font-size:12px;">Found under <em>Liabilities side → Capital Account</em> (plus net profit/loss minus personal drawings).</span>
+                </div>
+              </label>
+
+              <label class="sub-tile" style="display:flex;align-items:flex-start;gap:10px;padding:11px 13px;cursor:pointer;">
+                <input type="checkbox" data-tally-chk="1" onchange="toggleTallyCheck(1)" style="width:18px;height:18px;margin-top:2px;accent-color:var(--accent-green);flex-shrink:0;" />
+                <div style="flex:1;font-size:13px;">
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
+                    <strong>2. Current Assets (Closing Stock + Sundry Debtors + Cash/Bank)</strong>
+                    <span class="pill pill-gold" style="font-size:10px;">From Tally BS</span>
+                  </div>
+                  <span style="color:var(--text-muted);font-size:12px;">Found under <em>Assets side → Current Assets</em>. Maps into <strong>Business Working Capital</strong>.</span>
+                </div>
+              </label>
+
+              <label class="sub-tile" style="display:flex;align-items:flex-start;gap:10px;padding:11px 13px;cursor:pointer;">
+                <input type="checkbox" data-tally-chk="2" onchange="toggleTallyCheck(2)" style="width:18px;height:18px;margin-top:2px;accent-color:var(--accent-green);flex-shrink:0;" />
+                <div style="flex:1;font-size:13px;">
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
+                    <strong>3. Loans &amp; Bank CC/OD Utilized + Fixed Assets</strong>
+                    <span class="pill pill-gold" style="font-size:10px;">From Tally BS</span>
+                  </div>
+                  <span style="color:var(--text-muted);font-size:12px;">Check <em>Loans (Liability) / Bank OD A/c</em> and <em>Fixed Assets</em> (vehicles, racks, godown).</span>
+                </div>
+              </label>
+
+              <label class="sub-tile" style="display:flex;align-items:flex-start;gap:10px;padding:11px 13px;cursor:pointer;">
+                <input type="checkbox" data-tally-chk="3" onchange="toggleTallyCheck(3)" style="width:18px;height:18px;margin-top:2px;accent-color:var(--accent-green);flex-shrink:0;" />
+                <div style="flex:1;font-size:13px;">
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
+                    <strong>4. Duties &amp; Taxes Payable (GST / TDS / Advance Tax)</strong>
+                    <span class="pill pill-gold" style="font-size:10px;">From Tally BS</span>
+                  </div>
+                  <span style="color:var(--text-muted);font-size:12px;">Found under <em>Current Liabilities → Duties &amp; Taxes</em> so statutory dues aren't spent as free cash.</span>
+                </div>
+              </label>
+
+              <label class="sub-tile" style="display:flex;align-items:flex-start;gap:10px;padding:11px 13px;cursor:pointer;">
+                <input type="checkbox" data-tally-chk="4" onchange="toggleTallyCheck(4)" style="width:18px;height:18px;margin-top:2px;accent-color:var(--accent-green);flex-shrink:0;" />
+                <div style="flex:1;font-size:13px;">
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;">
+                    <strong>5. Overdue Receivables (&gt;30 Days) &amp; Monthly Personal Drawings</strong>
+                    <span class="pill pill-amber" style="font-size:10px;">Bills Receivable + Owner</span>
+                  </div>
+                  <span style="color:var(--text-muted);font-size:12px;">Check <em>Display → Statements of Accounts → Outstandings → Receivables</em> (&gt;30d) + your monthly household draw.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
           <!-- Universal File Importer Card -->
           <div class="card" style="border-color:var(--gold-border);">
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
@@ -1137,7 +1218,7 @@
         </div>
 
         <footer id="printHideNotice" style="text-align:center;font-size:11.5px;color:var(--text-muted);padding-top:6px;">
-          V-CONTROL BOS · v6.3 Pro Display · Proprietorship True Mirror (Offline-First PWA)
+          V-CONTROL BOS · v6.5 · Pro Luxury Glass (Cream & Emerald) · Guided Tally Flow
         </footer>
       </main>
     </div>
@@ -1164,7 +1245,7 @@
   </nav>
 
   <script>
-    const APP_VERSION = 'v6.3';
+    const APP_VERSION = 'v6.5';
     const STORAGE_KEY = 'vcontrol_bos_v62_state';
     const CLOUD_CFG_KEY = 'vcontrol_bos_v62_cloud_cfg';
     const QUEUE_KEY = 'vcontrol_bos_v62_pending_push';
@@ -1199,7 +1280,9 @@
     const DEFAULT_STATE = {
       dark: false,
       viewMode: 'auto',
-      seatMode: '6',
+      seatMode: '2',
+      showBoardroomDetails: false,
+      tallyChecklist: [false, false, false, false, false],
       soundMuted: false,
       pin: '',
       ringFenceToggle: true,
@@ -1237,6 +1320,41 @@
     let pendingImportPatch = null;
     let sbClient = null;
     let pushTimer = null;
+
+    function toggleTallyCheck(idx) {
+      if (!Array.isArray(state.tallyChecklist)) state.tallyChecklist = [false, false, false, false, false];
+      state.tallyChecklist[idx] = !state.tallyChecklist[idx];
+      persistState(false);
+      syncTallyChecklistUI();
+      playChime('tap');
+    }
+
+    function syncTallyChecklistUI() {
+      const arr = Array.isArray(state.tallyChecklist) ? state.tallyChecklist : [false, false, false, false, false];
+      let done = 0;
+      for (let i = 0; i < 5; i++) {
+        const cb = document.querySelector(`[data-tally-chk="${i}"]`);
+        if (cb) cb.checked = !!arr[i];
+        if (arr[i]) done++;
+      }
+      const badge = document.getElementById('tallyChecklistProgress');
+      if (badge) badge.textContent = `${done} / 5 Ready`;
+    }
+
+    function toggleBoardroomDetails() {
+      state.showBoardroomDetails = !state.showBoardroomDetails;
+      persistState(false);
+      syncBoardroomDetailsUI();
+    syncTallyChecklistUI();
+    }
+
+    function syncBoardroomDetailsUI() {
+      const open = !!state.showBoardroomDetails;
+      const panel = document.getElementById('boardroomDetailsPanel');
+      const btn = document.getElementById('boardroomDetailsBtn');
+      if (panel) panel.classList.toggle('hidden', !open);
+      if (btn) btn.textContent = open ? 'Hide full boardroom details' : 'Show full boardroom details';
+    }
 
     function loadState() {
       try {
@@ -1544,6 +1662,15 @@
       }
       document.getElementById('alertsBox').innerHTML = alerts.join('');
 
+      // Layman 5-Second Truth Headline & Gap
+      const gapAmt = s.targetCapital - m.projYrN;
+      document.getElementById('kpiGapVal').textContent = gapAmt <= 0 ? 'Goal Met' : fmtINR(gapAmt);
+      document.getElementById('truthHeadline').textContent = m.isInsolvent
+        ? `Real equity is ${fmtINR(m.auditNW)} today — pause drawings and stabilize debt first.`
+        : (gapAmt <= 0
+            ? `Real equity is ${fmtINR(m.auditNW)} today; on track to beat ${fmtINR(s.targetCapital)} in ${s.horizonYears} yrs.`
+            : `Real equity is ${fmtINR(m.auditNW)} today; at current speed you hit ${fmtINR(m.projYrN)} in ${s.horizonYears} yrs (${fmtINR(gapAmt)} short).`);
+
       // Hero KPIs
       document.getElementById('kpiActiveWC').textContent = fmtINR(m.activeWC);
       document.getElementById('kpiDebt').textContent = fmtINR(s.totalDebt);
@@ -1675,9 +1802,9 @@
       );
 
       if (chartInstance) chartInstance.destroy();
-      const targetColor = s.dark ? '#F8FAFC' : '#0F172A';
-      const goldColor = s.dark ? '#D4AF37' : '#9A7228';
-      const emeraldColor = s.dark ? '#34D399' : '#059669';
+      const targetColor = s.dark ? '#F7F4EC' : '#11241C';
+      const goldColor = s.dark ? '#DFBE6F' : '#9A7228';
+      const emeraldColor = s.dark ? '#34D399' : '#14533A';
       const gridColor = s.dark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)';
       const tickColor = s.dark ? '#94A3B8' : '#64748B';
 
@@ -1731,6 +1858,7 @@
       };
       persistState();
       syncInputsFromState();
+    syncBoardroomDetailsUI();
       render();
       playChime('success');
       showToast('Sample proprietorship numbers loaded.');

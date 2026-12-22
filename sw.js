@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'vcontrol-bos-v6.3-2026-12-pro';
+const CACHE_VERSION = 'vcontrol-bos-v6.5-2026-12-cream-emerald';
 const STATIC_ASSETS = [
   './',
   './index.html',

@@ -1,13 +1,13 @@
 {
-  "name": "V-CONTROL BOS v6.3 Pro Display",
+  "name": "V-CONTROL BOS v6.5 \u2014 Cream & Emerald Glass",
   "short_name": "V-CONTROL BOS",
-  "description": "Private-wealth Pro Display Boardroom OS for B2B Proprietorships with Tally Excel/CSV/JSON import and offline-first sync.",
+  "description": "Pro Luxury Glass (Cream & Emerald) 3-card True Mirror cockpit with guided Tally checklist, optional 6-Seat governance, and offline-first sync.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0B0E14",
-  "theme_color": "#0B0E14",
+  "background_color": "#0C1E17",
+  "theme_color": "#112A20",
   "categories": [
     "finance",
     "business",
