@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>V-CONTROL BOS v6.7 — Guiding Light &amp; True Mirror</title>
+  <title>V-CONTROL BOS v6.8 — AI Projection &amp; Interactive Adjustments</title>
   <meta name="description" content="Audit-verified Proprietorship Boardroom OS & Guiding Light Projection Cockpit for B2B distributors. Tax-adjusted True Net Worth, Tally Excel/CSV/JSON import, What-If simulator, and 6-Seat governance." />
   <meta name="theme-color" content="#102B21" />
   <link rel="manifest" href="./manifest.json" />
@@ -263,7 +263,7 @@
       <div>
         <div class="rail-brand">
           <div class="font-serif" style="font-size:17px;font-weight:700;">V-CONTROL BOS</div>
-          <div style="font-size:11px;color:var(--gold);font-weight:700;margin-top:2px;">v6.7 · GUIDING LIGHT</div>
+          <div style="font-size:11px;color:var(--gold);font-weight:700;margin-top:2px;">v6.8 · AI ADVISOR</div>
         </div>
         <nav class="rail-nav">
           <button data-tab="cockpit" class="rail-btn active" onclick="switchTab('cockpit')">1. Guiding Cockpit</button>
@@ -284,7 +284,7 @@
         <div class="topbar-inner">
           <div style="display:flex;align-items:center;gap:8px;min-width:0;">
             <span class="font-serif" style="font-weight:700;font-size:17px;white-space:nowrap;">V-CONTROL BOS</span>
-            <span class="badge-ver">v6.7</span>
+            <span class="badge-ver">v6.8</span>
           </div>
           <div class="controls">
             <button id="shellModeBtn" class="btn" onclick="toggleShellMode()">Auto</button>
@@ -301,7 +301,7 @@
           <!-- First-Time Empty Banner -->
           <div id="emptyStateBanner" class="panel hidden" style="background:var(--gold-soft);border-color:var(--gold);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
             <div>
-              <strong>Welcome to V-CONTROL BOS v6.7</strong>
+              <strong>Welcome to V-CONTROL BOS v6.8</strong>
               <div style="font-size:13px;color:var(--ink-muted);">Enter your real numbers in Tab 2, import a Tally sheet, or load sample distribution data to test the Guiding Light corridor.</div>
             </div>
             <button class="btn btn-primary" onclick="loadSampleData()">Load Sample Data</button>
@@ -352,6 +352,29 @@
             </div>
             <ol id="topLeverSteps" style="margin:0;padding-left:18px;font-size:13.5px;"></ol>
             <div id="capCeilingNote" class="hidden" style="margin-top:8px;font-size:12px;color:var(--amber);font-weight:600;">Note: Compounding is at the 150%/yr safety ceiling, so incremental lever gains show ₹0 above cap.</div>
+          </div>
+
+          <!-- Card 2B: AI Advisor with Interactive Figure Adjustments -->
+          <div class="panel stack" id="aiAdvisorCard" style="border-color:var(--emerald);">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--emerald);">AI Projection Co-Pilot · Interactive Adjustments</div>
+                <h2 class="font-serif" style="margin:2px 0 0;font-size:18px;">Proposed Figure Tweaks (Review &amp; Apply)</h2>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn" onclick="refreshAiProposals()">Regenerate Plan</button>
+                <button class="btn btn-primary" onclick="applyAllAiProposals()">Apply All Tweaks</button>
+              </div>
+            </div>
+            <p id="aiNarrative" style="margin:0;font-size:13px;color:var(--ink-muted);"></p>
+            <div id="aiProposalList" class="grid-2"></div>
+            <div class="panel" style="padding:12px;background:var(--surface-tint);" id="aiLivePreviewBar">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13px;" class="num">
+                <span>Preview w/ Tweaks: <strong id="aiPreviewProj">—</strong></span>
+                <span>Timeline Shift: <strong id="aiPreviewShift">—</strong></span>
+                <button class="btn" style="min-height:34px;padding:0 10px;" onclick="clearAiDrafts()">Reset Drafts</button>
+              </div>
+            </div>
           </div>
 
           <!-- Card 3: Guiding Light Corridor Chart -->
@@ -655,7 +678,20 @@
           </div>
         </section>
 
-        <footer style="text-align:center;font-size:11.5px;color:var(--ink-muted);">V-CONTROL BOS · v6.7 · Guiding Light &amp; True Mirror</footer>
+          <div class="panel stack">
+            <h3 class="font-serif" style="margin:0;font-size:16px;">Optional External AI Connector (Device-Local)</h3>
+            <div style="font-size:12.5px;color:var(--ink-muted);">Leave blank to use the offline deterministic AI Co-Pilot. Keys are never included in JSON backups.</div>
+            <div class="grid-2">
+              <input id="aiEndpointInput" type="url" placeholder="OpenAI-compatible / Gemini endpoint (optional)" class="inp" />
+              <input id="aiKeyInput" type="password" placeholder="API Key (stored locally only)" class="inp" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn" onclick="saveAiConfig()">Save AI Config</button>
+              <button class="btn btn-primary" onclick="runExternalAiBrief()">Ask External AI for Adjustments</button>
+            </div>
+          </div>
+
+        <footer style="text-align:center;font-size:11.5px;color:var(--ink-muted);">V-CONTROL BOS · v6.8 · Guiding Light &amp; True Mirror</footer>
       </main>
     </div>
   </div>
@@ -668,10 +704,10 @@
   </nav>
 
   <script>
-    const APP_VERSION = 'v6.7';
-    const STORAGE_KEY = 'vcontrol_bos_v67_state';
-    const CLOUD_CFG_KEY = 'vcontrol_bos_v67_cloud';
-    const QUEUE_KEY = 'vcontrol_bos_v67_queue';
+    const APP_VERSION = 'v6.8';
+    const STORAGE_KEY = 'vcontrol_bos_v68_state';
+    const CLOUD_CFG_KEY = 'vcontrol_bos_v68_cloud';
+    const QUEUE_KEY = 'vcontrol_bos_v68_queue';
 
     const INFO = {
       verdict: { title: 'Guiding Light Verdict', meaning: 'Monthly command based on solvency, CC/OD buffer, tax-adjusted compounding, and continuity.', formula: 'POLICY BREACH if insolvent/OD negative; DEFEND if ROCE < Debt Cost; OPTIMIZE if Margin < 10%; else ATTACK.', why: 'Prevents scaling into a cash or bank-limit trap.' },
@@ -849,7 +885,7 @@
       });
     }
 
-    function saveAndRender() { readInputs(); persist(); render(); }
+    function saveAndRender() { readInputs(); persist(); render(); renderAiAdvisor(); }
 
     function stepInput(id, d) {
       const el = document.getElementById(id);
@@ -1157,7 +1193,7 @@
       const { pin, ...safeExport } = state;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(safeExport, null, 2)], { type: 'application/json' }));
-      a.download = 'v-control-bos-v6.7-backup.json';
+      a.download = 'v-control-bos-v6.8-backup.json';
       a.click();
       toast('Backup exported (PIN excluded).');
     }
@@ -1330,6 +1366,218 @@
     async function saveSnapshotCloud(entry) { if (!sb) return; const { data } = await sb.auth.getUser(); if (!data?.user) return; await sb.from('boardroom_snapshots').upsert({ owner_id: data.user.id, snapshot_date: entry.date, audit_net_worth: entry.auditNW, total_debt: entry.debt, cc_od_cushion: entry.ccCushion || 0, verdict: entry.verdict, payload_json: entry }, { onConflict: 'owner_id,snapshot_date' }); }
     window.addEventListener('online', () => { if (localStorage.getItem(QUEUE_KEY)) pushCloud(); });
     if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+
+
+    const AI_CFG_KEY = 'vcontrol_bos_v68_ai_cfg';
+    let aiDrafts = [];
+
+    function loadAiCfg() {
+      try { return JSON.parse(localStorage.getItem(AI_CFG_KEY) || '{}'); } catch { return {}; }
+    }
+
+    function saveAiConfig() {
+      const endpoint = (document.getElementById('aiEndpointInput')?.value || '').trim();
+      const apiKey = (document.getElementById('aiKeyInput')?.value || '').trim();
+      try { localStorage.setItem(AI_CFG_KEY, JSON.stringify({ endpoint, apiKey })); } catch {}
+      toast('AI connector settings saved locally.');
+    }
+
+    function buildDefaultAiProposals() {
+      const m = compute();
+      const proposals = [
+        {
+          id: 'margin',
+          title: 'Net Margin Lift',
+          field: 'netMargin',
+          mode: 'delta',
+          value: 1.5,
+          unit: '%',
+          reason: 'Trim low-margin dealer schemes & push focus spares.'
+        },
+        {
+          id: 'cycle',
+          title: 'Faster Collections',
+          field: 'recDays',
+          mode: 'delta',
+          value: -10,
+          unit: 'days',
+          reason: 'Enforce 7-day reminders & gate >60d dispatches.'
+        },
+        {
+          id: 'leak',
+          title: 'Leakage Recovery',
+          field: 'leakageAmount',
+          mode: 'pct_cut',
+          value: 50,
+          unit: '% cut',
+          reason: 'Convert overdue credit & dead stock into active WC.'
+        },
+        {
+          id: 'debt',
+          title: 'OD / Debt Paydown',
+          field: 'totalDebt',
+          mode: 'delta',
+          value: -300000,
+          unit: '₹',
+          reason: m.roce * 100 < state.debtInterest ? 'ROCE trails debt cost—cut interest drag first.' : 'Widen CC/OD buffer ahead of tax/EMI dates.'
+        }
+      ];
+      return proposals;
+    }
+
+    function draftToOverride() {
+      const ov = {};
+      aiDrafts.forEach(p => {
+        if (!p.active) return;
+        const cur = Number(state[p.field]) || 0;
+        if (p.mode === 'delta') {
+          ov[p.field] = p.field === 'recDays' ? Math.max(0, cur + Number(p.value || 0)) : Math.max(0, cur + Number(p.value || 0));
+        } else if (p.mode === 'pct_cut') {
+          const cut = Math.max(0, Math.min(100, Number(p.value || 0))) / 100;
+          ov[p.field] = Math.max(0, cur * (1 - cut));
+        }
+      });
+      return ov;
+    }
+
+    function refreshAiProposals() {
+      aiDrafts = buildDefaultAiProposals().map(p => ({ ...p, active: true }));
+      renderAiAdvisor();
+      toast('AI adjustment proposals refreshed.');
+    }
+
+    function clearAiDrafts() {
+      aiDrafts.forEach(p => { p.active = false; });
+      renderAiAdvisor();
+    }
+
+    function updateAiDraftValue(id, val) {
+      const item = aiDrafts.find(p => p.id === id);
+      if (!item) return;
+      const num = parseFloat(val);
+      item.value = Number.isFinite(num) ? num : 0;
+      item.active = true;
+      renderAiAdvisor();
+    }
+
+    function toggleAiDraft(id) {
+      const item = aiDrafts.find(p => p.id === id);
+      if (!item) return;
+      item.active = !item.active;
+      renderAiAdvisor();
+    }
+
+    function applySingleAiDraft(id) {
+      const item = aiDrafts.find(p => p.id === id);
+      if (!item) return;
+      const cur = Number(state[item.field]) || 0;
+      if (item.mode === 'delta') {
+        state[item.field] = item.field === 'recDays' ? Math.max(0, cur + Number(item.value || 0)) : Math.max(0, cur + Number(item.value || 0));
+      } else if (item.mode === 'pct_cut') {
+        const cut = Math.max(0, Math.min(100, Number(item.value || 0))) / 100;
+        state[item.field] = Math.max(0, cur * (1 - cut));
+      }
+      item.active = false;
+      persist(); syncInputs(); applyShell(); render(); renderAiAdvisor();
+      chime(660, 75);
+      toast(`Applied ${item.title}.`);
+    }
+
+    function applyAllAiProposals() {
+      let applied = 0;
+      aiDrafts.forEach(item => {
+        if (!item.active) return;
+        const cur = Number(state[item.field]) || 0;
+        if (item.mode === 'delta') {
+          state[item.field] = item.field === 'recDays' ? Math.max(0, cur + Number(item.value || 0)) : Math.max(0, cur + Number(item.value || 0));
+        } else if (item.mode === 'pct_cut') {
+          const cut = Math.max(0, Math.min(100, Number(item.value || 0))) / 100;
+          state[item.field] = Math.max(0, cur * (1 - cut));
+        }
+        item.active = false;
+        applied++;
+      });
+      if (!applied) return toast('No active AI tweaks to apply.');
+      persist(); syncInputs(); applyShell(); render(); renderAiAdvisor();
+      chime(720, 90);
+      toast(`Applied ${applied} AI figure tweaks.`);
+    }
+
+    function renderAiAdvisor() {
+      if (!aiDrafts.length) aiDrafts = buildDefaultAiProposals().map(p => ({ ...p, active: false }));
+      const baseM = compute();
+      const ov = draftToOverride();
+      const adjM = compute(ov);
+
+      const narEl = document.getElementById('aiNarrative');
+      if (narEl) {
+        const spread = (baseM.roce * 100 - state.debtInterest).toFixed(1);
+        narEl.textContent = `Local Co-Pilot: Audit NW ${fmtINR(baseM.auditNW)} · ROCE vs Debt spread ${spread}% · CC/OD cushion ${fmtINR(baseM.ccCushion)}. Adjust any draft figure below and preview before applying.`;
+      }
+
+      const listEl = document.getElementById('aiProposalList');
+      if (listEl) {
+        listEl.innerHTML = aiDrafts.map(p => `
+          <div class="panel" style="padding:12px;background:var(--surface-tint);border-color:${p.active ? 'var(--emerald)' : 'var(--line)'};">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <strong style="font-size:13.5px;">${esc(p.title)}</strong>
+              <span class="pill ${p.active ? 'pill-ok' : 'pill-muted'}">${p.active ? 'Draft On' : 'Off'}</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-muted);margin-bottom:8px;">${esc(p.reason)}</div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="number" step="${p.field === 'netMargin' ? '0.5' : (p.field === 'totalDebt' ? '50000' : '1')}" value="${Number(p.value) || 0}" class="inp num" style="min-height:38px;padding:6px 9px;" onchange="updateAiDraftValue('${esc(p.id)}', this.value)" />
+              <button class="btn" style="min-height:38px;padding:0 10px;" onclick="toggleAiDraft('${esc(p.id)}')">${p.active ? 'Skip' : 'Include'}</button>
+              <button class="btn btn-primary" style="min-height:38px;padding:0 10px;" onclick="applySingleAiDraft('${esc(p.id)}')">Apply</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const projEl = document.getElementById('aiPreviewProj');
+      const shiftEl = document.getElementById('aiPreviewShift');
+      if (projEl) projEl.textContent = `${fmtINR(adjM.projYrN)} (${adjM.projYrN - baseM.projYrN >= 0 ? '+' : ''}${fmtINR(adjM.projYrN - baseM.projYrN)})`;
+      if (shiftEl) shiftEl.textContent = timelineText(baseM, adjM, state.targetCapital);
+    }
+
+    async function runExternalAiBrief() {
+      const cfg = loadAiCfg();
+      if (!cfg.endpoint || !cfg.apiKey) {
+        refreshAiProposals();
+        return toast('No external key set—updated local AI drafts.');
+      }
+      const m = compute();
+      const prompt = `You are a B2B distribution CFO. Given state: auditNW=${Math.round(m.auditNW)}, target=${state.targetCapital}, years=${state.horizonYears}, netMargin=${state.netMargin}, recDays=${state.recDays}, leakage=${state.leakageAmount}, debt=${state.totalDebt}, debtInterest=${state.debtInterest}, return ONLY JSON {"marginDelta":number,"cycleDelta":number,"leakCutPct":number,"debtDelta":number,"note":string}.`;
+      try {
+        toast('Querying AI endpoint…');
+        const res = await fetch(cfg.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.apiKey}` },
+          body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: prompt }], temperature: 0.2 })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const text = data?.choices?.[0]?.message?.content || '';
+        const match = text.match(/\{[\s\S]*\}/);
+        if (!match) throw new Error('No JSON');
+        const parsed = JSON.parse(match[0]);
+        aiDrafts = [
+          { id: 'margin', title: 'AI Net Margin Tweak', field: 'netMargin', mode: 'delta', value: Number(parsed.marginDelta) || 0, unit: '%', reason: String(parsed.note || 'External AI suggestion') },
+          { id: 'cycle', title: 'AI Cash Cycle Tweak', field: 'recDays', mode: 'delta', value: Number(parsed.cycleDelta) || 0, unit: 'days', reason: 'Receivable velocity adjustment' },
+          { id: 'leak', title: 'AI Leakage Cut', field: 'leakageAmount', mode: 'pct_cut', value: Number(parsed.leakCutPct) || 0, unit: '% cut', reason: 'Working capital recovery' },
+          { id: 'debt', title: 'AI Debt Tweak', field: 'totalDebt', mode: 'delta', value: Number(parsed.debtDelta) || 0, unit: '₹', reason: 'Interest drag optimization' }
+        ].map(p => ({ ...p, active: true }));
+        renderAiAdvisor();
+        toast('External AI adjustments loaded into drafts.');
+      } catch (err) {
+        toast('External AI call failed—using local Co-Pilot.');
+        refreshAiProposals();
+      }
+    }
+
+    const aiCfgInit = loadAiCfg();
+    if (document.getElementById('aiEndpointInput') && aiCfgInit.endpoint) document.getElementById('aiEndpointInput').value = aiCfgInit.endpoint;
+    if (document.getElementById('aiKeyInput') && aiCfgInit.apiKey) document.getElementById('aiKeyInput').value = aiCfgInit.apiKey;
+    renderAiAdvisor();
 
     syncInputs(); applyShell(); render(); gatePin(); initSb();
   </script>
